@@ -393,13 +393,13 @@
         <!-- Progression des chargements : BnF et Sudoc, en même temps -->
         <StackPanel Grid.Row="1">
             <StackPanel Margin="0,0,0,8" Visibility="{Binding MessageProgression, Converter={StaticResource VideVersCache}}">
-                <ProgressBar Height="6" Maximum="100" Value="{Binding Progression, Mode=OneWay}" Foreground="{StaticResource Accent}"
+                <ProgressBar Height="6" Maximum="100" Value="{Binding Progression, Mode=OneWay}" Foreground="{StaticResource CouleurChargement}"
                              Visibility="{Binding EnCours, Converter={StaticResource VideVersCache}}"/>
                 <TextBlock Text="{Binding MessageProgression}" Foreground="{StaticResource Muted}" Margin="0,3,0,0"
                            TextTrimming="CharacterEllipsis"/>
             </StackPanel>
             <StackPanel Margin="0,0,0,8" Visibility="{Binding SudocEnCours, Converter={StaticResource VideVersCache}}">
-                <ProgressBar Height="6" Maximum="100" Value="{Binding ProgressionSudoc, Mode=OneWay}" Foreground="{StaticResource Accent}"/>
+                <ProgressBar Height="6" Maximum="100" Value="{Binding ProgressionSudoc, Mode=OneWay}" Foreground="{StaticResource CouleurChargement}"/>
                 <TextBlock Text="{Binding MessageSudoc}" Foreground="{StaticResource Muted}" Margin="0,3,0,0"
                            TextTrimming="CharacterEllipsis"/>
             </StackPanel>

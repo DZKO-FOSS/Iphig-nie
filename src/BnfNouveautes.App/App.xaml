@@ -5,6 +5,8 @@
     <Application.Resources>
         <SolidColorBrush x:Key="Accent" Color="#1F4E79"/>
         <SolidColorBrush x:Key="Muted" Color="#6B6B6B"/>
+        <!-- Barres de chargement BnF et Sudoc -->
+        <SolidColorBrush x:Key="CouleurChargement" Color="#2E8B57"/>
         <Style TargetType="TextBox">
             <Setter Property="Padding" Value="4,3"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
