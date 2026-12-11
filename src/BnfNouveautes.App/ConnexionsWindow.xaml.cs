@@ -27,6 +27,10 @@ public partial class ConnexionsWindow : Window
         InitializeComponent();
         _vm = vm;
         AdresseMoccam.Text = vm.AdresseMoccam.Length > 0 ? vm.AdresseMoccam : MoccamClient.AdresseParDefaut;
+        // Web services Moccam bloqués par le site : section grisée, avec l'explication au-dessus.
+        ZoneMoccam.IsEnabled = MoccamClient.WebServicesDisponibles;
+        ZoneMoccam.Opacity = MoccamClient.WebServicesDisponibles ? 1 : 0.5;
+        NoteMoccamIndisponible.Visibility = MoccamClient.WebServicesDisponibles ? Visibility.Collapsed : Visibility.Visible;
         AfficherEtats();
     }
 

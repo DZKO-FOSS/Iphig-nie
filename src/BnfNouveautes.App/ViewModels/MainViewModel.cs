@@ -226,13 +226,21 @@ public sealed partial class MainViewModel : ObservableObject
                 "Base locale", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 
+        // Sudoc en même temps que la BnF (découverte si elle date de plus d'une semaine, puis compléments).
+        DemarrerSourcesExternes(decouvrir: false);
+
         // Au lancement : mise à jour incrémentale (rechargement complet seulement si nécessaire).
         // Si une base locale est affichée, un échec réseau ne doit pas bloquer : simple message discret.
         await MettreAJourAsync(silencieux: baseLocale, complete: false);
     }
 
     /// <summary>Bouton « Forcer la mise à jour » : rechargement complet BnF, puis nouvelle découverte Sudoc.</summary>
-    private Task ForcerMiseAJourAsync() => MettreAJourAsync(silencieux: false, complete: true);
+    private Task ForcerMiseAJourAsync()
+    {
+        if (EnCours) return Task.CompletedTask;
+        DemarrerSourcesExternes(decouvrir: true); // nouvelle découverte Sudoc, en même temps que la BnF
+        return MettreAJourAsync(silencieux: false, complete: true);
+    }
 
     /// <summary>Catalogue local actuel (base de la mise à jour incrémentale).</summary>
     private CatalogueLocal? _local;
@@ -293,9 +301,9 @@ public sealed partial class MainViewModel : ObservableObject
             MettreAJourStatut();
         }
 
-        // Après la BnF, sans retarder l'affichage : Sudoc et Google Books en tâche de fond
-        // (« Forcer la mise à jour » relance aussi la découverte Sudoc).
-        if (_bnf.Count > 0) DemarrerSourcesExternes(decouvrir: complete && !silencieux);
+        // Sources externes déjà lancées en même temps que la BnF : on les réveille avec la nouvelle liste
+        // (ou on les lance si elles ne l'étaient pas, par exemple après une annulation).
+        if (_bnf.Count > 0) DemarrerSourcesExternes(decouvrir: false);
     }
 
     /// <summary>Livres BnF (sans les ajouts des autres sources).</summary>
@@ -307,8 +315,12 @@ public sealed partial class MainViewModel : ObservableObject
     /// Affiche une nouvelle liste BnF, fusionnée par EAN avec les livres des autres sources si elles sont activées.
     /// L'index de recherche et la liste des éditeurs sont construits en arrière-plan, une fois par chargement.
     /// </summary>
+    /// <summary>Numéro du dernier chargement demandé : un chargement dépassé (BnF et Sudoc en parallèle) n'est pas appliqué.</summary>
+    private int _versionChargement;
+
     private async Task ChargerAsync(List<Book> bnf)
     {
+        var version = ++_versionChargement;
         _bnf = bnf;
         // Les livres importés (Moccam) restent affichés même si Sudoc / Google Books sont désactivés.
         var avecSources = SourcesExternes;
@@ -326,6 +338,7 @@ public sealed partial class MainViewModel : ObservableObject
                 fusion.SelectMany(l => l.Editeurs).Distinct(StringComparer.OrdinalIgnoreCase)
                       .OrderBy(e => e, StringComparer.Create(Fr, true)).ToList());
         });
+        if (version != _versionChargement) return; // un chargement plus récent a été demandé entre-temps
 
         _tous = livres;
         RafraichirSources();
@@ -427,10 +440,9 @@ public sealed partial class MainViewModel : ObservableObject
             ? $" · notices BnF du {_bnf.Min(l => l.DateNotice):dd/MM/yyyy} au {_bnf.Max(l => l.DateNotice):dd/MM/yyyy}"
             : "";
         var masques = _tous.Count(l => !EstAffichable(l));
-        var detailMasques = masques > 0 ? $" ({masques.ToString("N0", Fr)} guide(s) touristique(s) ou livre(s) en langue étrangère masqué(s))" : "";
         var ajoutes = _tous.Count - _bnf.Count;
         var detailAjouts = ajoutes > 0 ? $", dont {ajoutes.ToString("N0", Fr)} hors BnF" : "";
-        Statut = $"{Livres.Count.ToString("N0", Fr)} livre(s) affiché(s) sur {(_tous.Count - masques).ToString("N0", Fr)}{detailAjouts}{detailMasques} · {maj}{plage}";
+        Statut = $"{Livres.Count.ToString("N0", Fr)} livre(s) affiché(s) sur {(_tous.Count - masques).ToString("N0", Fr)}{detailAjouts} · {maj}{plage}";
     }
 
     private void OuvrirNotice()

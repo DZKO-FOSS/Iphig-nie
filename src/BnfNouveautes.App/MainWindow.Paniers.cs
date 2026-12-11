@@ -226,6 +226,7 @@ public partial class MainWindow
                 "Déplacer à gauche" => i > 0,
                 "Déplacer à droite" => i < _vm.Paniers.Liste.Count - 1,
                 "Supprimer le panier…" => _vm.Paniers.PeutSupprimer,
+                "Compléter via Moccam…" => Core.Enrichissement.MoccamClient.WebServicesDisponibles,
                 _ => true,
             };
         }

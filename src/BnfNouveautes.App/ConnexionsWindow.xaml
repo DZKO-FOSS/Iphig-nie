@@ -59,6 +59,9 @@
         <Border BorderBrush="#DDD" BorderThickness="1" Padding="12">
             <StackPanel>
                 <TextBlock Text="Moccam en ligne" Style="{StaticResource Titre}"/>
+                <TextBlock x:Name="NoteMoccamIndisponible" TextWrapping="Wrap" Foreground="#B54708" Margin="0,0,0,6"
+                           Text="Indisponible pour l'instant : le site moccam-en-ligne.fr bloque les appels des programmes (filtre anti-robots). Les paniers exportés à la main sur le site restent importables par « Notices » > « Importer des notices ». Voir docs/MOCCAM.md."/>
+                <StackPanel x:Name="ZoneMoccam">
                 <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Muted}">
                     Identifiants de votre abonnement Moccam, pour importer des paniers et compléter des notices.
                 </TextBlock>
@@ -75,6 +78,7 @@
                     <Button Content="Enregistrer" Click="EnregistrerMoccam_Click"/>
                     <Button x:Name="BoutonTesterMoccam" Content="Tester" Click="TesterMoccam_Click"/>
                     <Button Content="Effacer" Click="EffacerMoccam_Click"/>
+                </StackPanel>
                 </StackPanel>
             </StackPanel>
         </Border>

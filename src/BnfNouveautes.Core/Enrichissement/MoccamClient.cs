@@ -45,6 +45,12 @@ public sealed class MoccamBloqueException : Exception
 public sealed class MoccamClient
 {
     public const string AdresseParDefaut = "https://moccam-en-ligne.fr/rechercher/";
+
+    /// <summary>
+    /// Faux tant que moccam-en-ligne.fr bloque les programmes (filtre anti-robots Cloudflare, constaté le 11/12/2026) :
+    /// l'interface grise alors les actions Moccam en ligne. Passer à vrai quand Moccam aura débloqué ses web services.
+    /// </summary>
+    public static bool WebServicesDisponibles => false;
     private const string ParamLogin = "field_login_mel_utilisateur";
     private const string ParamMotDePasse = "field_pwd_mel_utilisateur";
 

@@ -390,12 +390,19 @@
                     ToolTip="À propos : version, licence (GNU AGPL v3)"/>
         </Grid>
 
-        <!-- Progression de la mise à jour -->
-        <StackPanel Grid.Row="1" Margin="0,0,0,8"
-                    Visibility="{Binding MessageProgression, Converter={StaticResource VideVersCache}}">
-            <ProgressBar Height="6" Maximum="100" Value="{Binding Progression, Mode=OneWay}"
-                         Visibility="{Binding EnCours, Converter={StaticResource VideVersCache}}"/>
-            <TextBlock Text="{Binding MessageProgression}" Foreground="{StaticResource Muted}" Margin="0,3,0,0"/>
+        <!-- Progression des chargements : BnF et Sudoc, en même temps -->
+        <StackPanel Grid.Row="1">
+            <StackPanel Margin="0,0,0,8" Visibility="{Binding MessageProgression, Converter={StaticResource VideVersCache}}">
+                <ProgressBar Height="6" Maximum="100" Value="{Binding Progression, Mode=OneWay}"
+                             Visibility="{Binding EnCours, Converter={StaticResource VideVersCache}}"/>
+                <TextBlock Text="{Binding MessageProgression}" Foreground="{StaticResource Muted}" Margin="0,3,0,0"
+                           TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+            <StackPanel Margin="0,0,0,8" Visibility="{Binding SudocEnCours, Converter={StaticResource VideVersCache}}">
+                <ProgressBar Height="6" Maximum="100" Value="{Binding ProgressionSudoc, Mode=OneWay}" Foreground="#2E8B57"/>
+                <TextBlock Text="{Binding MessageSudoc}" Foreground="{StaticResource Muted}" Margin="0,3,0,0"
+                           TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
         </StackPanel>
 
         <TabControl x:Name="Onglets" Grid.Row="2" Padding="8">
@@ -665,7 +672,8 @@
         <!-- Barre d'état -->
         <DockPanel Grid.Row="3" Margin="0,8,0,0">
             <TextBlock DockPanel.Dock="Right" Foreground="{StaticResource Muted}"
-                       Text="Sources : BnF, Bibliographie nationale française (Licence Ouverte Etalab) · Sudoc (ABES) · Google Books" Margin="12,0,0,0"/>
+                       Text="Sources : BnF · Sudoc · Google Books" Margin="12,0,0,0"
+                       ToolTip="BnF, Bibliographie nationale française, et Sudoc (ABES) : Licence Ouverte Etalab. Détails dans « À propos »."/>
             <TextBlock DockPanel.Dock="Right" Text="{Binding EtatSources}" Foreground="{StaticResource Muted}" Margin="12,0,0,0"
                        TextTrimming="CharacterEllipsis" MaxWidth="460" ToolTip="{Binding EtatSources}"
                        Visibility="{Binding EtatSources, Converter={StaticResource VideVersCache}}"/>

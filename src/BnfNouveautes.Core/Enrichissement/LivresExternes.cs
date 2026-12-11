@@ -106,7 +106,8 @@ public static class FusionSources
     }
 }
 
-public sealed record ProgressionDecouverte(int Requetes, int NoticesLues, int Retenus, string Message);
+/// <param name="Fraction">Avancement de 0 à 1 (tranches d'ISBN parcourues, et position dans la tranche en cours).</param>
+public sealed record ProgressionDecouverte(int Requetes, int NoticesLues, int Retenus, string Message, double Fraction = 0);
 
 /// <summary>
 /// Découverte de livres dans le Sudoc (SRU https://www.sudoc.abes.fr/cbs/sru/).
@@ -189,6 +190,7 @@ public sealed class DecouverteSudoc
             trancheDepart = reprise.Tranche + 1;
             if (trancheDepart >= Tranches.Length) { anneeDepart--; trancheDepart = 0; }
         }
+        double nombreTranches = Math.Max(1, (aujourdhui.Year - depuis.Year + 1) * Tranches.Length);
         for (int annee = anneeDepart; annee >= depuis.Year; annee--)
         {
             for (int t = annee == anneeDepart ? trancheDepart : 0; t < Tranches.Length; t++)
@@ -203,8 +205,11 @@ public sealed class DecouverteSudoc
                     lues += livres.Count;
                     foreach (var l in livres.Where(l => ARetenir(l, depuis, eansBnf)))
                         parEan.TryAdd(ServiceEnrichissement.Ean(l), l);
+                    var dansTranche = total > 0 ? Math.Min(1.0, (debut - 1 + TaillePage) / (double)total) : 1.0;
+                    var fraction = ((aujourdhui.Year - annee) * Tranches.Length + t + dansTranche) / nombreTranches;
                     progression?.Report(new(requetes, lues, parEan.Count,
-                        $"Sudoc : {lues:N0} notices lues ({annee}, ISBN {tranche}…), {parEan.Count:N0} livres absents de la BnF"));
+                        $"Sudoc : {lues:N0} notices lues ({annee}, ISBN {tranche}…), {parEan.Count:N0} livres absents de la BnF",
+                        Math.Clamp(fraction, 0, 1)));
                     if (livres.Count == 0 || debut + TaillePage > total) break;
                     await Task.Delay(PauseEntreAppels, ct).ConfigureAwait(false);
                 }

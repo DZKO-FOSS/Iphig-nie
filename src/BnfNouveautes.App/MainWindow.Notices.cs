@@ -43,6 +43,15 @@ public partial class MainWindow
             MenuCompleterPanier.Items.Add(item);
         }
         MenuCompleterPanier.IsEnabled = !_importEnCours && MenuCompleterPanier.Items.Count > 0;
+
+        // Web services Moccam bloqués par le site (filtre anti-robots) : actions grisées, l'import de fichiers reste possible.
+        if (!MoccamClient.WebServicesDisponibles)
+            foreach (var item in new[] { MenuPanierMoccam, MenuCompleterSelection, MenuCompleterPanier })
+            {
+                item.IsEnabled = false;
+                item.ToolTip = "Indisponible : Moccam bloque les appels des programmes (voir docs/MOCCAM.md)";
+                ToolTipService.SetShowOnDisabled(item, true);
+            }
     }
 
     private async void ImporterFichier_Click(object sender, RoutedEventArgs e)

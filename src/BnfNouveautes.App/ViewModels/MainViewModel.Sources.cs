@@ -114,7 +114,8 @@ public sealed partial class MainViewModel
         // Tâche en cours et non annulée : rien à faire (sauf nouvelle découverte demandée).
         if (!_tacheSources.IsCompleted && _ctsSources is { IsCancellationRequested: false })
         {
-            if (!decouvrir) return;
+            // Nouvelle liste (BnF chargée pendant la découverte) : les compléments reprennent sans attendre.
+            if (!decouvrir) { _reveil.Release(); return; }
             ArreterSourcesExternes();
         }
         _ctsSources = new CancellationTokenSource();
@@ -162,15 +163,37 @@ public sealed partial class MainViewModel
         }
     }
 
+    private bool _sudocEnCours;
+    /// <summary>Vrai pendant la découverte Sudoc (barre de chargement sous celle de la BnF).</summary>
+    public bool SudocEnCours { get => _sudocEnCours; private set => Set(ref _sudocEnCours, value); }
+
+    private double _progressionSudoc;
+    public double ProgressionSudoc { get => _progressionSudoc; private set => Set(ref _progressionSudoc, value); }
+
+    private string _messageSudoc = "";
+    public string MessageSudoc { get => _messageSudoc; private set => Set(ref _messageSudoc, value); }
+
+    /// <summary>Sans base BnF (premier lancement, en parallèle du chargement BnF) : fenêtre des 3 derniers mois.</summary>
+    private static readonly TimeSpan FenetreSansBnf = TimeSpan.FromDays(92);
+
     private async Task DecouvrirSudocAsync(CancellationToken ct)
     {
-        if (_bnf.Count == 0) return;
         var chrono = Stopwatch.StartNew();
-        var depuis = _bnf.Min(l => l.DateNotice) ?? DateTime.Today.AddYears(-1);
+        // La découverte tourne en même temps que le chargement BnF : elle part de la base BnF déjà connue
+        // (ou de rien au premier lancement) ; la fusion par EAN écarte ensuite les livres que la BnF a aussi.
+        var depuis = _bnf.Count > 0 ? _bnf.Min(l => l.DateNotice) ?? DateTime.Today.AddYears(-1) : DateTime.Today - FenetreSansBnf;
         var eans = _bnf.Select(ServiceEnrichissement.Ean).Where(e => e.Length > 0).ToHashSet();
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd("Iphigenie-Prototype/0.1");
-        var progression = new Progress<ProgressionDecouverte>(p => EtatSources = p.Message);
+        SudocEnCours = true;
+        ProgressionSudoc = 0;
+        MessageSudoc = "Connexion au Sudoc…";
+        var progression = new Progress<ProgressionDecouverte>(p =>
+        {
+            if (!SudocEnCours) return;
+            ProgressionSudoc = 100 * p.Fraction;
+            MessageSudoc = p.Message;
+        });
         // Découverte interrompue récemment (application fermée avant la fin) : on la reprend au lieu de tout recommencer.
         var reprise = _externes.SudocEnCours is { } r && DateTime.Now - r.Debut < IntervalleDecouverte ? r : null;
         // Après chaque tranche (fil de l'interface) : avancement enregistré, livres déjà trouvés affichés.
@@ -205,6 +228,11 @@ public sealed partial class MainViewModel
         {
             // Sudoc injoignable : on garde les livres de la découverte précédente.
             DossierDonnees.Journaliser($"Découverte Sudoc impossible : {ex.Message}");
+        }
+        finally
+        {
+            SudocEnCours = false;
+            MessageSudoc = "";
         }
     }
 
