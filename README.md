@@ -63,7 +63,7 @@ dotnet publish src\BnfNouveautes.App -c Release -r win-x64 --self-contained -p:P
 - **Fiche** : cliquer une ligne affiche la couverture en grand,
   les contributeurs, la collection, les sujets, le résumé et le prix déclaré.
   Double-clic : ouvre la notice sur catalogue.bnf.fr (ou sur le Sudoc pour un livre venu du Sudoc).
-- **Autres sources** (case « Compléter avec Sudoc et Google Books », cochée par défaut) :
+- **Autres sources** (Sudoc et Google Books, toujours actives) :
   les livres du Sudoc absents de la BnF s'ajoutent à la liste (source « Sudoc »), et chaque
   notice est complétée, sans jamais écraser la BnF, par le résumé, les sujets, les pages, le prix,
   les catégories Google et le nombre de bibliothèques Sudoc. Colonnes « Source » et « Biblio. Sudoc »,

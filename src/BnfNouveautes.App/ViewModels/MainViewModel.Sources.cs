@@ -99,7 +99,7 @@ public sealed partial class MainViewModel
     /// <summary>Le livre sélectionné passe en tête de la file des compléments.</summary>
     partial void SelectionChangee(Book? livre)
     {
-        if (livre == null || !SourcesExternes || !_service.AConsulter(livre)) return;
+        if (livre == null || !_service.AConsulter(livre)) return;
         _prioritaire = livre;
         _reveil.Release();
     }
@@ -110,7 +110,6 @@ public sealed partial class MainViewModel
     /// </summary>
     private void DemarrerSourcesExternes(bool decouvrir)
     {
-        if (!SourcesExternes) return;
         // Tâche en cours et non annulée : rien à faire (sauf nouvelle découverte demandée).
         if (!_tacheSources.IsCompleted && _ctsSources is { IsCancellationRequested: false })
         {

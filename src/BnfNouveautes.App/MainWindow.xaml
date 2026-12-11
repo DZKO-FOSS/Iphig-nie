@@ -480,8 +480,6 @@
                         <StackPanel Orientation="Horizontal">
                             <CheckBox Content="Afficher les guides touristiques" IsChecked="{Binding AfficherGuides}" Margin="0,0,18,0"/>
                             <CheckBox Content="Afficher les livres en langue étrangère" IsChecked="{Binding AfficherLanguesEtrangeres}" Margin="0,0,18,0"/>
-                            <CheckBox Content="Compléter avec Sudoc et Google Books" IsChecked="{Binding SourcesExternes}" Margin="0,0,18,0"
-                                      ToolTip="Ajoute à la liste les livres du Sudoc absents de la BnF, et complète les notices (résumé, sujets, pages, prix, bibliothèques). La notice BnF n'est jamais modifiée."/>
                             <StackPanel Orientation="Horizontal" Visibility="{Binding PlusieursSources, Converter={StaticResource VideVersCache}}">
                                 <TextBlock Text="Source :" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                 <ItemsControl ItemsSource="{Binding SourcesFiltre}">

@@ -9,12 +9,6 @@ public sealed class Preferences
     /// <summary>Affiche et filtre les genres selon la classification simplifiée en 12 genres.</summary>
     public bool Classification12Genres { get; set; }
 
-    /// <summary>
-    /// Utiliser le Sudoc et Google Books : livres absents de la BnF ajoutés à la liste, et notices complétées.
-    /// Activé par défaut (aussi pour un ancien fichier sans ce réglage).
-    /// </summary>
-    public bool SourcesExternes { get; set; } = true;
-
     /// <summary>Adresse des web services Moccam (l'identifiant et le mot de passe sont dans le Gestionnaire d'identifiants Windows).</summary>
     public string AdresseMoccam { get; set; } = "";
 }

@@ -60,7 +60,6 @@ public sealed partial class MainViewModel : ObservableObject
 
         var preferences = _preferencesStore.Charger();
         _classification12 = preferences.Classification12Genres;
-        _sourcesExternes = preferences.SourcesExternes;
         AdresseMoccam = preferences.AdresseMoccam;
         _externes = _storeExternes.Charger();
         // Clé Google Books du Gestionnaire d'identifiants Windows (sinon variable d'environnement, sinon sans clé).
@@ -90,24 +89,9 @@ public sealed partial class MainViewModel : ObservableObject
 
     public bool ClassificationBnf => !Classification12Genres;
 
-    private bool _sourcesExternes = true;
-    /// <summary>Sudoc et Google Books : ajout des livres absents de la BnF et compléments des notices.</summary>
-    public bool SourcesExternes
-    {
-        get => _sourcesExternes;
-        set
-        {
-            if (!Set(ref _sourcesExternes, value)) return;
-            EnregistrerPreferences();
-            if (value) DemarrerSourcesExternes(decouvrir: false);
-            else ArreterSourcesExternes();
-            _ = RafraichirListeAsync();
-        }
-    }
-
     private void EnregistrerPreferences()
     {
-        try { _preferencesStore.Enregistrer(new Preferences { Classification12Genres = _classification12, SourcesExternes = _sourcesExternes, AdresseMoccam = AdresseMoccam }); }
+        try { _preferencesStore.Enregistrer(new Preferences { Classification12Genres = _classification12, AdresseMoccam = AdresseMoccam }); }
         catch { /* préférence non enregistrée : sans conséquence */ }
     }
 
@@ -364,18 +348,14 @@ public sealed partial class MainViewModel : ObservableObject
     {
         var version = ++_versionChargement;
         _bnf = bnf;
-        // Les livres importés (Moccam) restent affichés même si Sudoc / Google Books sont désactivés.
-        var avecSources = SourcesExternes;
-        var externes = (avecSources ? _externes.Tous : _externes.Importes).ToList();
+        // Sudoc et Google Books sont toujours utilisés : livres ajoutés et compléments des notices.
+        var externes = _externes.Tous.ToList();
         var service = _service; // chargé ici (fil de l'interface), pas dans la tâche de fond
         var (livres, recherche, editeurs) = await Task.Run(() =>
         {
             var fusion = FusionSources.Fusionner(bnf, externes);
             foreach (var l in fusion)
-            {
-                var c = ServiceEnrichissement.Ean(l) is { Length: > 0 } ean ? service.Obtenir(ean) : null;
-                l.Complement = avecSources || c?.Moccam == null ? (avecSources ? c : null) : new Complement { Ean = c.Ean, Moccam = c.Moccam };
-            }
+                l.Complement = ServiceEnrichissement.Ean(l) is { Length: > 0 } ean ? service.Obtenir(ean) : null;
             return (fusion, new RechercheLivres(fusion),
                 fusion.SelectMany(l => l.Editeurs).Distinct(StringComparer.OrdinalIgnoreCase)
                       .OrderBy(e => e, StringComparer.Create(Fr, true)).ToList());

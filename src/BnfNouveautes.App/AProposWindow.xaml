@@ -44,7 +44,8 @@
         </TextBlock>
 
         <TextBlock TextWrapping="Wrap" Foreground="#5F6B7A" Margin="0,0,0,4">
-            Données : BnF, Bibliographie nationale française, et Sudoc (ABES), sous Licence Ouverte Etalab.
+            Sources : BnF (Bibliographie nationale française) et Sudoc (ABES), sous Licence Ouverte Etalab ;
+            Google Books (résumés, catégories, couvertures) et Open Library (couvertures).
             Les couvertures et les données Google Books restent soumises aux droits de leurs auteurs et ne sont pas redistribuées.
         </TextBlock>
 
