@@ -251,7 +251,7 @@ public sealed partial class MainViewModel : ObservableObject
         if (EnCours) return;
         EnCours = true;
         Progression = 0;
-        MessageProgression = "Connexion à la BnF…";
+        MessageProgression = ConnexionBnf;
         _cts = new CancellationTokenSource();
         try
         {
@@ -263,7 +263,7 @@ public sealed partial class MainViewModel : ObservableObject
             {
                 if (finie) return;
                 Progression = Math.Min(100, 100.0 * p.LivresRecuperes / Math.Max(1, p.Objectif));
-                MessageProgression = "BnF : " + p.Message;
+                MessageProgression = p.Message;
             });
             // Comme pour le Sudoc : après chaque fenêtre de dates, avancement enregistré (reprise après fermeture)
             // et livres déjà reçus affichés, complétés par les plus anciens de la base précédente.
@@ -325,7 +325,7 @@ public sealed partial class MainViewModel : ObservableObject
             EnCours = false;
             _cts?.Dispose();
             _cts = null;
-            if (MessageProgression.StartsWith("Connexion", StringComparison.Ordinal)) MessageProgression = "";
+            if (MessageProgression == ConnexionBnf) MessageProgression = "";
             MettreAJourStatut();
         }
 
@@ -333,6 +333,8 @@ public sealed partial class MainViewModel : ObservableObject
         // (ou on les lance si elles ne l'étaient pas, par exemple après une annulation).
         if (_bnf.Count > 0) DemarrerSourcesExternes(decouvrir: false);
     }
+
+    private const string ConnexionBnf = "BnF · connexion…";
 
     /// <summary>Un seul enregistrement du catalogue à la fois (avancement d'un rechargement et résultat final).</summary>
     private readonly SemaphoreSlim _verrouCatalogue = new(1, 1);

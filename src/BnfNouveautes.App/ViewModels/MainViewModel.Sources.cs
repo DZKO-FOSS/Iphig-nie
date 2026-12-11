@@ -191,7 +191,7 @@ public sealed partial class MainViewModel
         http.DefaultRequestHeaders.UserAgent.ParseAdd("Iphigenie-Prototype/0.1");
         SudocEnCours = true;
         ProgressionSudoc = 0;
-        MessageSudoc = "Connexion au Sudoc…";
+        MessageSudoc = "Sudoc · connexion…";
         var progression = new Progress<ProgressionDecouverte>(p =>
         {
             if (!SudocEnCours) return;

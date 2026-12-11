@@ -135,6 +135,12 @@ public sealed class DecouverteSudoc
 
     public DecouverteSudoc(HttpClient http) => _http = http;
 
+    private static readonly System.Globalization.CultureInfo Fr = System.Globalization.CultureInfo.GetCultureInfo("fr-FR");
+
+    /// <summary>Tranche d'ISBN lisible : « 97820 » → « 978-2-0… », « 97910 » → « 979-10… ».</summary>
+    public static string AfficherTranche(string tranche) =>
+        tranche.StartsWith("9782", StringComparison.Ordinal) ? $"978-2-{tranche[4..]}…" : $"{tranche[..3]}-{tranche[3..]}…";
+
     public static string Requete(int annee, string tranche) =>
         $"apu={annee} and tdo=b and lan=fre and isb={tranche}*";
 
@@ -193,6 +199,7 @@ public sealed class DecouverteSudoc
             if (trancheDepart >= Tranches.Length) { anneeDepart--; trancheDepart = 0; }
         }
         double nombreTranches = Math.Max(1, (aujourdhui.Year - depuis.Year + 1) * Tranches.Length);
+        var avancement = new Avancement("Sudoc", ((aujourdhui.Year - anneeDepart) * Tranches.Length + trancheDepart) / nombreTranches);
         for (int annee = anneeDepart; annee >= depuis.Year; annee--)
         {
             for (int t = annee == anneeDepart ? trancheDepart : 0; t < Tranches.Length; t++)
@@ -208,10 +215,11 @@ public sealed class DecouverteSudoc
                     foreach (var l in livres.Where(l => ARetenir(l, depuis, eansBnf)))
                         parEan.TryAdd(ServiceEnrichissement.Ean(l), l);
                     var dansTranche = total > 0 ? Math.Min(1.0, (debut - 1 + TaillePage) / (double)total) : 1.0;
-                    var fraction = ((aujourdhui.Year - annee) * Tranches.Length + t + dansTranche) / nombreTranches;
+                    var fraction = Math.Clamp(((aujourdhui.Year - annee) * Tranches.Length + t + dansTranche) / nombreTranches, 0, 1);
                     progression?.Report(new(requetes, lues, parEan.Count,
-                        $"Sudoc : {lues:N0} notices lues ({annee}, ISBN {tranche}…), {parEan.Count:N0} livres absents de la BnF",
-                        Math.Clamp(fraction, 0, 1)));
+                        avancement.Message(fraction,
+                            $"{lues.ToString("N0", Fr)} notices lues · livres de {annee}, ISBN {AfficherTranche(tranche)}"),
+                        fraction));
                     if (livres.Count == 0 || debut + TaillePage > total) break;
                     await Task.Delay(PauseEntreAppels, ct).ConfigureAwait(false);
                 }

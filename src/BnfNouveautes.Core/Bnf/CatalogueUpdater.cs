@@ -5,6 +5,39 @@ using BnfNouveautes.Core.Storage;
 
 namespace BnfNouveautes.Core.Bnf;
 
+/// <summary>
+/// Texte d'avancement commun aux chargements (BnF, Sudoc) : « Source · 12 % · détail · environ 9 min restante(s) ».
+/// Le temps restant suit la vitesse observée depuis le début (ou la reprise) du chargement.
+/// </summary>
+public sealed class Avancement
+{
+    private readonly string _source;
+    private readonly double _depart;
+    private readonly Stopwatch _chrono = Stopwatch.StartNew();
+
+    /// <param name="depart">Avancement au démarrage (une reprise ne part pas de zéro).</param>
+    public Avancement(string source, double depart = 0)
+    {
+        _source = source;
+        _depart = Math.Clamp(depart, 0, 1);
+    }
+
+    public string Message(double fraction, string detail)
+    {
+        fraction = Math.Clamp(fraction, 0, 1);
+        return $"{_source} · {Math.Floor(fraction * 100)} % · {detail}{Reste(fraction)}";
+    }
+
+    private string Reste(double fraction)
+    {
+        var fait = fraction - _depart;
+        var ecoule = _chrono.Elapsed.TotalSeconds;
+        if (fait < 0.01 || ecoule < 10 || fraction >= 1) return "";
+        var secondes = (1 - fraction) * ecoule / fait;
+        return secondes < 60 ? " · moins d'une minute restante" : $" · environ {Math.Ceiling(secondes / 60)} min restante(s)";
+    }
+}
+
 public sealed record ProgressionMiseAJour(int LivresRecuperes, int Objectif, DateTime FenetreDu, DateTime FenetreAu, string Message);
 
 /// <summary>Résultat d'une mise à jour : la nouvelle liste, et comment elle a été obtenue.</summary>
@@ -64,7 +97,6 @@ public sealed class CatalogueUpdater
         int utiles = 0;
         var fin = Aujourdhui().Date.AddDays(1);
         var limite = fin.AddDays(-JoursMaximum);
-        var chrono = Stopwatch.StartNew();
         var debutRechargement = DateTime.Now;
 
         if (reprise?.RechargementEnCours is { } etat && etat.ProchaineFin < fin && etat.ProchaineFin > limite)
@@ -79,12 +111,14 @@ public sealed class CatalogueUpdater
             debutRechargement = etat.Debut;
         }
 
+        var avancement = new Avancement("BnF", Math.Min(1.0, utiles / (double)Objectif));
         while (utiles < Objectif && fin > limite)
         {
             var debut = fin.AddDays(-JoursParFenetre);
             var requete = BnfSruClient.RequeteNouveautes(debut, fin);
-            progression?.Report(new(utiles, Objectif, debut, fin,
-                $"{Nombre(Math.Min(utiles, Objectif))} / {Nombre(Objectif)} livres · notices du {debut:dd/MM/yyyy} au {fin.AddDays(-1):dd/MM/yyyy}…{Reste(utiles, chrono.Elapsed)}"));
+            string Message() => avancement.Message(utiles / (double)Objectif,
+                $"{Nombre(Math.Min(utiles, Objectif))} / {Nombre(Objectif)} livres · notices du {debut:dd/MM/yyyy} au {fin.AddDays(-1):dd/MM/yyyy}");
+            progression?.Report(new(utiles, Objectif, debut, fin, Message()));
 
             await foreach (var page in _source.ParcourirAsync(requete, ct).ConfigureAwait(false))
             {
@@ -95,8 +129,7 @@ public sealed class CatalogueUpdater
                     parArk[cle] = livre;
                     if (CompteDansObjectif(livre)) utiles++;
                 }
-                progression?.Report(new(utiles, Objectif, debut, fin,
-                    $"{Nombre(Math.Min(utiles, Objectif))} / {Nombre(Objectif)} livres · notices du {debut:dd/MM/yyyy} au {fin.AddDays(-1):dd/MM/yyyy}{Reste(utiles, chrono.Elapsed)}"));
+                progression?.Report(new(utiles, Objectif, debut, fin, Message()));
             }
             fin = debut;
             apresFenetre?.Invoke(new EtatRechargement { Debut = debutRechargement, ProchaineFin = fin },
@@ -104,14 +137,6 @@ public sealed class CatalogueUpdater
         }
 
         return Selectionner(Trier(parArk.Values), Objectif, CompteDansObjectif);
-    }
-
-    /// <summary>Estimation du temps restant, d'après la vitesse observée.</summary>
-    private string Reste(int utiles, TimeSpan ecoule)
-    {
-        if (utiles < 200 || ecoule.TotalSeconds < 5 || utiles >= Objectif) return "";
-        var secondes = (Objectif - utiles) / (utiles / ecoule.TotalSeconds);
-        return secondes < 60 ? " · moins d'une minute restante" : $" · environ {Math.Ceiling(secondes / 60)} min restante(s)";
     }
 
     private static string Nombre(int n) => n.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("fr-FR"));
@@ -170,6 +195,7 @@ public sealed class CatalogueUpdater
     private async Task<(List<Book> Livres, string? Trop)> ModifieesAsync(DateTime depuis, IProgress<ProgressionMiseAJour>? progression, CancellationToken ct)
     {
         var nouveaux = new List<Book>();
+        var avancement = new Avancement("BnF");
         await foreach (var page in _source.ParcourirAsync(BnfSruClient.RequeteModifiees(depuis), ct).ConfigureAwait(false))
         {
             var total = page.NombreTotal;
@@ -177,7 +203,8 @@ public sealed class CatalogueUpdater
                 return (nouveaux, $"{Nombre(total)} notices modifiées depuis le {depuis:dd/MM/yyyy}");
             nouveaux.AddRange(page.Livres);
             progression?.Report(new(nouveaux.Count, Math.Max(total, 1), depuis, Aujourdhui(),
-                $"Mise à jour : {Nombre(nouveaux.Count)} / {Nombre(total)} notices modifiées depuis le {depuis:dd/MM/yyyy}"));
+                avancement.Message(nouveaux.Count / (double)Math.Max(total, 1),
+                    $"mise à jour : {Nombre(nouveaux.Count)} / {Nombre(total)} notices modifiées depuis le {depuis:dd/MM/yyyy}")));
         }
         return (nouveaux, null);
     }
