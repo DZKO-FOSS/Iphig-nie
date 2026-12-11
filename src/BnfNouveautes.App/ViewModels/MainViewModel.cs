@@ -40,7 +40,8 @@ public sealed partial class MainViewModel : ObservableObject
         _debounce.Tick += (_, _) => { _debounce.Stop(); AppliquerFiltres(); };
 
         MettreAJourCommand = new RelayCommand(_ => ForcerMiseAJourAsync(), _ => !EnCours);
-        AnnulerCommand = new RelayCommand(() => _cts?.Cancel(), () => EnCours);
+        // Annuler arrête les deux chargements en cours : BnF et recherche Sudoc (les compléments continuent).
+        AnnulerCommand = new RelayCommand(() => { _cts?.Cancel(); _ctsDecouverte?.Cancel(); }, () => ChargementEnCours);
         EffacerFiltresCommand = new RelayCommand(EffacerFiltres);
         OuvrirNoticeCommand = new RelayCommand(OuvrirNotice, () => Selection != null);
         RetirerDuPanierCommand = new RelayCommand(p => { if (p is LignePanier l) Paniers.Contenant(l)?.Retirer(l); return Task.CompletedTask; });
@@ -162,7 +163,10 @@ public sealed partial class MainViewModel : ObservableObject
     // ---------- État ----------
 
     private bool _enCours;
-    public bool EnCours { get => _enCours; private set { if (Set(ref _enCours, value)) CommandManagerRequery(); } }
+    public bool EnCours { get => _enCours; private set { if (Set(ref _enCours, value)) { OnPropertyChanged(nameof(ChargementEnCours)); CommandManagerRequery(); } } }
+
+    /// <summary>Chargement BnF ou recherche Sudoc en cours (bouton « Annuler »).</summary>
+    public bool ChargementEnCours => EnCours || SudocEnCours;
 
     private string _messageProgression = "";
     public string MessageProgression { get => _messageProgression; private set => Set(ref _messageProgression, value); }

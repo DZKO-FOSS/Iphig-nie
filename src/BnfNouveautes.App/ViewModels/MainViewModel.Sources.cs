@@ -164,7 +164,19 @@ public sealed partial class MainViewModel
 
     private bool _sudocEnCours;
     /// <summary>Vrai pendant la découverte Sudoc (barre de chargement sous celle de la BnF).</summary>
-    public bool SudocEnCours { get => _sudocEnCours; private set => Set(ref _sudocEnCours, value); }
+    public bool SudocEnCours
+    {
+        get => _sudocEnCours;
+        private set
+        {
+            if (!Set(ref _sudocEnCours, value)) return;
+            OnPropertyChanged(nameof(ChargementEnCours));
+            CommandManagerRequery();
+        }
+    }
+
+    /// <summary>Annulation de la seule recherche Sudoc (bouton « Annuler ») ; les compléments continuent.</summary>
+    private CancellationTokenSource? _ctsDecouverte;
 
     private double _progressionSudoc;
     public double ProgressionSudoc { get => _progressionSudoc; private set => Set(ref _progressionSudoc, value); }
@@ -213,9 +225,11 @@ public sealed partial class MainViewModel
                 _ = RafraichirListeAsync();
             }
         });
+        using var annulation = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        _ctsDecouverte = annulation;
         try
         {
-            var trouves = await new DecouverteSudoc(http).DecouvrirAsync(depuis, eans, DateTime.Today, progression, ct,
+            var trouves = await new DecouverteSudoc(http).DecouvrirAsync(depuis, eans, DateTime.Today, progression, annulation.Token,
                 reprise, etat => ((IProgress<EtatDecouverte>)avancement).Report(etat));
             finie = true;
             _externes.Sudoc = trouves;
@@ -225,6 +239,11 @@ public sealed partial class MainViewModel
             DossierDonnees.Journaliser($"Découverte Sudoc : {trouves.Count} livres absents de la BnF en {chrono.Elapsed.TotalMinutes:0.0} min.");
             await RafraichirListeAsync();
         }
+        catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+        {
+            // Bouton « Annuler » : avancement gardé (reprise au prochain lancement), les compléments continuent.
+            DossierDonnees.Journaliser("Recherche Sudoc annulée : elle reprendra au prochain lancement.");
+        }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             // Sudoc injoignable : on garde les livres de la découverte précédente.
@@ -232,6 +251,7 @@ public sealed partial class MainViewModel
         }
         finally
         {
+            _ctsDecouverte = null;
             SudocEnCours = false;
             MessageSudoc = "";
         }

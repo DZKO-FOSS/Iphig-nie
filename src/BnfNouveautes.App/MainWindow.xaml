@@ -363,7 +363,8 @@
                     Command="{Binding MettreAJourCommand}"
                     ToolTip="Recharge les 10 000 dernières notices de la Bibliographie nationale française depuis la BnF, puis relance la recherche des livres du Sudoc absents de la BnF"/>
             <Button Grid.Column="2" Margin="6,0,0,0" Content="Annuler" Command="{Binding AnnulerCommand}"
-                    Visibility="{Binding EnCours, Converter={StaticResource VideVersCache}}"/>
+                    ToolTip="Arrête le chargement BnF et la recherche Sudoc en cours (ils reprendront au prochain lancement)"
+                    Visibility="{Binding ChargementEnCours, Converter={StaticResource VideVersCache}}"/>
             <Button x:Name="BoutonNotices" Grid.Column="3" Margin="6,0,0,0" Click="BoutonNotices_Click"
                     ToolTip="Importer des notices (fichier UNIMARC, Moccam) et exporter les EAN affichés">
                 <StackPanel Orientation="Horizontal">
