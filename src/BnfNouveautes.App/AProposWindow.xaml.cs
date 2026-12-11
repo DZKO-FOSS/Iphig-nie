@@ -3,6 +3,8 @@ using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Windows;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Navigation;
 
 namespace BnfNouveautes.App;
@@ -15,9 +17,17 @@ public partial class AProposWindow : Window
 
     private const string UrlLicence = "https://www.gnu.org/licenses/agpl-3.0.html";
 
-    public AProposWindow()
+    /// <param name="comparatif">Comparatif Sudoc / BnF affiché en arc-en-ciel (null : rien à comparer).</param>
+    public AProposWindow(string? comparatif = null)
     {
         InitializeComponent();
+        if (!string.IsNullOrEmpty(comparatif))
+        {
+            Comparatif.Text = comparatif;
+            Comparatif.Visibility = Visibility.Visible;
+            DecalageArcEnCiel.BeginAnimation(TranslateTransform.XProperty,
+                new DoubleAnimation(0, 300, TimeSpan.FromSeconds(3)) { RepeatBehavior = RepeatBehavior.Forever });
+        }
         var assembly = Assembly.GetExecutingAssembly();
         var produit = assembly.GetCustomAttribute<AssemblyProductAttribute>()?.Product ?? "Iphigénie";
         var version = assembly.GetName().Version;

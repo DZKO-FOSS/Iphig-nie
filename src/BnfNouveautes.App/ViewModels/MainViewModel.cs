@@ -258,18 +258,44 @@ public sealed partial class MainViewModel : ObservableObject
             var debut = DateTime.Now;
             using var client = new BnfSruClient();
             var updater = new CatalogueUpdater(client) { Objectif = CatalogueUpdater.ObjectifParDefaut };
+            bool finie = false;
             var progress = new Progress<ProgressionMiseAJour>(p =>
             {
+                if (finie) return;
                 Progression = Math.Min(100, 100.0 * p.LivresRecuperes / Math.Max(1, p.Objectif));
-                MessageProgression = p.Message;
+                MessageProgression = "BnF : " + p.Message;
             });
+            // Comme pour le Sudoc : après chaque fenêtre de dates, avancement enregistré (reprise après fermeture)
+            // et livres déjà reçus affichés, complétés par les plus anciens de la base précédente.
+            var precedents = _local?.Livres ?? new List<Book>();
+            var avancement = new Progress<(EtatRechargement Etat, List<Book> Recus)>(a =>
+            {
+                if (finie) return;
+                var affiches = CatalogueUpdater.Fusionner(
+                    precedents.Where(l => l.DateNotice is not { } d || d < a.Etat.ProchaineFin), a.Recus,
+                    updater.Objectif, updater.CompteDansObjectif);
+                var partiel = new CatalogueLocal
+                {
+                    DerniereMiseAJour = _local?.DerniereMiseAJour, Objectif = updater.Objectif,
+                    Livres = affiches, RechargementEnCours = a.Etat,
+                };
+                _local = partiel;
+                _ = EnregistrerPartielAsync(partiel, () => finie);
+                _ = ChargerAsync(affiches);
+            });
+            void ApresFenetre(EtatRechargement etat, List<Book> recus) =>
+                ((IProgress<(EtatRechargement, List<Book>)>)avancement).Report((etat, recus));
+
             var chrono = Stopwatch.StartNew();
             var resultat = complete
-                ? new ResultatMiseAJour(await updater.RecupererDerniersLivresAsync(progress, _cts.Token), true, 0, chrono.Elapsed)
-                : await updater.MettreAJourAsync(_local, progress, _cts.Token);
+                ? new ResultatMiseAJour(await updater.RecupererDerniersLivresAsync(progress, _cts.Token, apresFenetre: ApresFenetre), true, 0, chrono.Elapsed)
+                : await updater.MettreAJourAsync(_local, progress, _cts.Token, ApresFenetre);
+            finie = true;
 
             var catalogue = new CatalogueLocal { DerniereMiseAJour = debut, Objectif = updater.Objectif, Livres = resultat.Livres };
-            await _store.EnregistrerAsync(catalogue);
+            await _verrouCatalogue.WaitAsync();
+            try { await _store.EnregistrerAsync(catalogue); }
+            finally { _verrouCatalogue.Release(); }
             _local = catalogue;
             _derniereMiseAJour = debut;
             // Rien de nouveau : inutile de recharger la grille.
@@ -281,7 +307,9 @@ public sealed partial class MainViewModel : ObservableObject
         }
         catch (OperationCanceledException)
         {
-            MessageProgression = "Mise à jour annulée : la base précédente est conservée.";
+            MessageProgression = _local?.RechargementEnCours != null
+                ? "Mise à jour BnF interrompue : les livres déjà reçus sont gardés, elle reprendra au prochain lancement."
+                : "Mise à jour annulée : la base précédente est conservée.";
         }
         catch (Exception ex) when (silencieux)
         {
@@ -304,6 +332,18 @@ public sealed partial class MainViewModel : ObservableObject
         // Sources externes déjà lancées en même temps que la BnF : on les réveille avec la nouvelle liste
         // (ou on les lance si elles ne l'étaient pas, par exemple après une annulation).
         if (_bnf.Count > 0) DemarrerSourcesExternes(decouvrir: false);
+    }
+
+    /// <summary>Un seul enregistrement du catalogue à la fois (avancement d'un rechargement et résultat final).</summary>
+    private readonly SemaphoreSlim _verrouCatalogue = new(1, 1);
+
+    /// <summary>Enregistre l'avancement d'un rechargement, sauf s'il est déjà terminé (le résultat final ne doit pas être écrasé).</summary>
+    private async Task EnregistrerPartielAsync(CatalogueLocal partiel, Func<bool> termine)
+    {
+        await _verrouCatalogue.WaitAsync();
+        try { if (!termine()) await _store.EnregistrerAsync(partiel); }
+        catch (Exception ex) { DossierDonnees.Journaliser($"Avancement BnF non enregistré : {ex.Message}"); }
+        finally { _verrouCatalogue.Release(); }
     }
 
     /// <summary>Livres BnF (sans les ajouts des autres sources).</summary>

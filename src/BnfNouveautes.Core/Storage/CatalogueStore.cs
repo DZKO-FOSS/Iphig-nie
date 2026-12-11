@@ -18,6 +18,23 @@ public sealed class CatalogueLocal
 
     public string Source { get; set; } = "BnF – Bibliographie nationale française (API SRU)";
     public List<Book> Livres { get; set; } = new();
+
+    /// <summary>
+    /// Rechargement complet interrompu (application fermée, réseau coupé) : point de reprise.
+    /// <see cref="Livres"/> contient alors les livres déjà reçus (et, plus anciens, ceux de la base précédente) ;
+    /// le rechargement reprend là où il s'était arrêté, comme la découverte Sudoc.
+    /// </summary>
+    public EtatRechargement? RechargementEnCours { get; set; }
+}
+
+/// <summary>Avancement d'un rechargement complet BnF, enregistré après chaque fenêtre de dates.</summary>
+public sealed class EtatRechargement
+{
+    /// <summary>Début du rechargement (les notices modifiées depuis sont relues à la fin d'une reprise).</summary>
+    public DateTime Debut { get; set; }
+
+    /// <summary>Fin (exclue) de la prochaine fenêtre à lire : les notices créées à partir de cette date sont déjà reçues.</summary>
+    public DateTime ProchaineFin { get; set; }
 }
 
 /// <summary>

@@ -114,6 +114,47 @@ public class MiseAJourTests
     }
 
     [Fact]
+    public async Task Le_rechargement_complet_donne_les_livres_recus_apres_chaque_fenetre()
+    {
+        int n = 0;
+        var source = new SourceSimulee(_ => { n++; return Page(Livre($"l{n}a", n * 14), Livre($"l{n}b", n * 14 + 1)); });
+        var maj = new CatalogueUpdater(source) { Objectif = 5, Aujourdhui = () => Aujourdhui };
+        var etapes = new List<(EtatRechargement Etat, List<Book> Livres)>();
+
+        await maj.RecupererDerniersLivresAsync(apresFenetre: (e, l) => etapes.Add((e, l)));
+
+        Assert.Equal(new[] { 2, 4, 5 }, etapes.Select(e => e.Livres.Count));
+        Assert.Equal(new[] { Aujourdhui.AddDays(-13), Aujourdhui.AddDays(-27), Aujourdhui.AddDays(-41) }, etapes.Select(e => e.Etat.ProchaineFin));
+        Assert.All(etapes, e => Assert.Equal(etapes[0].Etat.Debut, e.Etat.Debut));
+    }
+
+    [Fact]
+    public async Task Un_rechargement_interrompu_reprend_a_la_fenetre_suivante_puis_relit_les_modifications()
+    {
+        var source = new SourceSimulee(q => q.Contains("lastmodificationdate")
+            ? Page(Livre("recu1", 2, "Recu1 corrigé"))
+            : Page(Livre("plus-vieux", 30)));
+        var maj = new CatalogueUpdater(source) { Objectif = 3, Aujourdhui = () => Aujourdhui };
+        var interrompu = new CatalogueLocal
+        {
+            DerniereMiseAJour = Aujourdhui.AddDays(-20), Objectif = 3,
+            Livres = { Livre("recu1", 2), Livre("recu2", 10), Livre("ancienne-base", 40) },
+            RechargementEnCours = new EtatRechargement { Debut = Aujourdhui.AddDays(-1), ProchaineFin = Aujourdhui.AddDays(-13) },
+        };
+
+        Assert.NotNull(maj.RaisonRechargementComplet(interrompu));
+        var r = await maj.MettreAJourAsync(interrompu);
+
+        Assert.True(r.Complete);
+        // Reprise à la fenêtre qui finit le 27/11 (exclu), pas depuis aujourd'hui.
+        Assert.Contains("bib.creationdate < \"20261127\"", source.Requetes[0]);
+        // Puis relecture des notices modifiées depuis le début du rechargement (moins 2 jours de marge).
+        Assert.Contains("bib.lastmodificationdate >= \"20261207\"", source.Requetes[^1]);
+        // Les livres reçus avant l'interruption sont gardés (et mis à jour), l'ancienne base est remplacée.
+        Assert.Equal(new[] { "Recu1 corrigé", "recu2", "plus-vieux" }, r.Livres.Select(l => l.Titre));
+    }
+
+    [Fact]
     public async Task Le_rechargement_complet_s_arrete_a_3_ans()
     {
         var source = new SourceSimulee(_ => Page());

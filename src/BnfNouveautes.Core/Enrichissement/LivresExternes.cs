@@ -129,7 +129,9 @@ public sealed class DecouverteSudoc
     public TimeSpan PauseEntreAppels { get; init; } = TimeSpan.FromMilliseconds(500);
 
     /// <summary>Plafond de livres ajoutés (les plus récents d'abord).</summary>
-    public int Plafond { get; init; } = 5000;
+    public int Plafond { get; init; } = PlafondParDefaut;
+
+    public const int PlafondParDefaut = 5000;
 
     public DecouverteSudoc(HttpClient http) => _http = http;
 

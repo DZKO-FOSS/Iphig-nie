@@ -69,8 +69,13 @@ dotnet publish src\BnfNouveautes.App -c Release -r win-x64 --self-contained -p:P
   les catégories Google et le nombre de bibliothèques Sudoc. Colonnes « Source » et « Biblio. Sudoc »,
   filtre par source, section « Compléments » dans la fiche, avancement dans la barre d'état.
   La découverte Sudoc lit tous les livres en français de l'année, page par page : la première fois, elle
-  prend environ un quart d'heure. Les livres trouvés s'affichent au fur et à mesure, et si
-  l'application est fermée avant la fin, la découverte reprend au lancement suivant là où elle s'était arrêtée.
+  prend environ un quart d'heure.
+- **Chargements BnF et Sudoc** : ils tournent en même temps, chacun avec sa barre de progression. Les deux
+  sources se comportent de la même façon : les livres reçus s'affichent au fur et à mesure, et si
+  l'application est fermée avant la fin, le chargement reprend au lancement suivant là où il s'était arrêté.
+  « À propos » donne, pour le plaisir, le nombre de livres du Sudoc absents de la BnF.
+- **Moccam** : grisé pour l'instant, le site bloquant les appels des programmes (voir [docs/MOCCAM.md](docs/MOCCAM.md)) ;
+  les paniers exportés à la main restent importables.
 - **Notices** (bouton) : import de fichiers UNIMARC ISO 2709 et de paniers Moccam, compléments
   Moccam d'un livre ou d'un panier, export des EAN affichés. **Connexions** (bouton clé) : clé Google
   Books et identifiants Moccam, gardés dans le Gestionnaire d'identifiants Windows.

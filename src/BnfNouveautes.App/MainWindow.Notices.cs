@@ -16,7 +16,7 @@ public partial class MainWindow
     private bool _importEnCours;
 
     private void APropos_Click(object sender, RoutedEventArgs e) =>
-        new AProposWindow { Owner = this }.ShowDialog();
+        new AProposWindow(_vm.ComparatifSudoc()) { Owner = this }.ShowDialog();
 
     private void Connexions_Click(object sender, RoutedEventArgs e) =>
         new ConnexionsWindow(_vm) { Owner = this }.ShowDialog();

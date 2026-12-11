@@ -25,6 +25,24 @@
             <Run Text="Code source : "/><Hyperlink x:Name="LienSource" RequestNavigate="Lien_RequestNavigate"><Run x:Name="TexteLienSource"/></Hyperlink><Run x:Name="SourceAVenir" Text="(adresse du dépôt à venir)" Foreground="#5F6B7A"/>
         </TextBlock>
 
+        <!-- Pour le fun : comparatif Sudoc / BnF, en arc-en-ciel qui défile -->
+        <TextBlock x:Name="Comparatif" TextWrapping="Wrap" FontWeight="SemiBold" FontSize="14" Margin="0,0,0,12" Visibility="Collapsed">
+            <TextBlock.Foreground>
+                <LinearGradientBrush MappingMode="Absolute" StartPoint="0,0" EndPoint="300,0" SpreadMethod="Repeat">
+                    <LinearGradientBrush.Transform>
+                        <TranslateTransform x:Name="DecalageArcEnCiel"/>
+                    </LinearGradientBrush.Transform>
+                    <GradientStop Color="#E40303" Offset="0"/>
+                    <GradientStop Color="#FF8C00" Offset="0.17"/>
+                    <GradientStop Color="#D4A000" Offset="0.33"/>
+                    <GradientStop Color="#008026" Offset="0.5"/>
+                    <GradientStop Color="#004DFF" Offset="0.67"/>
+                    <GradientStop Color="#750787" Offset="0.83"/>
+                    <GradientStop Color="#E40303" Offset="1"/>
+                </LinearGradientBrush>
+            </TextBlock.Foreground>
+        </TextBlock>
+
         <TextBlock TextWrapping="Wrap" Foreground="#5F6B7A" Margin="0,0,0,4">
             Données : BnF, Bibliographie nationale française, et Sudoc (ABES), sous Licence Ouverte Etalab.
             Les couvertures et les données Google Books restent soumises aux droits de leurs auteurs et ne sont pas redistribuées.

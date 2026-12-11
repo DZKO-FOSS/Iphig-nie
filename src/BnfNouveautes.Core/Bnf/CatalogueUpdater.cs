@@ -52,13 +52,32 @@ public sealed class CatalogueUpdater
 
     // ---------- Rechargement complet ----------
 
-    public async Task<List<Book>> RecupererDerniersLivresAsync(IProgress<ProgressionMiseAJour>? progression = null, CancellationToken ct = default)
+    /// <param name="reprise">Catalogue d'un rechargement interrompu (<see cref="CatalogueLocal.RechargementEnCours"/>) à reprendre, ou null.</param>
+    /// <param name="apresFenetre">
+    /// Appelé après chaque fenêtre de dates : point de reprise et livres reçus jusque-là (déjà triés et sélectionnés),
+    /// pour enregistrer l'avancement et afficher les livres au fur et à mesure.
+    /// </param>
+    public async Task<List<Book>> RecupererDerniersLivresAsync(IProgress<ProgressionMiseAJour>? progression = null, CancellationToken ct = default,
+        CatalogueLocal? reprise = null, Action<EtatRechargement, List<Book>>? apresFenetre = null)
     {
         var parArk = new Dictionary<string, Book>(StringComparer.Ordinal);
         int utiles = 0;
         var fin = Aujourdhui().Date.AddDays(1);
         var limite = fin.AddDays(-JoursMaximum);
         var chrono = Stopwatch.StartNew();
+        var debutRechargement = DateTime.Now;
+
+        if (reprise?.RechargementEnCours is { } etat && etat.ProchaineFin < fin && etat.ProchaineFin > limite)
+        {
+            // Livres déjà reçus (les plus anciens de la base précédente seront relus).
+            foreach (var l in reprise.Livres.Where(l => l.DateNotice is { } d && d >= etat.ProchaineFin))
+            {
+                parArk[Cle(l)] = l;
+                if (CompteDansObjectif(l)) utiles++;
+            }
+            fin = etat.ProchaineFin;
+            debutRechargement = etat.Debut;
+        }
 
         while (utiles < Objectif && fin > limite)
         {
@@ -80,6 +99,8 @@ public sealed class CatalogueUpdater
                     $"{Nombre(Math.Min(utiles, Objectif))} / {Nombre(Objectif)} livres · notices du {debut:dd/MM/yyyy} au {fin.AddDays(-1):dd/MM/yyyy}{Reste(utiles, chrono.Elapsed)}"));
             }
             fin = debut;
+            apresFenetre?.Invoke(new EtatRechargement { Debut = debutRechargement, ProchaineFin = fin },
+                Selectionner(Trier(parArk.Values), Objectif, CompteDansObjectif));
         }
 
         return Selectionner(Trier(parArk.Values), Objectif, CompteDansObjectif);
@@ -104,6 +125,7 @@ public sealed class CatalogueUpdater
     public string? RaisonRechargementComplet(CatalogueLocal? local)
     {
         if (local == null || local.Livres.Count == 0) return "pas de catalogue local";
+        if (local.RechargementEnCours != null) return "reprise du rechargement interrompu";
         if (local.DerniereMiseAJour == null) return "date de dernière mise à jour inconnue";
         if (local.Objectif < Objectif) return $"catalogue construit pour {Nombre(local.Objectif)} livres";
         if (local.DerniereMiseAJour.Value.Date < Aujourdhui().Date.AddDays(-JoursMaximum)) return "catalogue trop ancien";
@@ -114,34 +136,50 @@ public sealed class CatalogueUpdater
     /// Met le catalogue local à jour : de façon incrémentale (notices créées ou modifiées depuis la dernière
     /// mise à jour, moins <see cref="JoursMarge"/> jours) si possible, sinon par un rechargement complet.
     /// </summary>
+    /// <param name="apresFenetre">Voir <see cref="RecupererDerniersLivresAsync"/> (rechargement complet seulement).</param>
     public async Task<ResultatMiseAJour> MettreAJourAsync(CatalogueLocal? local, IProgress<ProgressionMiseAJour>? progression = null,
-        CancellationToken ct = default)
+        CancellationToken ct = default, Action<EtatRechargement, List<Book>>? apresFenetre = null)
     {
         var chrono = Stopwatch.StartNew();
         var raison = RaisonRechargementComplet(local);
         if (raison == null)
         {
             var depuis = local!.DerniereMiseAJour!.Value.Date.AddDays(-JoursMarge);
-            var nouveaux = new List<Book>();
-            int total = 0;
-            await foreach (var page in _source.ParcourirAsync(BnfSruClient.RequeteModifiees(depuis), ct).ConfigureAwait(false))
-            {
-                total = page.NombreTotal;
-                if (total > SeuilIncremental)
-                {
-                    raison = $"{Nombre(total)} notices modifiées depuis le {depuis:dd/MM/yyyy}";
-                    break;
-                }
-                nouveaux.AddRange(page.Livres);
-                progression?.Report(new(nouveaux.Count, Math.Max(total, 1), depuis, Aujourdhui(),
-                    $"Mise à jour : {Nombre(nouveaux.Count)} / {Nombre(total)} notices modifiées depuis le {depuis:dd/MM/yyyy}"));
-            }
-            if (raison == null)
+            var (nouveaux, trop) = await ModifieesAsync(depuis, progression, ct).ConfigureAwait(false);
+            if (trop == null)
                 return new(Fusionner(local.Livres, nouveaux, Objectif, CompteDansObjectif), false, nouveaux.Count, chrono.Elapsed);
+            raison = trop;
         }
 
-        var livres = await RecupererDerniersLivresAsync(progression, ct).ConfigureAwait(false);
+        var reprise = local?.RechargementEnCours != null ? local : null;
+        var livres = await RecupererDerniersLivresAsync(progression, ct, reprise, apresFenetre).ConfigureAwait(false);
+        if (reprise != null)
+        {
+            // Reprise : les fenêtres lues avant l'interruption ne voient pas les notices créées ou modifiées depuis.
+            var depuis = reprise.RechargementEnCours!.Debut.Date.AddDays(-JoursMarge);
+            var (modifiees, _) = await ModifieesAsync(depuis, progression, ct).ConfigureAwait(false);
+            livres = Fusionner(livres, modifiees, Objectif, CompteDansObjectif);
+        }
         return new(livres, true, livres.Count, chrono.Elapsed, raison);
+    }
+
+    /// <summary>
+    /// Notices créées ou modifiées depuis <paramref name="depuis"/> ; au-delà de <see cref="SeuilIncremental"/>,
+    /// s'arrête et renvoie la raison (un rechargement complet est alors plus simple).
+    /// </summary>
+    private async Task<(List<Book> Livres, string? Trop)> ModifieesAsync(DateTime depuis, IProgress<ProgressionMiseAJour>? progression, CancellationToken ct)
+    {
+        var nouveaux = new List<Book>();
+        await foreach (var page in _source.ParcourirAsync(BnfSruClient.RequeteModifiees(depuis), ct).ConfigureAwait(false))
+        {
+            var total = page.NombreTotal;
+            if (total > SeuilIncremental)
+                return (nouveaux, $"{Nombre(total)} notices modifiées depuis le {depuis:dd/MM/yyyy}");
+            nouveaux.AddRange(page.Livres);
+            progression?.Report(new(nouveaux.Count, Math.Max(total, 1), depuis, Aujourdhui(),
+                $"Mise à jour : {Nombre(nouveaux.Count)} / {Nombre(total)} notices modifiées depuis le {depuis:dd/MM/yyyy}"));
+        }
+        return (nouveaux, null);
     }
 
     /// <summary>

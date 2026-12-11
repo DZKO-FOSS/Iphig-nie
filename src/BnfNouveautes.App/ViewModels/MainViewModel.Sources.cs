@@ -181,7 +181,11 @@ public sealed partial class MainViewModel
         var chrono = Stopwatch.StartNew();
         // La découverte tourne en même temps que le chargement BnF : elle part de la base BnF déjà connue
         // (ou de rien au premier lancement) ; la fusion par EAN écarte ensuite les livres que la BnF a aussi.
-        var depuis = _bnf.Count > 0 ? _bnf.Min(l => l.DateNotice) ?? DateTime.Today.AddYears(-1) : DateTime.Today - FenetreSansBnf;
+        // Découverte interrompue récemment (application fermée avant la fin) : on la reprend au lieu de tout recommencer,
+        // avec sa fenêtre de dates (la base BnF a pu changer entre-temps, par exemple pendant un premier chargement).
+        var reprise = _externes.SudocEnCours is { } r && DateTime.Now - r.Debut < IntervalleDecouverte ? r : null;
+        var depuis = reprise?.Depuis
+            ?? (_bnf.Count > 0 ? _bnf.Min(l => l.DateNotice) ?? DateTime.Today.AddYears(-1) : DateTime.Today - FenetreSansBnf);
         var eans = _bnf.Select(ServiceEnrichissement.Ean).Where(e => e.Length > 0).ToHashSet();
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd("Iphigenie-Prototype/0.1");
@@ -194,8 +198,6 @@ public sealed partial class MainViewModel
             ProgressionSudoc = 100 * p.Fraction;
             MessageSudoc = p.Message;
         });
-        // Découverte interrompue récemment (application fermée avant la fin) : on la reprend au lieu de tout recommencer.
-        var reprise = _externes.SudocEnCours is { } r && DateTime.Now - r.Debut < IntervalleDecouverte ? r : null;
         // Après chaque tranche (fil de l'interface) : avancement enregistré, livres déjà trouvés affichés.
         int dejaAffiches = reprise?.Trouves.Count ?? 0;
         bool finie = false;
@@ -234,6 +236,26 @@ public sealed partial class MainViewModel
             SudocEnCours = false;
             MessageSudoc = "";
         }
+    }
+
+    /// <summary>
+    /// Pour « À propos » (pour le fun) : livres en français trouvés dans le Sudoc et absents de la BnF,
+    /// comparés aux livres en français de la BnF sur la même période. Null sans découverte Sudoc.
+    /// </summary>
+    public string? ComparatifSudoc()
+    {
+        var sudocTrouves = _externes.Sudoc.Concat(_externes.SudocEnCours?.Trouves ?? Enumerable.Empty<Book>()).ToList();
+        if (_bnf.Count == 0 || sudocTrouves.Count == 0) return null;
+        var absents = FusionSources.Fusionner(_bnf, sudocTrouves).Count(l => l.OrigineEffective == Sources.Sudoc);
+        if (absents == 0) return null;
+        var depuis = _bnf.Min(l => l.DateNotice) ?? DateTime.Today;
+        var bnf = _bnf.Count(l => l.EstEnFrancais);
+        var auMoins = _externes.SudocEnCours != null || sudocTrouves.Count >= DecouverteSudoc.PlafondParDefaut ? "au moins " : "";
+        var pourcent = 100.0 * absents / Math.Max(1, bnf);
+        var enCours = _externes.SudocEnCours != null ? " (recherche Sudoc encore en cours)" : "";
+        return $"Le saviez-vous ? Depuis le {depuis:dd/MM/yyyy}, le Sudoc connaît {auMoins}{absents.ToString("N0", Fr)} livres en français " +
+               $"absents de la BnF, contre {bnf.ToString("N0", Fr)} livres en français à la BnF : " +
+               $"{auMoins}{pourcent.ToString("0", Fr)} % de livres en plus{enCours} !";
     }
 
     private async Task CompleterAsync(CancellationToken ct)
