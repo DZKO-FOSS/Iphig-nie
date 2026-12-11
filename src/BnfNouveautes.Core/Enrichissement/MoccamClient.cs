@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 using System.Net;
 using System.Net.Http;
 using System.Text;
@@ -20,6 +20,21 @@ public sealed record PanierMoccam(string Id, string Description, string DateCrea
 public sealed class IdentifiantsRefusesException : Exception
 {
     public IdentifiantsRefusesException(string message) : base(message) { }
+}
+
+/// <summary>
+/// Le site moccam-en-ligne.fr répond par un défi anti-robots (Cloudflare) au lieu du web service :
+/// aucun programme ne peut l'appeler tant que Moccam n'exempte pas ses web services de cette protection.
+/// </summary>
+public sealed class MoccamBloqueException : Exception
+{
+    public const string Explication =
+        "Moccam bloque les appels des programmes : le site moccam-en-ligne.fr est protégé par un filtre anti-robots (Cloudflare) "
+        + "qui répond par une page de vérification au lieu du web service. Ce n'est pas un problème d'identifiants. "
+        + "Il faut que Moccam autorise ses web services (à demander à moccam@free.fr, voir le tutoriel docs/MOCCAM.md). "
+        + "En attendant : exportez le panier sur le site Moccam, puis « Notices » > « Importer des notices ».";
+
+    public MoccamBloqueException() : base(Explication) { }
 }
 
 /// <summary>
@@ -118,6 +133,8 @@ public sealed class MoccamClient
         }
         using (r)
         {
+            if (EstBlocageAntiRobots(r.StatusCode, r.Headers.TryGetValues("cf-mitigated", out var cf) ? cf : Array.Empty<string>()))
+                throw new MoccamBloqueException();
             if (r.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
                 throw new IdentifiantsRefusesException($"Moccam refuse l'accès (HTTP {(int)r.StatusCode}) : identifiant ou mot de passe incorrect, ou compte sans accès aux web services.");
             if ((int)r.StatusCode == 429 || (int)r.StatusCode >= 500)
@@ -132,6 +149,11 @@ public sealed class MoccamClient
             return (octets, r.Content.Headers.ContentType?.MediaType ?? "");
         }
     }
+
+    /// <summary>Réponse « défi » de Cloudflare (en-tête cf-mitigated: challenge, HTTP 403 ou 503) : le service n'a pas été atteint.</summary>
+    public static bool EstBlocageAntiRobots(HttpStatusCode statut, IEnumerable<string> cfMitigated) =>
+        statut is HttpStatusCode.Forbidden or HttpStatusCode.ServiceUnavailable
+        && cfMitigated.Any(v => v.Contains("challenge", StringComparison.OrdinalIgnoreCase) || v.Contains("block", StringComparison.OrdinalIgnoreCase));
 
     private static string Texte(byte[] octets)
     {
@@ -201,7 +223,11 @@ public sealed class MoccamClient
         }
     }
 
-    /// <summary>Liens vers les fichiers ISO 2709 dans la réponse de ws_exporter_pan (toutes les chaînes qui ressemblent à une URL).</summary>
+    /// <summary>
+    /// Liens vers les fichiers de notices bibliographiques dans la réponse de ws_exporter_pan, par exemple
+    /// {"nb_notices":2,"autorites":{"Notices autorites":"…/export1.pan"},"biblio":"…/export2.pan"} :
+    /// les notices d'autorité (clé « autorites ») ne sont pas des livres et sont ignorées.
+    /// </summary>
     public static List<Uri> LiensExport(string json, Uri adresse)
     {
         var liens = new List<Uri>();
@@ -212,14 +238,16 @@ public sealed class MoccamClient
                 case JsonValueKind.String:
                     var s = e.GetString() ?? "";
                     if (s.StartsWith("http", StringComparison.OrdinalIgnoreCase) || s.Contains(".iso", StringComparison.OrdinalIgnoreCase)
-                        || s.Contains(".php", StringComparison.OrdinalIgnoreCase) || s.Contains(".mrc", StringComparison.OrdinalIgnoreCase))
+                        || s.Contains(".php", StringComparison.OrdinalIgnoreCase) || s.Contains(".mrc", StringComparison.OrdinalIgnoreCase)
+                        || s.Contains(".pan", StringComparison.OrdinalIgnoreCase))
                         if (Uri.TryCreate(adresse, s, out var u)) liens.Add(u);
                     break;
                 case JsonValueKind.Array:
                     foreach (var x in e.EnumerateArray()) Parcourir(x);
                     break;
                 case JsonValueKind.Object:
-                    foreach (var p in e.EnumerateObject()) Parcourir(p.Value);
+                    foreach (var p in e.EnumerateObject())
+                        if (!p.Name.StartsWith("autorit", StringComparison.OrdinalIgnoreCase)) Parcourir(p.Value);
                     break;
             }
         }

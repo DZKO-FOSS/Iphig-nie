@@ -234,6 +234,45 @@ public class MoccamTests
     }
 
     [Fact]
+    public void Moccam_export_de_panier_ignore_les_notices_d_autorite()
+    {
+        // Réponse donnée en exemple dans la documentation mel_api.pdf (section IV).
+        var liens = MoccamClient.LiensExport(
+            """{"nb_notices":2,"autorites":{"Notices autorites":"http:\/\/moccam-en-ligne.fr\/download\/export4247729.pan"},"biblio":"http:\/\/moccam-en-ligne.fr\/download\/export4247728.pan"}""",
+            new Uri("https://moccam-en-ligne.fr/rechercher/"));
+        Assert.Equal(new[] { "http://moccam-en-ligne.fr/download/export4247728.pan" }, liens.Select(u => u.ToString()));
+    }
+
+    [Fact]
+    public void Moccam_reconnait_le_filtre_anti_robots()
+    {
+        Assert.True(MoccamClient.EstBlocageAntiRobots(System.Net.HttpStatusCode.Forbidden, new[] { "challenge" }));
+        Assert.False(MoccamClient.EstBlocageAntiRobots(System.Net.HttpStatusCode.Forbidden, Array.Empty<string>())); // vrai refus du service
+        Assert.False(MoccamClient.EstBlocageAntiRobots(System.Net.HttpStatusCode.OK, new[] { "challenge" }));
+        Assert.Contains("moccam@free.fr", new MoccamBloqueException().Message);
+    }
+
+    /// <summary>Réponse du site constatée le 11/12/2026 : HTTP 403, « cf-mitigated: challenge », page de vérification.</summary>
+    private sealed class FauxCloudflare : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+        {
+            var r = new HttpResponseMessage(System.Net.HttpStatusCode.Forbidden) { Content = new StringContent("<html>Just a moment...</html>") };
+            r.Headers.Add("cf-mitigated", "challenge");
+            return Task.FromResult(r);
+        }
+    }
+
+    [Fact]
+    public async Task Moccam_bloque_par_le_filtre_donne_un_message_clair()
+    {
+        var c = new MoccamClient("libraire", "secret", http: new HttpClient(new FauxCloudflare())) { Limiteur = new Limiteur("Test", 1000) };
+        var ex = await Assert.ThrowsAsync<MoccamBloqueException>(() => c.ListerPaniersAsync());
+        Assert.Contains("anti-robots", ex.Message);
+        Assert.DoesNotContain("secret", ex.Message);
+    }
+
+    [Fact]
     public void Moccam_detection_des_reponses()
     {
         Assert.True(MoccamClient.EstIso2709(Iso2709.Ecrire(new[] { Notice("9782000000019", "x") })));

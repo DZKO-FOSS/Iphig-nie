@@ -155,6 +155,7 @@ public partial class ConnexionsWindow : Window
             EtatMoccam.Text = $"OK, {paniers.Count} panier(s) ({chrono.ElapsedMilliseconds} ms)."
                 + (client.EnClair ? " Attention : connexion en http, identifiants transmis en clair." : "");
         }
+        catch (MoccamBloqueException ex) { EtatMoccam.Text = ex.Message; }
         catch (IdentifiantsRefusesException ex) { EtatMoccam.Text = ex.Message; }
         catch (Exception ex) { EtatMoccam.Text = "Échec : " + MoccamClient.Masquer(Erreur(ex)); }
         finally { BoutonTesterMoccam.IsEnabled = true; }

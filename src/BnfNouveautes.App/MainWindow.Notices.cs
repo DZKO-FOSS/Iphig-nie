@@ -173,6 +173,11 @@ public partial class MainWindow
             if (bilan != null)
                 MessageBox.Show(this, bilan, "Import de notices", MessageBoxButton.OK, MessageBoxImage.Information);
         }
+        catch (MoccamBloqueException ex)
+        {
+            Core.Storage.DossierDonnees.Journaliser("Moccam : appel bloqué par le filtre anti-robots du site.");
+            MessageBox.Show(this, ex.Message, "Moccam", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
         catch (IdentifiantsRefusesException ex)
         {
             MessageBox.Show(this, ex.Message + "\n\nVérifiez-les dans « Connexions ».", "Moccam", MessageBoxButton.OK, MessageBoxImage.Warning);
