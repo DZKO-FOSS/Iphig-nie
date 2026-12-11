@@ -295,9 +295,8 @@ public sealed partial class MainViewModel : ObservableObject
         }
         catch (OperationCanceledException)
         {
-            MessageProgression = _local?.RechargementEnCours != null
-                ? "Mise à jour BnF interrompue : les livres déjà reçus sont gardés, elle reprendra au prochain lancement."
-                : "Mise à jour annulée : la base précédente est conservée.";
+            // Annulation : pas de message (les livres reçus sont gardés, le chargement reprendra au prochain lancement).
+            MessageProgression = "";
         }
         catch (Exception ex) when (silencieux)
         {
