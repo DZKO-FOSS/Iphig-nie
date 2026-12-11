@@ -146,7 +146,10 @@ public sealed partial class MainViewModel
     {
         try
         {
-            if (decouvrir || _externes.DerniereDecouverteSudoc is not { } d || DateTime.Now - d > IntervalleDecouverte)
+            // Découverte : demandée (« Forcer la mise à jour »), interrompue (annulée ou application fermée : elle reprend),
+            // ou plus vieille d'une semaine.
+            if (decouvrir || _externes.SudocEnCours != null
+                || _externes.DerniereDecouverteSudoc is not { } d || DateTime.Now - d > IntervalleDecouverte)
                 await DecouvrirSudocAsync(ct);
             await CompleterAsync(ct);
         }
