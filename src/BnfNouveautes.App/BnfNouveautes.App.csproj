@@ -8,9 +8,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <!-- Permet de compiler depuis macOS/Linux ; sans effet sous Windows. -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <AssemblyName>BnfNouveautes</AssemblyName>
+    <AssemblyName>Iphigenie</AssemblyName>
     <RootNamespace>BnfNouveautes.App</RootNamespace>
-    <Product>Nouveautés BnF (prototype)</Product>
+    <Product>Iphigénie (prototype)</Product>
     <Version>0.1.0</Version>
   </PropertyGroup>
 

@@ -4,6 +4,7 @@ namespace BnfNouveautes.Core.Storage;
 /// <summary>
 /// Dossier des données locales : %LOCALAPPDATA%\BnfNouveautes, sauf si la variable d'environnement
 /// BNFNOUVEAUTES_DOSSIER indique un autre dossier (essais sur une copie des données).
+/// Le nom d'origine du logiciel est gardé ici pour retrouver les données des postes déjà installés.
 /// </summary>
 public static class DossierDonnees
 {

@@ -4,5 +4,8 @@
     <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
     <Copyright>Copyright (C) 2026 DZKO</Copyright>
     <Authors>DZKO</Authors>
+    <!-- Le dépôt Git est au format SHA-256, que Source Link ne sait pas lire : sans cela, la compilation échoue. -->
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
   </PropertyGroup>
 </Project>

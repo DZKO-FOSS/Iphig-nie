@@ -1,4 +1,4 @@
-# Manuel d'installation – Nouveautés BnF
+# Manuel d'installation – Iphigénie
 
 ## 1. Prérequis
 
@@ -32,9 +32,9 @@ Les paquets des tests sont téléchargés automatiquement par `dotnet restore`, 
 
 ## 3. Installation pas à pas (PowerShell)
 
-1. Copier le dossier `BnfNouveautes` sur le poste, puis s'y placer :
+1. Copier le dossier `Iphigenie` sur le poste, puis s'y placer :
    ```powershell
-   cd C:\chemin\vers\BnfNouveautes
+   cd C:\chemin\vers\Iphigenie
    ```
 2. Vérifier qu'un SDK 8.0 ou plus récent est présent :
    ```powershell
@@ -73,13 +73,13 @@ Avec Visual Studio : ouvrir `BnfNouveautes.sln`, définir `BnfNouveautes.App` co
 dotnet publish src\BnfNouveautes.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publish
 ```
 
-- Cela produit un seul fichier, `publish\BnfNouveautes.exe` (environ **72 Mo**), à copier où l'on veut, accompagné du fichier `LICENSE` (texte de la licence AGPL v3, affiché par la fenêtre « À propos »). Les fichiers `.pdb` servent seulement au débogage.
+- Cela produit un seul fichier, `publish\Iphigenie.exe` (environ **72 Mo**), à copier où l'on veut, accompagné du fichier `LICENSE` (texte de la licence AGPL v3, affiché par la fenêtre « À propos »). Les fichiers `.pdb` servent seulement au débogage.
 - Sans `-p:EnableCompressionInSingleFile=true`, le fichier pèse environ 154 Mo mais démarre un peu plus vite.
 - Aucune installation ni droits d'administrateur ne sont nécessaires. Au premier lancement, Windows SmartScreen peut avertir que l'éditeur est inconnu : cliquer sur « Informations complémentaires », puis « Exécuter quand même ».
 
 ## 6. Données locales
 
-Tout est rangé dans `%LOCALAPPDATA%\BnfNouveautes`, c'est-à-dire `C:\Users\<nom>\AppData\Local\BnfNouveautes` :
+Tout est rangé dans `%LOCALAPPDATA%\BnfNouveautes`, c'est-à-dire `C:\Users\<nom>\AppData\Local\BnfNouveautes`. Ce dossier, comme les identifiants `BnfNouveautes:…` et les variables `BNFNOUVEAUTES_…`, garde le nom d'origine du logiciel pour que les postes déjà installés retrouvent leurs données après le passage au nom Iphigénie.
 
 | Fichier / dossier | Contenu |
 |---|---|
@@ -95,7 +95,7 @@ Tout est rangé dans `%LOCALAPPDATA%\BnfNouveautes`, c'est-à-dire `C:\Users\<no
 
 - **Autre dossier** : on peut utiliser un autre dossier de données en définissant la variable d'environnement `BNFNOUVEAUTES_DOSSIER` (utile pour essayer sur une copie, ou pour un dossier partagé) :
   ```powershell
-  $env:BNFNOUVEAUTES_DOSSIER = "D:\Donnees\BnfNouveautes"; .\BnfNouveautes.exe
+  $env:BNFNOUVEAUTES_DOSSIER = "D:\Donnees\BnfNouveautes"; .\Iphigenie.exe
   ```
 - **Repartir de zéro** : fermer l'application, puis supprimer `catalogue.json` (seuls les livres seront retéléchargés) ou tout le dossier (cela efface aussi les paniers et les préférences).
 

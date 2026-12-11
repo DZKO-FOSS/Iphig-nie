@@ -20,6 +20,7 @@ public sealed record Identifiant(string Utilisateur, string Secret)
 /// </summary>
 public static class CoffreIdentifiants
 {
+    // Noms d'origine (avant le renommage en Iphigénie), gardés pour retrouver les identifiants déjà enregistrés.
     public const string CibleGoogle = "BnfNouveautes:GoogleBooks";
     public const string CibleMoccam = "BnfNouveautes:Moccam";
 
@@ -44,7 +45,7 @@ public static class CoffreIdentifiants
                 CredentialBlobSize = blob.Length,
                 CredentialBlob = pBlob,
                 Persist = CredPersistLocalMachine,
-                Comment = "BnF Nouveautés",
+                Comment = "Iphigénie",
             };
             if (!CredWrite(ref cred, 0))
                 throw new Win32Exception(Marshal.GetLastWin32Error(), "Enregistrement dans le Gestionnaire d'identifiants impossible.");

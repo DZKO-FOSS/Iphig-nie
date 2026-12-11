@@ -169,7 +169,7 @@ public sealed partial class MainViewModel
         var depuis = _bnf.Min(l => l.DateNotice) ?? DateTime.Today.AddYears(-1);
         var eans = _bnf.Select(ServiceEnrichissement.Ean).Where(e => e.Length > 0).ToHashSet();
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("BnfNouveautes-Prototype/0.1");
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("Iphigenie-Prototype/0.1");
         var progression = new Progress<ProgressionDecouverte>(p => EtatSources = p.Message);
         try
         {

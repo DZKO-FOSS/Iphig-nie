@@ -1,4 +1,6 @@
-# Nouveautés BnF – prototype (C# / .NET 8 / WPF)
+# Iphigénie – prototype (C# / .NET 8 / WPF)
+
+*Iphigénie s'appelait auparavant « Nouveautés BnF ». Les noms internes (projets `BnfNouveautes.*`, dossier de données, identifiants Windows) gardent l'ancien nom.*
 
 Application Windows qui récupère les **10 000 dernières notices de livres** de la
 *Bibliographie nationale française* (BnF), les garde dans un fichier local et les
@@ -33,7 +35,7 @@ Pour produire un exécutable à copier sur un autre poste :
 dotnet publish src\BnfNouveautes.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publish
 ```
 
-`publish\BnfNouveautes.exe` (un seul fichier d'environ 68 Mo) fonctionne alors sans installer .NET.
+`publish\Iphigenie.exe` (un seul fichier d'environ 68 Mo) fonctionne alors sans installer .NET.
 
 ## Utilisation
 
@@ -133,7 +135,7 @@ des champs, genres les plus représentés, 5 derniers livres).
 
 ## Licence
 
-Nouveautés BnF – Copyright (C) 2026 DZKO
+Iphigénie – Copyright (C) 2026 DZKO
 
 Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou le modifier selon les termes de la
 GNU Affero General Public License publiée par la Free Software Foundation, soit la version 3 de la licence,

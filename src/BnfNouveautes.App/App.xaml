@@ -9,6 +9,11 @@
             <Setter Property="Padding" Value="4,3"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
         </Style>
+        <!-- Même hauteur que les zones de texte (filtres alignés). -->
+        <Style TargetType="ComboBox">
+            <Setter Property="MinHeight" Value="26"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
         <Style TargetType="Button">
             <Setter Property="Padding" Value="12,4"/>
         </Style>

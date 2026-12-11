@@ -29,7 +29,7 @@ public sealed class SudocClient : IDisposable
             Timeout = TimeSpan.FromSeconds(30),
         };
         if (!_http.DefaultRequestHeaders.UserAgent.Any())
-            _http.DefaultRequestHeaders.UserAgent.ParseAdd("BnfNouveautes-Prototype/0.1");
+            _http.DefaultRequestHeaders.UserAgent.ParseAdd("Iphigenie-Prototype/0.1");
     }
 
     /// <summary>Cherche un livre par EAN / ISBN-13. Lève <see cref="SourceIndisponibleException"/> si le Sudoc refuse ou ne répond pas.</summary>

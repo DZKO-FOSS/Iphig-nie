@@ -37,7 +37,7 @@ public sealed class BnfSruClient : ISourceNotices, IDisposable
             Timeout = TimeSpan.FromSeconds(120),
         };
         if (!_http.DefaultRequestHeaders.UserAgent.Any())
-            _http.DefaultRequestHeaders.UserAgent.ParseAdd("BnfNouveautes-Prototype/0.1");
+            _http.DefaultRequestHeaders.UserAgent.ParseAdd("Iphigenie-Prototype/0.1");
     }
 
     /// <summary>

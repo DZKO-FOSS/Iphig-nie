@@ -19,7 +19,7 @@ public partial class AProposWindow : Window
     {
         InitializeComponent();
         var assembly = Assembly.GetExecutingAssembly();
-        var produit = assembly.GetCustomAttribute<AssemblyProductAttribute>()?.Product ?? "Nouveautés BnF";
+        var produit = assembly.GetCustomAttribute<AssemblyProductAttribute>()?.Product ?? "Iphigénie";
         var version = assembly.GetName().Version;
         NomVersion.Text = $"{produit} – version {version?.ToString(3)}";
 

@@ -1,6 +1,6 @@
 # Tutoriel – Mettre en place la connexion Moccam gratuite
 
-Ce tutoriel permet de brancher Nouveautés BnF sur les web services de Moccam (moccam-en-ligne.fr) **sans payer d'abonnement**, en s'appuyant sur la règle « logiciel libre » des conditions de Moccam.
+Ce tutoriel permet de brancher Iphigénie sur les web services de Moccam (moccam-en-ligne.fr) **sans payer d'abonnement**, en s'appuyant sur la règle « logiciel libre » des conditions de Moccam.
 
 > **À savoir.** Les conditions citées viennent de la documentation officielle des web services, [mel_api.pdf](https://www.moccam-en-ligne.fr/mel_api.pdf), section VII « Tarification et conditions d'utilisation » (page 12). Ce document est une version 1.0 datée du 23/12/2015 : faites confirmer votre cas par écrit (étape 3) avant tout usage en production.
 
@@ -22,7 +22,7 @@ Pour rester dans la gratuité, il faut donc :
 - que le logiciel soit **réellement libre**, c'est-à-dire publié avec son code source sous une licence libre (étape 2) ;
 - que chaque bibliothèque **l'installe elle-même**, à partir de l'exécutable ou du code source, sans prestation payante d'installation, de maintenance ou d'hébergement.
 
-## 2. Publier Nouveautés BnF sous licence libre (AGPL v3)
+## 2. Publier Iphigénie sous licence libre (AGPL v3)
 
 Le projet est placé sous **GNU Affero General Public License v3.0 ou ultérieure** (AGPL-3.0-or-later) :
 
@@ -33,8 +33,8 @@ Pour que la licence ait un sens vis-à-vis de Moccam, le code source doit être 
 
 Pour une nouvelle version :
 
-1. Déposez le dossier `BnfNouveautes` sur le dépôt (le `.gitignore` exclut déjà les fichiers compilés ; les données locales sont rangées hors du dossier du projet, dans `%LOCALAPPDATA%\BnfNouveautes`).
-2. Publiez l'exécutable `BnfNouveautes.exe` (voir INSTALL.md, section 5) dans une « release » du dépôt, avec le fichier `LICENSE` et le lien vers le code source.
+1. Déposez le dossier `Iphigenie` sur le dépôt (le `.gitignore` exclut déjà les fichiers compilés ; les données locales sont rangées hors du dossier du projet, dans `%LOCALAPPDATA%\BnfNouveautes`).
+2. Publiez l'exécutable `Iphigenie.exe` (voir INSTALL.md, section 5) dans une « release » du dépôt, avec le fichier `LICENSE` et le lien vers le code source.
 3. Si vous publiez un dérivé ailleurs (Framagit, Codeberg…), remplacez l'adresse dans `UrlCodeSource` et dans le README.
 
 **Ne publiez jamais d'identifiants.** Ceux de Moccam et la clé Google Books sont stockés dans le Gestionnaire d'identifiants Windows, pas dans le dossier du projet. Vérifiez quand même qu'aucun fichier de `%LOCALAPPDATA%\BnfNouveautes` ne se trouve dans le dépôt.
@@ -44,11 +44,11 @@ Pour une nouvelle version :
 1. Sur [moccam-en-ligne.fr](https://www.moccam-en-ligne.fr), créez un compte (rubrique « Mon compte » > « Paramètres »). Chaque bibliothèque doit avoir **ses propres identifiants** : le compte de test public de la documentation ne sert qu'aux développeurs.
 2. Écrivez au contact indiqué dans la documentation, **moccam@free.fr**, pour faire confirmer la gratuité dans votre cas. Exemple de message :
 
-   > Objet : Web services Moccam – logiciel libre « Nouveautés BnF »
+   > Objet : Web services Moccam – logiciel libre « Iphigénie »
    >
    > Bonjour,
    >
-   > Je développe « Nouveautés BnF », un logiciel libre et gratuit d'aide aux acquisitions pour bibliothèques, publié sous licence AGPL v3 : https://github.com/DZKO-FOSS/Iphig-nie
+   > Je développe « Iphigénie », un logiciel libre et gratuit d'aide aux acquisitions pour bibliothèques, publié sous licence AGPL v3 : https://github.com/DZKO-FOSS/Iphig-nie
    >
    > Il utilise les web services Moccam (exporter_ean.php, ws_liste_paniers.php, ws_exporter_pan.php) avec les identifiants propres à chaque bibliothèque. Les bibliothèques l'installent elles-mêmes, sans prestation payante.
    >
@@ -62,7 +62,7 @@ Pour une nouvelle version :
 
 ## 4. Saisir les identifiants dans l'application
 
-1. Lancez Nouveautés BnF.
+1. Lancez Iphigénie.
 2. Cliquez sur le bouton **clé « Connexions »** (en haut à droite).
 3. Dans la section **Moccam en ligne**, remplissez :
    - **Identifiant** et **mot de passe** de votre compte Moccam ;
@@ -93,7 +93,7 @@ Règles appliquées à chaque fois :
 | Symptôme | Cause probable et solution |
 |---|---|
 | « Moccam refuse les identifiants (identifiant ou mot de passe incorrect) » | Vérifiez l'identifiant et le mot de passe en vous connectant sur le site moccam-en-ligne.fr. |
-| « Moccam refuse l'accès (HTTP 403) » | Le site Moccam refuse la requête : identifiants incorrects, compte sans accès aux web services, ou blocage des requêtes automatiques (c'est ce qui s'est produit lors des essais sans identifiants sur le poste de développement). Vérifiez vos identifiants ; si l'erreur persiste, signalez-la à moccam@free.fr en précisant que l'appel vient de « Nouveautés BnF ». |
+| « Moccam refuse l'accès (HTTP 403) » | Le site Moccam refuse la requête : identifiants incorrects, compte sans accès aux web services, ou blocage des requêtes automatiques (c'est ce qui s'est produit lors des essais sans identifiants sur le poste de développement). Vérifiez vos identifiants ; si l'erreur persiste, signalez-la à moccam@free.fr en précisant que l'appel vient d'« Iphigénie ». |
 | Erreur de certificat ou « Moccam injoignable » en `https://` | Le service ne répond peut-être qu'en `http://`. Changez l'adresse dans « Connexions », en tenant compte de l'avertissement sur le mot de passe en clair. |
 | Liste de veille Moccam qui se remplit | Ce sont les ISBN que Moccam n'a pas trouvés. Évitez de compléter de très gros lots de nouveautés très récentes, que Moccam ne connaît pas encore. |
 | Effacer les identifiants | « Connexions » > **Effacer** (section Moccam en ligne), ou Panneau de configuration > Gestionnaire d'identifiants > Informations d'identification Windows > `BnfNouveautes:Moccam` > Supprimer. |

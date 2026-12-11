@@ -56,7 +56,7 @@ public sealed class MoccamClient
     private static HttpClient CreerHttp()
     {
         var h = new HttpClient { Timeout = TimeSpan.FromSeconds(60) };
-        h.DefaultRequestHeaders.UserAgent.ParseAdd("BnfNouveautes-Prototype/0.1");
+        h.DefaultRequestHeaders.UserAgent.ParseAdd("Iphigenie-Prototype/0.1");
         return h;
     }
 

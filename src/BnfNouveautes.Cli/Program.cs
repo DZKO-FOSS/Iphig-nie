@@ -69,7 +69,7 @@ if (args.Length > 0 && args[0] == "decouvrir")
     var depuis = local.Livres.Min(l => l.DateNotice) ?? DateTime.Today.AddYears(-1);
     var eans = local.Livres.Select(ServiceEnrichissement.Ean).Where(e => e.Length > 0).ToHashSet();
     using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
-    http.DefaultRequestHeaders.UserAgent.ParseAdd("BnfNouveautes-Prototype/0.1");
+    http.DefaultRequestHeaders.UserAgent.ParseAdd("Iphigenie-Prototype/0.1");
     var decouverte = new DecouverteSudoc(http);
     var chronoDec = System.Diagnostics.Stopwatch.StartNew();
     int derniere = 0;

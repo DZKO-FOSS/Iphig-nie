@@ -39,7 +39,7 @@ public sealed class CouvertureService : IDisposable
             Timeout = TimeSpan.FromSeconds(20),
         };
         if (!_http.DefaultRequestHeaders.UserAgent.Any())
-            _http.DefaultRequestHeaders.UserAgent.ParseAdd("BnfNouveautes-Prototype/0.1");
+            _http.DefaultRequestHeaders.UserAgent.ParseAdd("Iphigenie-Prototype/0.1");
         _redimensionner = redimensionner;
     }
 
