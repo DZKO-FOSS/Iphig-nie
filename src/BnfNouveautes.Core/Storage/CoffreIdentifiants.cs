@@ -20,9 +20,8 @@ public sealed record Identifiant(string Utilisateur, string Secret)
 /// </summary>
 public static class CoffreIdentifiants
 {
-    // Noms d'origine (avant le renommage en Iphigénie), gardés pour retrouver les identifiants déjà enregistrés.
-    public const string CibleGoogle = "BnfNouveautes:GoogleBooks";
-    public const string CibleMoccam = "BnfNouveautes:Moccam";
+    public const string CibleGoogle = "Iphigenie:GoogleBooks";
+    public const string CibleMoccam = "Iphigenie:Moccam";
 
     private const int CredTypeGeneric = 1;
     private const int CredPersistLocalMachine = 2;

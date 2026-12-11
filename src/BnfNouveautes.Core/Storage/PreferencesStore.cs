@@ -19,7 +19,7 @@ public sealed class Preferences
     public string AdresseMoccam { get; set; } = "";
 }
 
-/// <summary>Préférences enregistrées dans %LOCALAPPDATA%\BnfNouveautes\preferences.json.</summary>
+/// <summary>Préférences enregistrées dans %LOCALAPPDATA%\Iphigenie\preferences.json.</summary>
 public sealed class PreferencesStore
 {
     private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };

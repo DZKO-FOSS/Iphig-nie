@@ -5,7 +5,7 @@ publish/
 *.user
 TestResults/
 
-# Données locales (normalement dans %LOCALAPPDATA%\BnfNouveautes) : ne jamais publier
+# Données locales (normalement dans %LOCALAPPDATA%\Iphigenie) : ne jamais publier
 catalogue*.json
 complements*.json
 preferences*.json

@@ -2,13 +2,12 @@
 namespace BnfNouveautes.Core.Storage;
 
 /// <summary>
-/// Dossier des données locales : %LOCALAPPDATA%\BnfNouveautes, sauf si la variable d'environnement
-/// BNFNOUVEAUTES_DOSSIER indique un autre dossier (essais sur une copie des données).
-/// Le nom d'origine du logiciel est gardé ici pour retrouver les données des postes déjà installés.
+/// Dossier des données locales : %LOCALAPPDATA%\Iphigenie, sauf si la variable d'environnement
+/// IPHIGENIE_DOSSIER indique un autre dossier (essais sur une copie des données).
 /// </summary>
 public static class DossierDonnees
 {
-    public const string Variable = "BNFNOUVEAUTES_DOSSIER";
+    public const string Variable = "IPHIGENIE_DOSSIER";
 
     public static string Chemin
     {
@@ -17,7 +16,7 @@ public static class DossierDonnees
             var autre = Environment.GetEnvironmentVariable(Variable);
             return !string.IsNullOrWhiteSpace(autre)
                 ? autre
-                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BnfNouveautes");
+                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Iphigenie");
         }
     }
 

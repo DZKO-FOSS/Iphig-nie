@@ -67,7 +67,7 @@ public static class PanierExport
     }
 }
 
-/// <summary>Panier enregistré dans %LOCALAPPDATA%\BnfNouveautes\panier.json (retrouvé au prochain lancement).</summary>
+/// <summary>Panier enregistré dans %LOCALAPPDATA%\Iphigenie\panier.json (retrouvé au prochain lancement).</summary>
 public sealed class PanierStore
 {
     private static readonly JsonSerializerOptions Options = new()

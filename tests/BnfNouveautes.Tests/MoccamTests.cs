@@ -259,7 +259,7 @@ public class MoccamTests
     public void Coffre_ecrit_relit_et_efface_un_identifiant_de_test()
     {
         if (!OperatingSystem.IsWindows()) return;
-        const string cible = "BnfNouveautes:Test";
+        const string cible = "Iphigenie:Test";
         try
         {
             CoffreIdentifiants.Ecrire(cible, "utilisateur-test", "secret de test é€");

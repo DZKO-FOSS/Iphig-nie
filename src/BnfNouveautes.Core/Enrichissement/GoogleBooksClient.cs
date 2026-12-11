@@ -8,12 +8,12 @@ namespace BnfNouveautes.Core.Enrichissement;
 /// <summary>
 /// Client Google Books (https://www.googleapis.com/books/v1/volumes?q=isbn:…).
 /// Sans clé d'API, Google applique un quota quotidien partagé par tous les utilisateurs sans clé,
-/// souvent épuisé : une clé gratuite (variable d'environnement BNFNOUVEAUTES_CLE_GOOGLE ou
+/// souvent épuisé : une clé gratuite (variable d'environnement IPHIGENIE_CLE_GOOGLE ou
 /// « CleGoogleBooks » dans preferences.json) le rend fiable.
 /// </summary>
 public sealed class GoogleBooksClient : IDisposable
 {
-    public const string VariableCle = "BNFNOUVEAUTES_CLE_GOOGLE";
+    public const string VariableCle = "IPHIGENIE_CLE_GOOGLE";
 
     /// <summary>
     /// Limiteur partagé par toute l'application (enrichissement et couvertures) : environ 1 requête par seconde,

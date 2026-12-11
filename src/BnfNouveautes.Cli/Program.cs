@@ -5,7 +5,7 @@
 //         dotnet run --project src/BnfNouveautes.Cli -- incremental [fichier.json]   (mise à jour comme au lancement de l'application)
 //         dotnet run --project src/BnfNouveautes.Cli -- enrichir [n]   (compléments Sudoc / Google Books de n livres, statistiques)
 //         dotnet run --project src/BnfNouveautes.Cli -- decouvrir      (livres du Sudoc absents de la BnF, statistiques)
-// Le dossier de données peut être changé avec la variable BNFNOUVEAUTES_DOSSIER (par exemple pour travailler sur une copie).
+// Le dossier de données peut être changé avec la variable IPHIGENIE_DOSSIER (par exemple pour travailler sur une copie).
 using System.Text;
 using BnfNouveautes.Core.Bnf;
 using BnfNouveautes.Core.Enrichissement;

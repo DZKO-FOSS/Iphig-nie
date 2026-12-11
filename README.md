@@ -1,6 +1,6 @@
 # Iphigénie – prototype (C# / .NET 8 / WPF)
 
-*Iphigénie s'appelait auparavant « Nouveautés BnF ». Les noms internes (projets `BnfNouveautes.*`, dossier de données, identifiants Windows) gardent l'ancien nom.*
+*Iphigénie s'appelait auparavant « Nouveautés BnF ». Seuls les noms des projets du code (`BnfNouveautes.*`) gardent l'ancien nom.*
 
 Application Windows qui récupère les **10 000 dernières notices de livres** de la
 *Bibliographie nationale française* (BnF), les garde dans un fichier local et les
@@ -57,7 +57,7 @@ dotnet publish src\BnfNouveautes.App -c Release -r win-x64 --self-contained -p:P
   (liste des rubriques présentes avec leur nombre de livres). Les filtres se cumulent.
 - **Miniatures** : chaque ligne affiche la couverture. Sources, dans l'ordre : BnF (quand
   elle l'a numérisée), Open Library, puis Google Books, par ISBN. Les images sont réduites
-  et gardées dans `%LOCALAPPDATA%\BnfNouveautes\couvertures` ; un livre sans couverture
+  et gardées dans `%LOCALAPPDATA%\Iphigenie\couvertures` ; un livre sans couverture
   affiche un emplacement neutre (nouvel essai au bout de 7 jours). Seules les lignes
   visibles déclenchent un téléchargement.
 - **Fiche** : cliquer une ligne affiche la couverture en grand,
@@ -107,7 +107,7 @@ tests/BnfNouveautes.Tests  Tests xUnit sur de vraies notices BnF
 | Prix | Prix **déclaré au dépôt légal** (zone 010$d) | Présent sur ~96 % des notices, mais ce n'est pas le prix de référence officiel (Dilicom / Electre). |
 | Masquage | Guides touristiques et livres en langue étrangère masqués par défaut, comptés hors des 1000 | Choix du projet ; réaffichables par case à cocher. |
 | Mise à jour | Automatique à chaque lancement + bouton « Forcer la mise à jour » | Choix du projet ; pas de tâche planifiée pour l'instant. |
-| Stockage | **Fichier JSON** `%LOCALAPPDATA%\BnfNouveautes\catalogue.json`, aucune base SQL | Suffisant pour 1000 livres (~1,5 Mo), lisible à l'œil, sans dépendance. |
+| Stockage | **Fichier JSON** `%LOCALAPPDATA%\Iphigenie\catalogue.json`, aucune base SQL | Suffisant pour 1000 livres (~1,5 Mo), lisible à l'œil, sans dépendance. |
 | Dépendances | Aucune bibliothèque externe dans l'application | Installation et maintenance simples. |
 
 ## Limites connues
@@ -154,4 +154,4 @@ Données et contenus tiers :
 
 - les notices de la BnF (Bibliographie nationale française) et du Sudoc (ABES) sont sous **Licence Ouverte / Etalab** ;
 - les couvertures et les données Google Books restent soumises aux droits de leurs auteurs : elles ne sont pas redistribuées avec le logiciel ;
-- le cache local (`%LOCALAPPDATA%\BnfNouveautes` : catalogue, compléments, couvertures, paniers) est propre à chaque poste et ne doit pas être publié.
+- le cache local (`%LOCALAPPDATA%\Iphigenie` : catalogue, compléments, couvertures, paniers) est propre à chaque poste et ne doit pas être publié.

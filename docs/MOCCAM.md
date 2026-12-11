@@ -33,11 +33,11 @@ Pour que la licence ait un sens vis-à-vis de Moccam, le code source doit être 
 
 Pour une nouvelle version :
 
-1. Déposez le dossier `Iphigenie` sur le dépôt (le `.gitignore` exclut déjà les fichiers compilés ; les données locales sont rangées hors du dossier du projet, dans `%LOCALAPPDATA%\BnfNouveautes`).
+1. Déposez le dossier `Iphigenie` sur le dépôt (le `.gitignore` exclut déjà les fichiers compilés ; les données locales sont rangées hors du dossier du projet, dans `%LOCALAPPDATA%\Iphigenie`).
 2. Publiez l'exécutable `Iphigenie.exe` (voir INSTALL.md, section 5) dans une « release » du dépôt, avec le fichier `LICENSE` et le lien vers le code source.
 3. Si vous publiez un dérivé ailleurs (Framagit, Codeberg…), remplacez l'adresse dans `UrlCodeSource` et dans le README.
 
-**Ne publiez jamais d'identifiants.** Ceux de Moccam et la clé Google Books sont stockés dans le Gestionnaire d'identifiants Windows, pas dans le dossier du projet. Vérifiez quand même qu'aucun fichier de `%LOCALAPPDATA%\BnfNouveautes` ne se trouve dans le dépôt.
+**Ne publiez jamais d'identifiants.** Ceux de Moccam et la clé Google Books sont stockés dans le Gestionnaire d'identifiants Windows, pas dans le dossier du projet. Vérifiez quand même qu'aucun fichier de `%LOCALAPPDATA%\Iphigenie` ne se trouve dans le dépôt.
 
 ## 3. Créer un compte Moccam et demander une confirmation écrite
 
@@ -69,7 +69,7 @@ Pour une nouvelle version :
    - **Adresse du service** : laissez la valeur proposée (`https://moccam-en-ligne.fr/rechercher/`). Si vous devez mettre une adresse en `http://`, un avertissement rouge s'affiche, car le mot de passe circule alors en clair dans l'adresse.
 4. Cliquez sur **Enregistrer**, puis sur **Tester**. Le résultat attendu est « **OK, n panier(s)** », où n est le nombre de paniers de votre compte Moccam, suivi du temps de réponse.
 
-Les identifiants sont enregistrés dans le **Gestionnaire d'identifiants Windows**, sous le nom `BnfNouveautes:Moccam`. Ils n'apparaissent ni dans les fichiers de l'application ni dans `journal.txt`.
+Les identifiants sont enregistrés dans le **Gestionnaire d'identifiants Windows**, sous le nom `Iphigenie:Moccam`. Ils n'apparaissent ni dans les fichiers de l'application ni dans `journal.txt`.
 
 ## 5. Utiliser Moccam au quotidien
 
@@ -96,4 +96,4 @@ Règles appliquées à chaque fois :
 | « Moccam refuse l'accès (HTTP 403) » | Le site Moccam refuse la requête : identifiants incorrects, compte sans accès aux web services, ou blocage des requêtes automatiques (c'est ce qui s'est produit lors des essais sans identifiants sur le poste de développement). Vérifiez vos identifiants ; si l'erreur persiste, signalez-la à moccam@free.fr en précisant que l'appel vient d'« Iphigénie ». |
 | Erreur de certificat ou « Moccam injoignable » en `https://` | Le service ne répond peut-être qu'en `http://`. Changez l'adresse dans « Connexions », en tenant compte de l'avertissement sur le mot de passe en clair. |
 | Liste de veille Moccam qui se remplit | Ce sont les ISBN que Moccam n'a pas trouvés. Évitez de compléter de très gros lots de nouveautés très récentes, que Moccam ne connaît pas encore. |
-| Effacer les identifiants | « Connexions » > **Effacer** (section Moccam en ligne), ou Panneau de configuration > Gestionnaire d'identifiants > Informations d'identification Windows > `BnfNouveautes:Moccam` > Supprimer. |
+| Effacer les identifiants | « Connexions » > **Effacer** (section Moccam en ligne), ou Panneau de configuration > Gestionnaire d'identifiants > Informations d'identification Windows > `Iphigenie:Moccam` > Supprimer. |

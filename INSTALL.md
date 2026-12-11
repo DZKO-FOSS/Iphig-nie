@@ -44,7 +44,7 @@ Les paquets des tests sont téléchargés automatiquement par `dotnet restore`, 
    ```powershell
    dotnet build BnfNouveautes.sln -c Release
    ```
-4. Facultatif : lancer les tests (123 tests, quelques secondes, sans accès Internet ; un test écrit puis efface l'identifiant `BnfNouveautes:Test` dans le Gestionnaire d'identifiants Windows) :
+4. Facultatif : lancer les tests (123 tests, quelques secondes, sans accès Internet ; un test écrit puis efface l'identifiant `Iphigenie:Test` dans le Gestionnaire d'identifiants Windows) :
    ```powershell
    dotnet test tests\BnfNouveautes.Tests
    ```
@@ -79,7 +79,7 @@ dotnet publish src\BnfNouveautes.App -c Release -r win-x64 --self-contained -p:P
 
 ## 6. Données locales
 
-Tout est rangé dans `%LOCALAPPDATA%\BnfNouveautes`, c'est-à-dire `C:\Users\<nom>\AppData\Local\BnfNouveautes`. Ce dossier, comme les identifiants `BnfNouveautes:…` et les variables `BNFNOUVEAUTES_…`, garde le nom d'origine du logiciel pour que les postes déjà installés retrouvent leurs données après le passage au nom Iphigénie.
+Tout est rangé dans `%LOCALAPPDATA%\Iphigenie`, c'est-à-dire `C:\Users\<nom>\AppData\Local\Iphigenie` :
 
 | Fichier / dossier | Contenu |
 |---|---|
@@ -93,9 +93,9 @@ Tout est rangé dans `%LOCALAPPDATA%\BnfNouveautes`, c'est-à-dire `C:\Users\<no
 | `journal.txt` | Journal des lancements, des mises à jour et des erreurs. |
 | `catalogue.avant-*.json` | Sauvegardes faites avant des changements importants. Elles peuvent être supprimées. |
 
-- **Autre dossier** : on peut utiliser un autre dossier de données en définissant la variable d'environnement `BNFNOUVEAUTES_DOSSIER` (utile pour essayer sur une copie, ou pour un dossier partagé) :
+- **Autre dossier** : on peut utiliser un autre dossier de données en définissant la variable d'environnement `IPHIGENIE_DOSSIER` (utile pour essayer sur une copie, ou pour un dossier partagé) :
   ```powershell
-  $env:BNFNOUVEAUTES_DOSSIER = "D:\Donnees\BnfNouveautes"; .\Iphigenie.exe
+  $env:IPHIGENIE_DOSSIER = "D:\Donnees\Iphigenie"; .\Iphigenie.exe
   ```
 - **Repartir de zéro** : fermer l'application, puis supprimer `catalogue.json` (seuls les livres seront retéléchargés) ou tout le dossier (cela efface aussi les paniers et les préférences).
 
@@ -112,9 +112,9 @@ dotnet run --project src\BnfNouveautes.Cli -c Release -- enrichir 200 # complém
 dotnet run --project src\BnfNouveautes.Cli -c Release -- decouvrir    # livres du Sudoc absents de la BnF (livres-externes.json)
 ```
 
-Pour Google Books en ligne de commande, la clé se donne par la variable d'environnement `BNFNOUVEAUTES_CLE_GOOGLE`.
+Pour Google Books en ligne de commande, la clé se donne par la variable d'environnement `IPHIGENIE_CLE_GOOGLE`.
 
-Un chemin de fichier peut être ajouté en second argument, par exemple `-- stats D:\copie\catalogue.json`. L'exécutable compilé s'appelle `bnf-nouveautes.exe`.
+Un chemin de fichier peut être ajouté en second argument, par exemple `-- stats D:\copie\catalogue.json`. L'exécutable compilé s'appelle `iphigenie-cli.exe`.
 
 ## 8. Dépannage
 
@@ -139,12 +139,12 @@ Pas à pas complet pour la connexion Moccam gratuite (conditions, compte, saisie
 
 ### Où sont stockés les secrets
 
-Dans le **Gestionnaire d'identifiants Windows**, chiffrés par Windows pour votre session : rien dans `preferences.json`, `journal.txt` ni dans les messages d'erreur (le mot de passe est masqué). Pour les voir ou les supprimer sans l'application : Panneau de configuration › Gestionnaire d'identifiants › **Informations d'identification Windows** › « Informations d'identification génériques », entrées `BnfNouveautes:GoogleBooks` et `BnfNouveautes:Moccam`. En PowerShell :
+Dans le **Gestionnaire d'identifiants Windows**, chiffrés par Windows pour votre session : rien dans `preferences.json`, `journal.txt` ni dans les messages d'erreur (le mot de passe est masqué). Pour les voir ou les supprimer sans l'application : Panneau de configuration › Gestionnaire d'identifiants › **Informations d'identification Windows** › « Informations d'identification génériques », entrées `Iphigenie:GoogleBooks` et `Iphigenie:Moccam`. En PowerShell :
 
 ```powershell
-cmdkey /list:BnfNouveautes*
-cmdkey /delete:BnfNouveautes:Moccam
-cmdkey /delete:BnfNouveautes:GoogleBooks
+cmdkey /list:Iphigenie*
+cmdkey /delete:Iphigenie:Moccam
+cmdkey /delete:Iphigenie:GoogleBooks
 ```
 
 ### Menu « Notices »

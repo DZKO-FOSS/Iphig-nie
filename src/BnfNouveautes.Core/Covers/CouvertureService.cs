@@ -27,7 +27,7 @@ public sealed class CouvertureService : IDisposable
     private readonly SemaphoreSlim _limite = new(4);
     private readonly ConcurrentDictionary<string, Lazy<Task<byte[]?>>> _enCours = new();
 
-    /// <param name="dossierCache">Dossier des miniatures (par défaut %LOCALAPPDATA%\BnfNouveautes\couvertures).</param>
+    /// <param name="dossierCache">Dossier des miniatures (par défaut %LOCALAPPDATA%\Iphigenie\couvertures).</param>
     /// <param name="redimensionner">Optionnel : réduit l'image avant de l'écrire dans le cache.</param>
     public CouvertureService(string? dossierCache = null, HttpClient? http = null, Func<byte[], byte[]>? redimensionner = null)
     {

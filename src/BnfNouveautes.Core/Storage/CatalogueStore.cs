@@ -22,7 +22,7 @@ public sealed class CatalogueLocal
 
 /// <summary>
 /// Stockage local sans base SQL : un simple fichier JSON
-/// (par défaut %LOCALAPPDATA%\BnfNouveautes\catalogue.json), écrit de façon atomique.
+/// (par défaut %LOCALAPPDATA%\Iphigenie\catalogue.json), écrit de façon atomique.
 /// </summary>
 public sealed class CatalogueStore
 {

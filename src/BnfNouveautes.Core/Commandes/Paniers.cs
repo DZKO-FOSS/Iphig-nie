@@ -202,7 +202,7 @@ public sealed class PaniersEnregistres
 }
 
 /// <summary>
-/// Paniers enregistrés dans %LOCALAPPDATA%\BnfNouveautes\paniers.json. Si seul l'ancien panier.json existe,
+/// Paniers enregistrés dans %LOCALAPPDATA%\Iphigenie\paniers.json. Si seul l'ancien panier.json existe,
 /// il devient « Panier 1 » (l'ancien fichier est conservé tel quel, comme sauvegarde).
 /// </summary>
 public sealed class PaniersStore
