@@ -27,8 +27,33 @@ public sealed class LivresExternes
     /// <summary>Livres importés depuis des fichiers (ex. export UNIMARC de Moccam), conservés d'un import à l'autre.</summary>
     public List<Book> Importes { get; set; } = new();
 
+    /// <summary>
+    /// Découverte Sudoc interrompue (application fermée, réseau coupé) : point de reprise et livres déjà trouvés.
+    /// Ces livres sont affichés tout de suite ; la découverte reprend là où elle s'était arrêtée.
+    /// </summary>
+    public EtatDecouverte? SudocEnCours { get; set; }
+
     [System.Text.Json.Serialization.JsonIgnore]
-    public IEnumerable<Book> Tous => Sudoc.Concat(Importes);
+    public IEnumerable<Book> Tous => Sudoc.Concat(SudocEnCours?.Trouves ?? Enumerable.Empty<Book>()).Concat(Importes);
+}
+
+/// <summary>Avancement d'une découverte Sudoc : dernière tranche terminée et livres retenus jusque-là.</summary>
+public sealed class EtatDecouverte
+{
+    /// <summary>Début de la découverte (une découverte trop ancienne est recommencée).</summary>
+    public DateTime Debut { get; set; }
+
+    /// <summary>Début de la fenêtre BnF utilisée (une autre fenêtre impose de recommencer).</summary>
+    public DateTime Depuis { get; set; }
+
+    /// <summary>Année et rang (dans <see cref="DecouverteSudoc.Tranches"/>) de la dernière tranche entièrement lue.</summary>
+    public int Annee { get; set; }
+    public int Tranche { get; set; } = -1;
+
+    public int Requetes { get; set; }
+    public int NoticesLues { get; set; }
+
+    public List<Book> Trouves { get; set; } = new();
 }
 
 public sealed class StoreLivresExternes
@@ -143,15 +168,32 @@ public sealed class DecouverteSudoc
     /// Parcourt le Sudoc et renvoie les livres à ajouter (au plus <see cref="Plafond"/>, les plus récents).
     /// <paramref name="depuis"/> : début de la fenêtre (date de la plus ancienne notice BnF du catalogue).
     /// </summary>
+    /// <param name="reprise">Découverte interrompue à reprendre (même fenêtre <paramref name="depuis"/>), ou null.</param>
+    /// <param name="apresTranche">Appelé après chaque tranche terminée, pour enregistrer l'avancement et afficher les livres déjà trouvés.</param>
     public async Task<List<Book>> DecouvrirAsync(DateTime depuis, ISet<string> eansBnf, DateTime aujourdhui,
-        IProgress<ProgressionDecouverte>? progression = null, CancellationToken ct = default)
+        IProgress<ProgressionDecouverte>? progression = null, CancellationToken ct = default,
+        EtatDecouverte? reprise = null, Action<EtatDecouverte>? apresTranche = null)
     {
         var parEan = new Dictionary<string, Book>(StringComparer.Ordinal);
         int requetes = 0, lues = 0;
-        for (int annee = aujourdhui.Year; annee >= depuis.Year; annee--)
+        int anneeDepart = aujourdhui.Year, trancheDepart = 0;
+        var debutDecouverte = DateTime.Now;
+        if (reprise != null && reprise.Depuis == depuis && reprise.Annee <= aujourdhui.Year && reprise.Annee >= depuis.Year)
         {
-            foreach (var tranche in Tranches)
+            foreach (var l in reprise.Trouves.Where(l => ARetenir(l, depuis, eansBnf)))
+                parEan.TryAdd(ServiceEnrichissement.Ean(l), l);
+            requetes = reprise.Requetes;
+            lues = reprise.NoticesLues;
+            debutDecouverte = reprise.Debut;
+            anneeDepart = reprise.Annee;
+            trancheDepart = reprise.Tranche + 1;
+            if (trancheDepart >= Tranches.Length) { anneeDepart--; trancheDepart = 0; }
+        }
+        for (int annee = anneeDepart; annee >= depuis.Year; annee--)
+        {
+            for (int t = annee == anneeDepart ? trancheDepart : 0; t < Tranches.Length; t++)
             {
+                var tranche = Tranches[t];
                 var requete = Requete(annee, tranche);
                 for (int debut = 1; ; debut += TaillePage)
                 {
@@ -166,6 +208,12 @@ public sealed class DecouverteSudoc
                     if (livres.Count == 0 || debut + TaillePage > total) break;
                     await Task.Delay(PauseEntreAppels, ct).ConfigureAwait(false);
                 }
+                apresTranche?.Invoke(new EtatDecouverte
+                {
+                    Debut = debutDecouverte, Depuis = depuis, Annee = annee, Tranche = t,
+                    Requetes = requetes, NoticesLues = lues,
+                    Trouves = CatalogueUpdater.Trier(parEan.Values).Take(Plafond).ToList(),
+                });
             }
         }
         return CatalogueUpdater.Trier(parEan.Values).Take(Plafond).ToList();

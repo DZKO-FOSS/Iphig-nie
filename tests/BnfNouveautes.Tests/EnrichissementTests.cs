@@ -60,6 +60,75 @@ public class EnrichissementTests
         Assert.DoesNotContain(retenus, e => livres.First(l => l.Ean == e).DateNotice < new DateTime(2026, 9, 1));
     }
 
+    /// <summary>Faux Sudoc : la tranche 979-10 renvoie la page enregistrée, toutes les autres sont vides.</summary>
+    private sealed class FauxSudoc : HttpMessageHandler
+    {
+        public readonly List<string> Appels = new();
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+        {
+            var url = Uri.UnescapeDataString(request.RequestUri!.ToString());
+            Appels.Add(url);
+            var xml = url.Contains("isb=97910*") && url.Contains("startRecord=1&")
+                ? Echantillon("sudoc-sru.xml")
+                : "<searchRetrieveResponse><numberOfRecords>0</numberOfRecords></searchRetrieveResponse>";
+            return Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.OK) { Content = new StringContent(xml) });
+        }
+    }
+
+    [Fact]
+    public async Task Decouverte_interrompue_reprend_a_la_tranche_suivante()
+    {
+        var depuis = new DateTime(2026, 9, 1);
+        var aujourdhui = new DateTime(2026, 12, 11);
+        var eansBnf = new HashSet<string> { "9791041985142" };
+
+        // 1re découverte : l'application est fermée après la 4e tranche (978-2-3…).
+        var faux1 = new FauxSudoc();
+        var decouverte1 = new DecouverteSudoc(new HttpClient(faux1)) { PauseEntreAppels = TimeSpan.Zero };
+        using var cts = new CancellationTokenSource();
+        EtatDecouverte? sauve = null;
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => decouverte1.DecouvrirAsync(depuis, eansBnf, aujourdhui, null, cts.Token,
+            apresTranche: etat => { sauve = etat; if (etat.Tranche == 3) cts.Cancel(); }));
+        Assert.NotNull(sauve);
+        Assert.Equal(2026, sauve!.Annee);
+        Assert.Equal(3, sauve.Tranche);
+        Assert.DoesNotContain(faux1.Appels, u => u.Contains("isb=97825*"));
+
+        // Le point de reprise survit à un enregistrement sur disque.
+        var fichier = Path.Combine(Path.GetTempPath(), $"externes-{Guid.NewGuid():N}.json");
+        try
+        {
+            var store = new StoreLivresExternes(fichier);
+            store.Enregistrer(new LivresExternes { SudocEnCours = sauve });
+            var relu = store.Charger().SudocEnCours;
+            Assert.NotNull(relu);
+
+            // 2e lancement : reprise à la tranche 978-2-4…, sans relire les tranches déjà faites.
+            var faux2 = new FauxSudoc();
+            var decouverte2 = new DecouverteSudoc(new HttpClient(faux2)) { PauseEntreAppels = TimeSpan.Zero };
+            var trouves = await decouverte2.DecouvrirAsync(depuis, eansBnf, aujourdhui, reprise: relu);
+            Assert.DoesNotContain(faux2.Appels, u => u.Contains("isb=97820*") || u.Contains("isb=97823*"));
+            Assert.Contains(faux2.Appels, u => u.Contains("isb=97824*"));
+            Assert.Contains(trouves, l => l.Ean == "9791097497873");
+            Assert.DoesNotContain(trouves, l => l.Ean == "9791041985142");
+        }
+        finally
+        {
+            File.Delete(fichier);
+        }
+    }
+
+    [Fact]
+    public void Livres_d_une_decouverte_en_cours_sont_affiches()
+    {
+        var externes = new LivresExternes
+        {
+            SudocEnCours = new EtatDecouverte { Trouves = { new Book { Ean = "9791097497873", Origine = Sources.Sudoc } } },
+        };
+        Assert.Contains(externes.Tous, l => l.Ean == "9791097497873");
+    }
+
     [Fact]
     public void Requete_Sudoc_par_tranche_d_ISBN()
     {

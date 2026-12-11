@@ -171,10 +171,31 @@ public sealed partial class MainViewModel
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd("Iphigenie-Prototype/0.1");
         var progression = new Progress<ProgressionDecouverte>(p => EtatSources = p.Message);
+        // Découverte interrompue récemment (application fermée avant la fin) : on la reprend au lieu de tout recommencer.
+        var reprise = _externes.SudocEnCours is { } r && DateTime.Now - r.Debut < IntervalleDecouverte ? r : null;
+        // Après chaque tranche (fil de l'interface) : avancement enregistré, livres déjà trouvés affichés.
+        int dejaAffiches = reprise?.Trouves.Count ?? 0;
+        bool finie = false;
+        if (reprise != null) DossierDonnees.Journaliser($"Découverte Sudoc reprise ({reprise.Annee}, tranche {reprise.Tranche + 1}/{DecouverteSudoc.Tranches.Length}, {reprise.Trouves.Count} livres déjà trouvés).");
+        var avancement = new Progress<EtatDecouverte>(etat =>
+        {
+            if (finie) return; // avancement arrivé après la fin : déjà remplacé par le résultat complet
+            _externes.SudocEnCours = etat;
+            try { _storeExternes.Enregistrer(_externes); }
+            catch (Exception ex) { DossierDonnees.Journaliser($"Avancement Sudoc non enregistré : {ex.Message}"); }
+            if (etat.Trouves.Count != dejaAffiches)
+            {
+                dejaAffiches = etat.Trouves.Count;
+                _ = RafraichirListeAsync();
+            }
+        });
         try
         {
-            var trouves = await new DecouverteSudoc(http).DecouvrirAsync(depuis, eans, DateTime.Today, progression, ct);
+            var trouves = await new DecouverteSudoc(http).DecouvrirAsync(depuis, eans, DateTime.Today, progression, ct,
+                reprise, etat => ((IProgress<EtatDecouverte>)avancement).Report(etat));
+            finie = true;
             _externes.Sudoc = trouves;
+            _externes.SudocEnCours = null;
             _externes.DerniereDecouverteSudoc = DateTime.Now;
             _storeExternes.Enregistrer(_externes);
             DossierDonnees.Journaliser($"Découverte Sudoc : {trouves.Count} livres absents de la BnF en {chrono.Elapsed.TotalMinutes:0.0} min.");
