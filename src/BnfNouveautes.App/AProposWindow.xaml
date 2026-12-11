@@ -1,0 +1,35 @@
+<Window x:Class="BnfNouveautes.App.AProposWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="À propos" Width="520" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        FontFamily="Segoe UI" FontSize="13" Background="White">
+    <StackPanel Margin="20">
+        <TextBlock x:Name="NomVersion" FontSize="18" FontWeight="SemiBold"/>
+        <TextBlock Text="Copyright (C) 2026 DZKO" Margin="0,4,0,12"/>
+
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,8">
+            Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou le modifier selon les termes de la
+            GNU Affero General Public License publiée par la Free Software Foundation, soit la version 3 de la licence,
+            soit (à votre choix) toute version ultérieure.
+        </TextBlock>
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,8">
+            Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS AUCUNE GARANTIE, sans même la garantie
+            implicite de QUALITÉ MARCHANDE ou d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU Affero General Public License
+            pour plus de détails.
+        </TextBlock>
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,12">
+            <Run Text="Texte de la licence : "/><Hyperlink x:Name="LienLicence" RequestNavigate="Lien_RequestNavigate"><Run x:Name="TexteLienLicence"/></Hyperlink>
+        </TextBlock>
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,12">
+            <Run Text="Code source : "/><Hyperlink x:Name="LienSource" RequestNavigate="Lien_RequestNavigate"><Run x:Name="TexteLienSource"/></Hyperlink><Run x:Name="SourceAVenir" Text="(adresse du dépôt à venir)" Foreground="#5F6B7A"/>
+        </TextBlock>
+
+        <TextBlock TextWrapping="Wrap" Foreground="#5F6B7A" Margin="0,0,0,4">
+            Données : BnF, Bibliographie nationale française, et Sudoc (ABES), sous Licence Ouverte Etalab.
+            Les couvertures et les données Google Books restent soumises aux droits de leurs auteurs et ne sont pas redistribuées.
+        </TextBlock>
+
+        <Button Content="Fermer" HorizontalAlignment="Right" Padding="14,4" Margin="0,12,0,0" IsCancel="True" IsDefault="True"/>
+    </StackPanel>
+</Window>

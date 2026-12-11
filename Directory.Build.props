@@ -1,0 +1,8 @@
+<Project>
+  <!-- Licence et mentions communes à tous les projets de la solution. -->
+  <PropertyGroup>
+    <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
+    <Copyright>Copyright (C) 2026 DZKO</Copyright>
+    <Authors>DZKO</Authors>
+  </PropertyGroup>
+</Project>

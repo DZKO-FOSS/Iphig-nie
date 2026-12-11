@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Permet de compiler depuis macOS/Linux ; sans effet sous Windows. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>BnfNouveautes</AssemblyName>
+    <RootNamespace>BnfNouveautes.App</RootNamespace>
+    <Product>Nouveautés BnF (prototype)</Product>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BnfNouveautes.Core\BnfNouveautes.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Texte de la licence AGPL v3, copié à côté de l'exécutable (hors du fichier unique publié). -->
+    <None Include="..\..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
+</Project>

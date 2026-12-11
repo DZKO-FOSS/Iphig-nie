@@ -1,0 +1,678 @@
+﻿<Window x:Class="BnfNouveautes.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:conv="clr-namespace:BnfNouveautes.App.Converters"
+        xmlns:couv="clr-namespace:BnfNouveautes.App.Couvertures"
+        Title="Nouveautés BnF – prototype" Height="800" Width="1350" MinWidth="900" MinHeight="500"
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="13">
+    <Window.Resources>
+        <conv:VideVersCacheConverter x:Key="VideVersCache"/>
+        <conv:ListeVersTexteConverter x:Key="ListeVersTexte"/>
+        <conv:PositifVersVisibleConverter x:Key="PositifVersVisible"/>
+        <conv:CouleurVersPinceauConverter x:Key="CouleurVersPinceau"/>
+        <SolidColorBrush x:Key="Panier" Color="#E8590C"/>
+
+        <!-- Vignette de couverture (contexte : un Book) -->
+        <DataTemplate x:Key="ModeleVignette">
+            <Grid Width="40" Height="56" Margin="4,3">
+                <!-- Emplacement neutre, recouvert par la couverture quand elle est trouvée -->
+                <Border Background="#ECEFF3" BorderBrush="#D5DAE1" BorderThickness="1" CornerRadius="2">
+                    <TextBlock Text="&#xE736;" FontFamily="Segoe MDL2 Assets" FontSize="16"
+                               Foreground="#A9B2BF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <Image couv:CouvertureImage.Largeur="80" couv:CouvertureImage.Livre="{Binding}"
+                       Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
+            </Grid>
+        </DataTemplate>
+
+        <Style x:Key="CelluleCentree" TargetType="DataGridCell">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridCell">
+                        <Border Background="{TemplateBinding Background}" BorderThickness="0">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#CCE3F7"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="TexteADroite" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+        </Style>
+        <Style x:Key="TexteRenvoye" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Setter Property="MaxHeight" Value="54"/>
+        </Style>
+
+        <!-- Désactivé quand le panier est vide -->
+        <Style x:Key="BoutonPanierRempli" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Lignes.Count}" Value="0">
+                    <Setter Property="IsEnabled" Value="False"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="PetitBouton" TargetType="Button">
+            <Setter Property="Width" Value="24"/>
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
+        <!-- ================= En-tête d'onglet d'un panier (contexte : un Panier) ================= -->
+        <DataTemplate x:Key="EntetePanier">
+            <StackPanel x:Name="RacineEntete" Orientation="Horizontal" Margin="2,2" Background="Transparent" AllowDrop="True"
+                        PreviewMouseLeftButtonDown="EntetePanier_PreviewMouseLeftButtonDown" MouseMove="EntetePanier_MouseMove"
+                        DragOver="EntetePanier_DragOver" Drop="EntetePanier_Drop"
+                        ToolTip="Double-clic : renommer · glisser : déplacer l'onglet · clic droit : autres actions">
+                <StackPanel.ContextMenu>
+                    <ContextMenu Opened="MenuOnglet_Opened">
+                        <MenuItem Header="Renommer…" Click="RenommerPanier_Click"/>
+                        <MenuItem Header="Changer la couleur" Click="CouleurPanier_Click"/>
+                        <MenuItem Header="Compléter via Moccam…" Click="CompleterPanierMoccam_Click"/>
+                        <Separator/>
+                        <MenuItem Header="Déplacer à gauche" Click="PanierAGauche_Click"/>
+                        <MenuItem Header="Déplacer à droite" Click="PanierADroite_Click"/>
+                        <Separator/>
+                        <MenuItem Header="Supprimer le panier…" Click="SupprimerPanier_Click"/>
+                    </ContextMenu>
+                </StackPanel.ContextMenu>
+                <Ellipse Width="10" Height="10" Margin="0,0,6,0" VerticalAlignment="Center"
+                         Fill="{Binding Couleur, Converter={StaticResource CouleurVersPinceau}}"/>
+                <TextBlock x:Name="IconePanier" Text="&#xE7BF;" FontFamily="Segoe MDL2 Assets" FontSize="15"
+                           VerticalAlignment="Center" Margin="0,0,6,0" RenderTransformOrigin="0.5,0.5">
+                    <TextBlock.RenderTransform>
+                        <RotateTransform/>
+                    </TextBlock.RenderTransform>
+                </TextBlock>
+                <TextBlock x:Name="NomPanier" Text="{Binding Nom}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"
+                           Foreground="{Binding Couleur, Converter={StaticResource CouleurVersPinceau}, ConverterParameter=texte}"
+                           MaxWidth="160" TextTrimming="CharacterEllipsis" ToolTip="{Binding Nom}"/>
+                <TextBox x:Name="EditionNom" Visibility="Collapsed" MinWidth="120" MaxWidth="260" FontSize="13" Padding="2,0"
+                         KeyDown="EditionNom_KeyDown" LostKeyboardFocus="EditionNom_LostKeyboardFocus"/>
+                <Border x:Name="BadgePanier" Background="{Binding Couleur, Converter={StaticResource CouleurVersPinceau}}"
+                        CornerRadius="9" MinWidth="20" Height="18" Padding="5,0" Margin="7,0,0,0" VerticalAlignment="Center"
+                        RenderTransformOrigin="0.5,0.5">
+                    <Border.RenderTransform>
+                        <ScaleTransform/>
+                    </Border.RenderTransform>
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding NombreExemplaires}" Value="0">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <TextBlock Text="{Binding NombreExemplaires}" Foreground="White" FontWeight="Bold" FontSize="11"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+            </StackPanel>
+        </DataTemplate>
+
+        <!-- ================= Contenu d'un onglet panier (contexte : un Panier) ================= -->
+        <DataTemplate x:Key="ContenuPanier">
+            <Border BorderThickness="0,3,0,0" BorderBrush="{Binding Couleur, Converter={StaticResource CouleurVersPinceau}}" Padding="0,8,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>  <!-- titre + actions -->
+                        <RowDefinition Height="*"/>     <!-- lignes -->
+                        <RowDefinition Height="Auto"/>  <!-- remise + totaux -->
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0" Margin="0,0,0,8">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button Style="{StaticResource BoutonPanierRempli}" Click="ExporterPanier_Click" Margin="0,0,6,0"
+                                    ToolTip="Enregistre le panier dans un fichier CSV qui s'ouvre dans Excel ou LibreOffice">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xEDE1;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Exporter (Excel / CSV)…"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource BoutonPanierRempli}" Click="ViderPanier_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE74D;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Vider le panier"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <!-- Nom du panier : un clic pour le renommer (même logique que le double-clic sur l'onglet) -->
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <StackPanel x:Name="NomPanier" Orientation="Horizontal" Background="Transparent" Cursor="Hand"
+                                            ToolTip="Cliquer pour renommer" MouseLeftButtonUp="NomContenu_MouseLeftButtonUp">
+                                    <TextBlock Text="{Binding Nom}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"
+                                               MaxWidth="400" TextTrimming="CharacterEllipsis"
+                                               Foreground="{Binding Couleur, Converter={StaticResource CouleurVersPinceau}, ConverterParameter=texte}"/>
+                                    <TextBlock Text="&#xE70F;" FontFamily="Segoe MDL2 Assets" FontSize="13" Margin="6,2,0,0"
+                                               VerticalAlignment="Center" Foreground="{StaticResource Muted}"/>
+                                </StackPanel>
+                                <TextBox x:Name="EditionNom" Visibility="Collapsed" MinWidth="180" MaxWidth="400" FontSize="15" FontWeight="SemiBold"
+                                         Padding="2,0" KeyDown="EditionNom_KeyDown" LostKeyboardFocus="EditionNom_LostKeyboardFocus"/>
+                            </StackPanel>
+                            <TextBlock FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{StaticResource Muted}">
+                                <Run Text=" · "/><Run Text="{Binding Lignes.Count, Mode=OneWay}"/><Run Text=" titre(s) · "/><Run Text="{Binding NombreExemplaires, Mode=OneWay}"/><Run Text=" exemplaire(s)"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding Lignes}"
+                              AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                              SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#E5E5E5" AlternatingRowBackground="#F7F9FC" Background="White"
+                              RowHeight="62" CellStyle="{StaticResource CelluleCentree}">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="" Width="52" CanUserSort="False" CanUserResize="False">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <ContentPresenter Content="{Binding Livre}" ContentTemplate="{StaticResource ModeleVignette}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Titre" Binding="{Binding Livre.TitreComplet}" Width="3*"
+                                                ElementStyle="{StaticResource TexteRenvoye}"/>
+                            <DataGridTextColumn Header="Auteur(s)" Binding="{Binding Livre.AuteursAffichage}" Width="2*"
+                                                ElementStyle="{StaticResource TexteRenvoye}"/>
+                            <DataGridTextColumn Header="Maison d'édition" Binding="{Binding Livre.EditeursAffichage}" Width="2*"
+                                                ElementStyle="{StaticResource TexteRenvoye}"/>
+                            <DataGridTextColumn Header="ISBN" Binding="{Binding Livre.Isbn}" Width="125"/>
+                            <DataGridTextColumn Header="Prix public TTC" Width="95" ElementStyle="{StaticResource TexteADroite}"
+                                                Binding="{Binding PrixTtc, StringFormat={}{0:0.00} €, ConverterCulture=fr-FR, TargetNullValue='non déclaré'}"/>
+                            <DataGridTextColumn Header="Prix unitaire HT" Width="100" ElementStyle="{StaticResource TexteADroite}"
+                                                Binding="{Binding PrixUnitaireHt, StringFormat={}{0:0.00} €, ConverterCulture=fr-FR, TargetNullValue='—'}"/>
+                            <DataGridTemplateColumn Header="Quantité" Width="100" SortMemberPath="Quantite">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <Button Content="−" Style="{StaticResource PetitBouton}" ToolTip="Un exemplaire de moins"
+                                                    Command="{Binding DataContext.MoinsUnCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                    CommandParameter="{Binding}"/>
+                                            <TextBox Text="{Binding Quantite, UpdateSourceTrigger=PropertyChanged}" Width="36" Margin="3,0"
+                                                     HorizontalContentAlignment="Center" Padding="0,2"/>
+                                            <Button Content="+" Style="{StaticResource PetitBouton}" ToolTip="Un exemplaire de plus"
+                                                    Command="{Binding DataContext.PlusUnCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                    CommandParameter="{Binding}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Width="95" SortMemberPath="TotalHt"
+                                                Binding="{Binding TotalHt, StringFormat={}{0:0.00} €, ConverterCulture=fr-FR, TargetNullValue='—'}">
+                                <DataGridTextColumn.Header>
+                                    <TextBlock>
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text" Value="Total HT"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.RemiseBibliotheques, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="True">
+                                                        <Setter Property="Text" Value="Total HT −9 %"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </DataGridTextColumn.Header>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource TexteADroite}">
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTemplateColumn Header="" Width="40" CanUserSort="False" CanUserResize="False">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Style="{StaticResource PetitBouton}" ToolTip="Retirer du panier" Foreground="#B42318"
+                                                Command="{Binding DataContext.RetirerDuPanierCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                CommandParameter="{Binding}">
+                                            <TextBlock Text="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="11"/>
+                                        </Button>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Panier vide -->
+                    <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" IsHitTestVisible="False">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Lignes.Count}" Value="0">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="&#xE7BF;" FontFamily="Segoe MDL2 Assets" FontSize="48" HorizontalAlignment="Center"
+                                   Foreground="{Binding Couleur, Converter={StaticResource CouleurVersPinceau}}" Opacity="0.35"/>
+                        <TextBlock Text="Ce panier est vide." FontSize="16" Margin="0,10,0,4" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Dans l'onglet « Nouveautés » : double-clic sur un livre pour l'ajouter au premier panier,"
+                                   Foreground="{StaticResource Muted}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="clic droit pour choisir le panier."
+                                   Foreground="{StaticResource Muted}" HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Remise + totaux -->
+                    <Border Grid.Row="2" Margin="0,10,0,0" Padding="14,10" Background="#FFF8F3" BorderBrush="#F5C9A8" BorderThickness="1" CornerRadius="4">
+                        <DockPanel>
+                            <Grid DockPanel.Dock="Right" MinWidth="300">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto" MinWidth="90"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.Resources>
+                                    <Style x:Key="LigneRemise" TargetType="TextBlock">
+                                        <Setter Property="Margin" Value="0,1"/>
+                                        <Setter Property="Visibility" Value="{Binding RemiseBibliotheques, Converter={StaticResource VideVersCache}}"/>
+                                    </Style>
+                                </Grid.Resources>
+
+                                <TextBlock Grid.Row="0" Text="Total HT avant remise" Style="{StaticResource LigneRemise}"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" Style="{StaticResource LigneRemise}"
+                                           Text="{Binding TotalHtBrut, StringFormat={}{0:0.00} €, ConverterCulture=fr-FR}"/>
+                                <TextBlock Grid.Row="1" Text="Remise bibliothèques −9 %" Foreground="#C2410C" Style="{StaticResource LigneRemise}"/>
+                                <TextBlock Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" Foreground="#C2410C" Style="{StaticResource LigneRemise}"
+                                           Text="{Binding MontantRemise, StringFormat=− {0:0.00} €, ConverterCulture=fr-FR}"/>
+
+                                <TextBlock Grid.Row="2" Text="Total HT" FontSize="16" FontWeight="Bold" Margin="0,2"/>
+                                <TextBlock Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right" FontSize="16" FontWeight="Bold" Margin="0,2"
+                                           Text="{Binding TotalHt, StringFormat={}{0:0.00} €, ConverterCulture=fr-FR}"/>
+                                <TextBlock Grid.Row="3" Text="TVA 5,5 %" Foreground="{StaticResource Muted}"/>
+                                <TextBlock Grid.Row="3" Grid.Column="1" HorizontalAlignment="Right" Foreground="{StaticResource Muted}"
+                                           Text="{Binding Tva, StringFormat={}{0:0.00} €, ConverterCulture=fr-FR}"/>
+                                <TextBlock Grid.Row="4" Text="Total TTC" Foreground="{StaticResource Muted}"/>
+                                <TextBlock Grid.Row="4" Grid.Column="1" HorizontalAlignment="Right" Foreground="{StaticResource Muted}"
+                                           Text="{Binding TotalTtc, StringFormat={}{0:0.00} €, ConverterCulture=fr-FR}"/>
+                            </Grid>
+                            <StackPanel VerticalAlignment="Center">
+                                <CheckBox IsChecked="{Binding RemiseBibliotheques}" FontSize="15" VerticalContentAlignment="Center">
+                                    <TextBlock><Run Text="−9 %" FontWeight="Bold" Foreground="#C2410C"/><Run Text="  Remise bibliothèques"/></TextBlock>
+                                </CheckBox>
+                                <TextBlock Text="Prix HT calculés à partir du prix public TTC déclaré au dépôt légal (TVA livre 5,5 %)."
+                                           Foreground="{StaticResource Muted}" FontSize="11" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                                <TextBlock Foreground="#B42318" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap"
+                                           Visibility="{Binding NombreSansPrix, Converter={StaticResource PositifVersVisible}}">
+                                    <Run Text="{Binding NombreSansPrix, Mode=OneWay}"/><Run Text=" titre(s) sans prix déclaré en euros : non compté(s) dans les totaux."/>
+                                </TextBlock>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>  <!-- recherche + bouton -->
+            <RowDefinition Height="Auto"/>  <!-- progression -->
+            <RowDefinition Height="*"/>     <!-- onglets : nouveautés / panier -->
+            <RowDefinition Height="Auto"/>  <!-- barre d'état -->
+        </Grid.RowDefinitions>
+
+        <!-- Barre de recherche -->
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid>
+                <TextBox x:Name="Recherche" FontSize="16" Height="34"
+                         Text="{Binding TexteLibre, UpdateSourceTrigger=PropertyChanged}"
+                         TextChanged="Recherche_TextChanged"
+                         ToolTip="Recherche dans le titre, les auteurs, l'éditeur, la collection, le genre, les sujets et l'ISBN (sans tenir compte des accents)"/>
+                <TextBlock Text="Rechercher un titre, un auteur, un éditeur, un ISBN…" FontSize="16" Margin="8,0,0,0"
+                           VerticalAlignment="Center" Foreground="{StaticResource Muted}" IsHitTestVisible="False">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Text, ElementName=Recherche}" Value="">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
+            <Button Grid.Column="1" Margin="10,0,0,0" Content="⟳  Forcer la mise à jour"
+                    Command="{Binding MettreAJourCommand}"
+                    ToolTip="Recharge les 10 000 dernières notices de la Bibliographie nationale française depuis la BnF, puis relance la recherche des livres du Sudoc absents de la BnF"/>
+            <Button Grid.Column="2" Margin="6,0,0,0" Content="Annuler" Command="{Binding AnnulerCommand}"
+                    Visibility="{Binding EnCours, Converter={StaticResource VideVersCache}}"/>
+            <Button x:Name="BoutonNotices" Grid.Column="3" Margin="6,0,0,0" Click="BoutonNotices_Click"
+                    ToolTip="Importer des notices (fichier UNIMARC, Moccam) et exporter les EAN affichés">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE8B5;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBlock Text="Notices" VerticalAlignment="Center"/>
+                    <TextBlock Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="9" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                </StackPanel>
+                <Button.ContextMenu>
+                    <ContextMenu x:Name="MenuNotices" Opened="MenuNotices_Opened">
+                        <MenuItem Header="Importer des notices (Moccam, UNIMARC ISO)…" Click="ImporterFichier_Click"/>
+                        <MenuItem x:Name="MenuPanierMoccam" Header="Importer un panier Moccam…" Click="ImporterPanierMoccam_Click"/>
+                        <MenuItem x:Name="MenuCompleterSelection" Header="Compléter le livre sélectionné via Moccam" Click="CompleterSelectionMoccam_Click"/>
+                        <MenuItem x:Name="MenuCompleterPanier" Header="Compléter un panier via Moccam"/>
+                        <Separator/>
+                        <MenuItem Header="Exporter les EAN affichés (.txt)…" Click="ExporterEans_Click"/>
+                    </ContextMenu>
+                </Button.ContextMenu>
+            </Button>
+            <Button Grid.Column="4" Margin="6,0,0,0" Padding="9,0" Click="Connexions_Click"
+                    ToolTip="Connexions : clé d'API Google Books, identifiants Moccam">
+                <TextBlock Text="&#xE192;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center"/>
+            </Button>
+            <Button Grid.Column="5" Margin="6,0,0,0" Padding="11,0" Content="?" FontWeight="SemiBold" FontSize="15" Click="APropos_Click"
+                    ToolTip="À propos : version, licence (GNU AGPL v3)"/>
+        </Grid>
+
+        <!-- Progression de la mise à jour -->
+        <StackPanel Grid.Row="1" Margin="0,0,0,8"
+                    Visibility="{Binding MessageProgression, Converter={StaticResource VideVersCache}}">
+            <ProgressBar Height="6" Maximum="100" Value="{Binding Progression, Mode=OneWay}"
+                         Visibility="{Binding EnCours, Converter={StaticResource VideVersCache}}"/>
+            <TextBlock Text="{Binding MessageProgression}" Foreground="{StaticResource Muted}" Margin="0,3,0,0"/>
+        </StackPanel>
+
+        <TabControl x:Name="Onglets" Grid.Row="2" Padding="8">
+            <!-- ================= Nouveautés ================= -->
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" Margin="4,2">
+                        <TextBlock Text="&#xE8F1;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="Nouveautés" FontSize="14"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>  <!-- filtres -->
+                        <RowDefinition Height="Auto"/>  <!-- livres masqués -->
+                        <RowDefinition Height="*"/>     <!-- grille + détail -->
+                    </Grid.RowDefinitions>
+
+                    <!-- Filtres par colonne -->
+                    <Grid Grid.Row="0" Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="1.4*" MinWidth="150"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Titre" Style="{StaticResource FilterLabel}"/>
+                            <TextBox Text="{Binding FiltreTitre, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Auteur (ou traducteur, illustrateur…)" Style="{StaticResource FilterLabel}"/>
+                            <TextBox Text="{Binding FiltreAuteur, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="Maison d'édition" Style="{StaticResource FilterLabel}"/>
+                            <ComboBox IsEditable="True" IsTextSearchEnabled="False" ItemsSource="{Binding Editeurs}"
+                                      Text="{Binding FiltreEditeur, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="6">
+                            <Grid>
+                                <TextBlock Text="Genre (classement de la Bibliographie nationale)" Style="{StaticResource FilterLabel}"
+                                           Visibility="{Binding ClassificationBnf, Converter={StaticResource VideVersCache}}"/>
+                                <TextBlock Text="Genre (classification en 12 genres)" Style="{StaticResource FilterLabel}"
+                                           Visibility="{Binding Classification12Genres, Converter={StaticResource VideVersCache}}"/>
+                            </Grid>
+                            <ComboBox ItemsSource="{Binding Genres}" SelectedItem="{Binding FiltreGenre}" DisplayMemberPath="Affichage"/>
+                            <CheckBox Content="Classification en 12 genres (au lieu du classement BnF)" IsChecked="{Binding Classification12Genres}"
+                                      Margin="0,5,0,0"
+                                      ToolTip="Regroupe les rubriques de la Bibliographie nationale en 12 grands genres ; les livres pour la jeunesse sont tous classés en Jeunesse"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="8">
+                            <TextBlock Text="Public" Style="{StaticResource FilterLabel}"/>
+                            <ComboBox ItemsSource="{Binding Publics}" SelectedItem="{Binding FiltrePublic}" DisplayMemberPath="Affichage"
+                                      ToolTip="Jeunesse : public visé « jeunesse » dans la notice BnF, rubrique 809 ou genre RAMEAU « Ouvrages pour la jeunesse »"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="10">
+                            <TextBlock Text=" " Style="{StaticResource FilterLabel}"/>
+                            <Button Content="Effacer les filtres" Command="{Binding EffacerFiltresCommand}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Livres masqués par défaut + astuce panier -->
+                    <DockPanel Grid.Row="1" Margin="0,0,0,8">
+                        <TextBlock DockPanel.Dock="Right" Foreground="{StaticResource Muted}" VerticalAlignment="Center">
+                            <Run Text="&#xE7BF;" FontFamily="Segoe MDL2 Assets"/><Run Text="  Double-clic : ajouter au premier panier · clic droit : choisir le panier"/>
+                        </TextBlock>
+                        <StackPanel Orientation="Horizontal">
+                            <CheckBox Content="Afficher les guides touristiques" IsChecked="{Binding AfficherGuides}" Margin="0,0,18,0"/>
+                            <CheckBox Content="Afficher les livres en langue étrangère" IsChecked="{Binding AfficherLanguesEtrangeres}" Margin="0,0,18,0"/>
+                            <CheckBox Content="Compléter avec Sudoc et Google Books" IsChecked="{Binding SourcesExternes}" Margin="0,0,18,0"
+                                      ToolTip="Ajoute à la liste les livres du Sudoc absents de la BnF, et complète les notices (résumé, sujets, pages, prix, bibliothèques). La notice BnF n'est jamais modifiée."/>
+                            <StackPanel Orientation="Horizontal" Visibility="{Binding PlusieursSources, Converter={StaticResource VideVersCache}}">
+                                <TextBlock Text="Source :" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ItemsControl ItemsSource="{Binding SourcesFiltre}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <CheckBox Content="{Binding Affichage}" IsChecked="{Binding Coche}" Margin="0,0,12,0"/>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <!-- Grille + panneau de détail -->
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="6"/>
+                            <ColumnDefinition Width="340" MinWidth="220"/>
+                        </Grid.ColumnDefinitions>
+
+                        <DataGrid x:Name="Grille" ItemsSource="{Binding Livres}" SelectedItem="{Binding Selection}"
+                                  AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                                  SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                                  HorizontalGridLinesBrush="#E5E5E5" AlternatingRowBackground="#F7F9FC"
+                                  EnableRowVirtualization="True" RowHeight="62"
+                                  VirtualizingPanel.VirtualizationMode="Recycling"
+                                  CellStyle="{StaticResource CelluleCentree}"
+                                  MouseDoubleClick="Grille_MouseDoubleClick"
+                                  MouseRightButtonUp="Grille_MouseRightButtonUp">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Header="" Width="52" CanUserSort="False" CanUserResize="False"
+                                                        CellTemplate="{StaticResource ModeleVignette}"/>
+                                <DataGridTextColumn Header="Titre" Binding="{Binding TitreComplet}" Width="3*" SortMemberPath="Titre"/>
+                                <DataGridTextColumn Header="Auteur(s)" Binding="{Binding AuteursAffichage}" Width="2*"/>
+                                <DataGridTextColumn Header="Maison d'édition" Binding="{Binding EditeursAffichage}" Width="2*"/>
+                                <DataGridTextColumn x:Name="ColonneGenreBnf" Header="Genre" Binding="{Binding GenreAffichage}" Width="2*" SortMemberPath="CodeGenre"/>
+                                <DataGridTextColumn x:Name="ColonneGenre12" Header="Genre" Binding="{Binding FamilleGenre}" Width="2*"
+                                                    SortMemberPath="OrdreFamilleGenre" Visibility="Collapsed"/>
+                                <DataGridTextColumn Header="Public" Binding="{Binding PublicAffichage}" Width="70"/>
+                                <DataGridTextColumn Header="Année" Binding="{Binding AnneePublication}" Width="55"/>
+                                <DataGridTextColumn Header="Prix déclaré" Binding="{Binding PrixEuros, StringFormat={}{0:0.00} €, ConverterCulture=fr-FR}" Width="85"
+                                                    ElementStyle="{StaticResource TexteADroite}"/>
+                                <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="130"/>
+                                <DataGridTextColumn Header="Notice du" Binding="{Binding DateNotice, StringFormat=dd/MM/yyyy}" Width="80"/>
+                                <DataGridTextColumn Header="Source" Binding="{Binding SourcesAffichage}" Width="110" SortMemberPath="OrigineEffective"/>
+                                <DataGridTextColumn Header="Biblio. Sudoc" Binding="{Binding BibliothequesSudoc}" Width="80" SortMemberPath="BibliothequesSudoc"
+                                                    ElementStyle="{StaticResource TexteADroite}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="Transparent"/>
+
+                        <!-- Détail du livre sélectionné -->
+                        <Border Grid.Column="2" BorderBrush="#DDD" BorderThickness="1" Padding="12">
+                            <Grid>
+                                <TextBlock Text="Sélectionnez un livre pour voir sa fiche." Foreground="{StaticResource Muted}"
+                                           TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Selection}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <ScrollViewer VerticalScrollBarVisibility="Auto" DataContext="{Binding Selection}"
+                                              Visibility="{Binding Converter={StaticResource VideVersCache}}">
+                                    <StackPanel>
+                                        <Image x:Name="CouvertureDetail" couv:CouvertureImage.Largeur="220" couv:CouvertureImage.Livre="{Binding}"
+                                               MaxHeight="260" HorizontalAlignment="Left" Margin="0,0,0,8"/>
+                                        <Button HorizontalAlignment="Left" Margin="0,0,0,8" Padding="10,5" Click="AjouterSelection_Click"
+                                                Background="{StaticResource Panier}" Foreground="White" BorderBrush="#C2410C">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="&#xE7BF;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                <TextBlock Text="Ajouter au panier" FontWeight="SemiBold"/>
+                                            </StackPanel>
+                                        </Button>
+                                        <TextBlock Text="{Binding TitreComplet}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding MentionResponsabilite}" Style="{StaticResource DetailValue}" Foreground="{StaticResource Muted}"/>
+
+                                        <TextBlock Text="Auteur(s)" Style="{StaticResource DetailLabel}"/>
+                                        <TextBlock Text="{Binding AuteursAffichage}" Style="{StaticResource DetailValue}"/>
+
+                                        <StackPanel Visibility="{Binding Contributeurs, Converter={StaticResource VideVersCache}}">
+                                            <TextBlock Text="Autres contributeurs" Style="{StaticResource DetailLabel}"/>
+                                            <TextBlock Text="{Binding Contributeurs, Converter={StaticResource ListeVersTexte}}" Style="{StaticResource DetailValue}"/>
+                                        </StackPanel>
+
+                                        <TextBlock Text="Édition" Style="{StaticResource DetailLabel}"/>
+                                        <TextBlock Style="{StaticResource DetailValue}">
+                                            <Run Text="{Binding EditeursAffichage, Mode=OneWay}" FontWeight="SemiBold"/><Run Text=" · "/><Run Text="{Binding LieuPublication, Mode=OneWay}"/><Run Text=" · "/><Run Text="{Binding DatePublication, Mode=OneWay}"/>
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding Edition}" Style="{StaticResource DetailValue}"
+                                                   Visibility="{Binding Edition, Converter={StaticResource VideVersCache}}"/>
+
+                                        <StackPanel Visibility="{Binding Collection, Converter={StaticResource VideVersCache}}">
+                                            <TextBlock Text="Collection" Style="{StaticResource DetailLabel}"/>
+                                            <TextBlock Text="{Binding Collection}" Style="{StaticResource DetailValue}"/>
+                                        </StackPanel>
+
+                                        <StackPanel Visibility="{Binding DataContext.ClassificationBnf, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource VideVersCache}}">
+                                            <TextBlock Text="Genre (Bibliographie nationale)" Style="{StaticResource DetailLabel}"/>
+                                            <TextBlock Text="{Binding GenreAffichage}" Style="{StaticResource DetailValue}"/>
+                                        </StackPanel>
+                                        <StackPanel Visibility="{Binding DataContext.Classification12Genres, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource VideVersCache}}">
+                                            <TextBlock Text="Genre" Style="{StaticResource DetailLabel}"/>
+                                            <TextBlock Text="{Binding FamilleGenre}" Style="{StaticResource DetailValue}"/>
+                                            <TextBlock Style="{StaticResource DetailValue}" Foreground="{StaticResource Muted}"
+                                                       Visibility="{Binding GenreAffichage, Converter={StaticResource VideVersCache}}">
+                                                <Run Text="Rubrique BnF : "/><Run Text="{Binding GenreAffichage, Mode=OneWay}"/>
+                                            </TextBlock>
+                                        </StackPanel>
+                                        <TextBlock Style="{StaticResource DetailValue}">
+                                            <Run Text="Public : " Foreground="{StaticResource Muted}"/><Run Text="{Binding PublicAffichage, Mode=OneWay}"/>
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding FormesRameau, Converter={StaticResource ListeVersTexte}, ConverterParameter=' · '}"
+                                                   Style="{StaticResource DetailValue}" Foreground="{StaticResource Muted}"
+                                                   Visibility="{Binding FormesRameau, Converter={StaticResource VideVersCache}}"/>
+
+                                        <StackPanel Visibility="{Binding Sujets, Converter={StaticResource VideVersCache}}">
+                                            <TextBlock Text="Sujets" Style="{StaticResource DetailLabel}"/>
+                                            <TextBlock Text="{Binding Sujets, Converter={StaticResource ListeVersTexte}}" Style="{StaticResource DetailValue}"/>
+                                        </StackPanel>
+
+                                        <TextBlock Text="Description" Style="{StaticResource DetailLabel}"/>
+                                        <TextBlock Style="{StaticResource DetailValue}">
+                                            <Run Text="{Binding Description, Mode=OneWay}"/><Run Text="  "/><Run Text="{Binding Reliure, Mode=OneWay}"/>
+                                        </TextBlock>
+
+                                        <TextBlock Text="Prix déclaré au dépôt légal" Style="{StaticResource DetailLabel}"/>
+                                        <TextBlock Text="{Binding PrixDeclare}" Style="{StaticResource DetailValue}"/>
+
+                                        <TextBlock Text="ISBN / EAN" Style="{StaticResource DetailLabel}"/>
+                                        <TextBlock Style="{StaticResource DetailValue}">
+                                            <Run Text="{Binding Isbn, Mode=OneWay}"/><Run Text="  ·  "/><Run Text="{Binding Ean, Mode=OneWay}"/>
+                                        </TextBlock>
+
+                                        <StackPanel Visibility="{Binding Resume, Converter={StaticResource VideVersCache}}">
+                                            <TextBlock Text="Résumé" Style="{StaticResource DetailLabel}"/>
+                                            <TextBlock Text="{Binding Resume}" Style="{StaticResource DetailValue}"/>
+                                        </StackPanel>
+
+                                        <!-- Valeurs apportées par Sudoc / Google Books là où la notice d'origine est vide -->
+                                        <StackPanel Visibility="{Binding Ajouts, Converter={StaticResource VideVersCache}}">
+                                            <TextBlock Text="Compléments" Style="{StaticResource DetailLabel}"/>
+                                            <ItemsControl ItemsSource="{Binding Ajouts}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Style="{StaticResource DetailValue}" Margin="0,0,0,4">
+                                                            <Run Text="{Binding Champ, Mode=OneWay}" FontWeight="SemiBold"/><Run Text=" ("/><Run Text="{Binding Source, Mode=OneWay}" Foreground="{StaticResource Muted}"/><Run Text=") : "/><Run Text="{Binding Valeur, Mode=OneWay}"/>
+                                                        </TextBlock>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+
+                                        <TextBlock Style="{StaticResource DetailValue}" Foreground="{StaticResource Muted}" Margin="0,8,0,0">
+                                            <Run Text="Sources : "/><Run Text="{Binding SourcesAffichage, Mode=OneWay}"/>
+                                        </TextBlock>
+                                        <TextBlock Margin="0,6,0,0">
+                                            <Hyperlink NavigateUri="{Binding UrlNotice}" RequestNavigate="Hyperlink_RequestNavigate">Voir la notice d'origine</Hyperlink>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- Les onglets des paniers sont insérés ici par le code (voir MainWindow.Paniers.cs) ; « + » reste en dernier. -->
+            <TabItem x:Name="OngletPlus" IsTabStop="False">
+                <TabItem.Header>
+                    <Button x:Name="BoutonNouveauPanier" Content="+" Click="NouveauPanier_Click" FontSize="17" FontWeight="Bold" Padding="7,0" Margin="-2,-1"
+                            Background="Transparent" BorderThickness="0" Cursor="Hand" ToolTip="Créer un nouveau panier"
+                            ToolTipService.ShowOnDisabled="True"/>
+                </TabItem.Header>
+            </TabItem>
+        </TabControl>
+
+        <!-- Barre d'état -->
+        <DockPanel Grid.Row="3" Margin="0,8,0,0">
+            <TextBlock DockPanel.Dock="Right" Foreground="{StaticResource Muted}"
+                       Text="Sources : BnF, Bibliographie nationale française (Licence Ouverte Etalab) · Sudoc (ABES) · Google Books" Margin="12,0,0,0"/>
+            <TextBlock DockPanel.Dock="Right" Text="{Binding EtatSources}" Foreground="{StaticResource Muted}" Margin="12,0,0,0"
+                       TextTrimming="CharacterEllipsis" MaxWidth="460" ToolTip="{Binding EtatSources}"
+                       Visibility="{Binding EtatSources, Converter={StaticResource VideVersCache}}"/>
+            <TextBlock Text="{Binding Statut}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Statut}"/>
+        </DockPanel>
+
+        <!-- Calque des animations « ajout au panier » (ne capte pas la souris) -->
+        <Canvas x:Name="Calque" Grid.RowSpan="4" IsHitTestVisible="False" Panel.ZIndex="100"/>
+    </Grid>
+</Window>

@@ -1,0 +1,22 @@
+bin/
+obj/
+publish/
+.vs/
+*.user
+TestResults/
+
+# Données locales (normalement dans %LOCALAPPDATA%\BnfNouveautes) : ne jamais publier
+catalogue*.json
+complements*.json
+preferences*.json
+paniers/
+couvertures/
+journal.txt
+*.pan
+*.csv
+
+# Secrets
+.env
+*.pfx
+*.snk
+secrets.json

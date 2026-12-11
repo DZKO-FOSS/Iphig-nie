@@ -1,0 +1,1039 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xml-stylesheet type="text/xsl" href="https://www.sudoc.abes.fr/cbs/sru/DB=2.1/?xsl=searchRetrieveResponse" ?>
+<srw:searchRetrieveResponse xmlns:srw="http://www.loc.gov/zing/srw/"
+			    xmlns:dc="http://purl.org/dc/elements/1.1/"
+			    xmlns:diag="http://www.loc.gov/zing/srw/diagnostic/"
+			    xmlns:xcql="http://www.loc.gov/zing/cql/xcql/">
+    <srw:version>1.1</srw:version>
+    <srw:numberOfRecords>3040</srw:numberOfRecords>
+    <srw:resultSetId>SID746dd83f-3S32322</srw:resultSetId>
+    <srw:records>
+    
+
+
+<srw:record>
+<srw:recordSchema>unimarc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<record>
+<controlfield tag="005">20261127103651.000</controlfield>
+<leader>     cam0 22        450 </leader>
+<controlfield tag="001">301726752</controlfield>
+<controlfield tag="003">http://www.sudoc.fr/301726752</controlfield>
+<datafield tag="035" ind1=" " ind2=" "><subfield code="a">(OCoLC)1631623094</subfield></datafield>
+<datafield tag="010" ind1=" " ind2=" "><subfield code="a">979-10-97497-87-3</subfield>
+<subfield code="b">broché</subfield>
+<subfield code="d">21 EUR</subfield></datafield>
+<datafield tag="010" ind1=" " ind2=" "><subfield code="z">9791097497873</subfield></datafield>
+<datafield tag="073" ind1=" " ind2="1"><subfield code="a">9791097497873</subfield></datafield>
+<datafield tag="035" ind1=" " ind2=" "><subfield code="a">on1631623094</subfield></datafield>
+<datafield tag="100" ind1=" " ind2=" "><subfield code="a">20261126h20262026m  y0itay50      ba</subfield></datafield>
+<datafield tag="101" ind1="2" ind2=" "><subfield code="a">fre</subfield>
+<subfield code="c">jpn</subfield>
+<subfield code="c">fre</subfield>
+<subfield code="2">639-2</subfield></datafield>
+<datafield tag="105" ind1=" " ind2=" "><subfield code="a">a   a   000gy</subfield></datafield>
+<datafield tag="106" ind1=" " ind2=" "><subfield code="a">r</subfield></datafield>
+<datafield tag="181" ind1=" " ind2=" "><subfield code="6">z01</subfield>
+<subfield code="c">txt</subfield>
+<subfield code="2">rdacontent</subfield></datafield>
+<datafield tag="181" ind1=" " ind2="1"><subfield code="6">z01</subfield>
+<subfield code="a">i#</subfield>
+<subfield code="b">xxxe##</subfield></datafield>
+<datafield tag="182" ind1=" " ind2=" "><subfield code="6">z01</subfield>
+<subfield code="c">n</subfield>
+<subfield code="2">rdamedia</subfield></datafield>
+<datafield tag="182" ind1=" " ind2="1"><subfield code="6">z01</subfield>
+<subfield code="a">n</subfield></datafield>
+<datafield tag="183" ind1=" " ind2="1"><subfield code="6">z01</subfield>
+<subfield code="a">nga</subfield>
+<subfield code="2">RDAfrCarrier</subfield></datafield>
+<datafield tag="102" ind1=" " ind2=" "><subfield code="a">FR</subfield></datafield>
+<datafield tag="320" ind1=" " ind2=" "><subfield code="a">Notes bibliographiques de bas de page</subfield></datafield>
+<datafield tag="200" ind1="1" ind2=" "><subfield code="a">Hurler à la lune</subfield>
+<subfield code="f">Hagiwara Sakutarô</subfield>
+<subfield code="g">[traduit du japonais par Makiko Andro-Ueda, Karine Marcelle Arneodo, Anne Bayard-Sakai,... [et 4 autres]]</subfield>
+<subfield code="g">[postface de Makiko Andro-Ueda]</subfield></datafield>
+<datafield tag="700" ind1=" " ind2="1"><subfield code="3">050141260</subfield>
+<subfield code="a">Hagiwara</subfield>
+<subfield code="b">Sakutarō</subfield>
+<subfield code="f">1886-1942</subfield>
+<subfield code="4">070</subfield></datafield>
+<datafield tag="701" ind1=" " ind2="1"><subfield code="3">176316647</subfield>
+<subfield code="a">Ueda</subfield>
+<subfield code="b">Makiko</subfield>
+<subfield code="f">1960-....</subfield>
+<subfield code="4">730</subfield></datafield>
+<datafield tag="701" ind1=" " ind2="1"><subfield code="3">180285998</subfield>
+<subfield code="a">Arneodo</subfield>
+<subfield code="b">Karine</subfield>
+<subfield code="f">1973-...</subfield>
+<subfield code="4">730</subfield></datafield>
+<datafield tag="701" ind1=" " ind2="1"><subfield code="3">030434009</subfield>
+<subfield code="a">Bayard-Sakai</subfield>
+<subfield code="b">Anne</subfield>
+<subfield code="f">1959-....</subfield>
+<subfield code="4">730</subfield></datafield>
+<datafield tag="701" ind1=" " ind2="1"><subfield code="3">30172959X</subfield>
+<subfield code="a">Noro</subfield>
+<subfield code="b">Yoshinobu</subfield>
+<subfield code="f">1960-....</subfield>
+<subfield code="4">730</subfield></datafield>
+<datafield tag="701" ind1=" " ind2="1"><subfield code="3">027056546</subfield>
+<subfield code="a">Palmé</subfield>
+<subfield code="b">Dominique</subfield>
+<subfield code="4">730</subfield></datafield>
+<datafield tag="701" ind1=" " ind2="1"><subfield code="3">103210733</subfield>
+<subfield code="a">Takemoto</subfield>
+<subfield code="b">Toshio</subfield>
+<subfield code="f">1960-....</subfield>
+<subfield code="4">730</subfield></datafield>
+<datafield tag="701" ind1=" " ind2="1"><subfield code="3">035805005</subfield>
+<subfield code="a">Vieillard-Baron</subfield>
+<subfield code="b">Michel</subfield>
+<subfield code="f">19..-....</subfield>
+<subfield code="4">730</subfield></datafield>
+<datafield tag="702" ind1=" " ind2="1"><subfield code="3">176316647</subfield>
+<subfield code="a">Ueda</subfield>
+<subfield code="b">Makiko</subfield>
+<subfield code="f">1960-....</subfield>
+<subfield code="4">075</subfield></datafield>
+<datafield tag="801" ind1=" " ind2="3"><subfield code="a">FR</subfield>
+<subfield code="b">Abes</subfield>
+<subfield code="c">20261127</subfield>
+<subfield code="g">AFNOR</subfield></datafield>
+<datafield tag="214" ind1=" " ind2="0"><subfield code="a">[Paris]</subfield>
+<subfield code="c">Éditions Conférence</subfield></datafield>
+<datafield tag="214" ind1=" " ind2="4"><subfield code="d">C 2026</subfield></datafield>
+<datafield tag="215" ind1=" " ind2=" "><subfield code="a">1 volume (140 pages)</subfield>
+<subfield code="c">illustrations en noir et en couleurs, couverture illustrée</subfield>
+<subfield code="d">21 cm</subfield></datafield>
+<datafield tag="454" ind1=" " ind2="|"><subfield code="t">Tsuki ni hoeru</subfield></datafield>
+<datafield tag="608" ind1=" " ind2=" "><subfield code="3">02780741X</subfield>
+<subfield code="a">Poésie japonaise</subfield>
+<subfield code="3">086305646</subfield>
+<subfield code="z">XXe siècle 1901 2000</subfield>
+<subfield code="2">rameau</subfield></datafield>
+<datafield tag="676" ind1=" " ind2=" "><subfield code="a">895.614</subfield>
+<subfield code="v">22</subfield></datafield>
+<datafield tag="307" ind1=" " ind2=" "><subfield code="a">Couverture avec rabats</subfield></datafield>
+<datafield tag="314" ind1=" " ind2=" "><subfield code="a">Autres traducteurs : Yoshinobu Noro, Dominique Palmé, Toshio Takemoto et Michel Vieillard-Baron</subfield></datafield>
+<datafield tag="801" ind1=" " ind2="0"><subfield code="b">UVF</subfield>
+<subfield code="g">AACR2</subfield></datafield>
+<datafield tag="330" ind1=" " ind2=" "><subfield code="a">Hagiwara Sakutarô fait partie de la « jeune génération » des poètes japonais nés dans les années 1880, soucieux de créer dans leur langue maternelle une poésie libérée à la fois du carcan des rythmes fixes du tanka et du haïku, et de la tradition érudite du kanshi (poésie « à la chinoise »). Éblouis par la poésie française de la seconde moitié du XIXe siècle (notamment le Parnasse et le symbolisme) qu’ils avaient découverte dans des traductions récentes, inspirés par la musicalité de Verlaine et les dons d’orfèvre de Baudelaire, ils désiraient avant tout exprimer les multiples facettes de la sensibilité contemporaine dans des textes qui feraient la part belle à l’affirmation du « Moi ». Dès le milieu des années 1900, les recherches destinées à mettre au point une « poésie libre en langue parlée » (kôgo jiyû shi) se succèdent au fil de tâtonnements d’où émergent quelques œuvres marquantes, notamment celles de Takamura Kôtarô (1883-1956) et de Muroo Saisei (1889-1962). En 1917, Hagiwara Sakutarô, auteur presque inconnu, se révèle avec le recueil Tsuki ni hoeru (Hurler à la lune), dont Kitahara Hakushû (1885-1942), lui-même immense poète, tente de cerner la singularité par cette formule lapidaire : « Un rasoir plongé dans un parfum mélancolique. » Ce recueil fait de Sakutarô le père incontesté de la poésie moderne libre au Japon : une langue poussée à son degré le plus extrême de fluidité cristallise, jusqu’au malaise, et dans une dissonance voulue, la sensibilité d’un être en quête d’un Idéal, impuissant face à la platitude inquiétante du monde qui l’entoure, comme aux pulsions morbides de son propre univers intérieur.</subfield>
+<subfield code="2">4ème de couverture</subfield></datafield>
+<datafield tag="915" ind1=" " ind2=" "><subfield code="5">590092205:900704330</subfield>
+<subfield code="a">ROM-TJ 1897</subfield>
+<subfield code="b">0320469883</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">590092205:900704330</subfield>
+<subfield code="b">590092205</subfield>
+<subfield code="a">TJ 1897</subfield>
+<subfield code="j">s</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">693872102:899103588</subfield>
+<subfield code="b">693872102</subfield>
+<subfield code="j">u</subfield></datafield></record></srw:recordData><srw:recordPosition>1</srw:recordPosition>
+</srw:record>
+
+<srw:record>
+<srw:recordSchema>unimarc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<record>
+<controlfield tag="005">20261121015308.000</controlfield>
+<leader>     cam0 22        450 </leader>
+<controlfield tag="001">30017876X</controlfield>
+<controlfield tag="003">http://www.sudoc.fr/30017876X</controlfield>
+<datafield tag="010" ind1=" " ind2=" "><subfield code="a">979-1-04198-514-2</subfield>
+<subfield code="b">broché</subfield></datafield>
+<datafield tag="010" ind1=" " ind2=" "><subfield code="z">979-1-04314-827-9</subfield></datafield>
+<datafield tag="073" ind1=" " ind2="1"><subfield code="a">9791041985142</subfield></datafield>
+<datafield tag="100" ind1=" " ind2=" "><subfield code="a">20261120h20262026m  y0frey50      ba</subfield></datafield>
+<datafield tag="101" ind1="0" ind2=" "><subfield code="a">fre</subfield>
+<subfield code="d">fre</subfield>
+<subfield code="2">639-2</subfield></datafield>
+<datafield tag="105" ind1=" " ind2=" "><subfield code="a">y   z   000yy</subfield></datafield>
+<datafield tag="106" ind1=" " ind2=" "><subfield code="a">r</subfield></datafield>
+<datafield tag="181" ind1=" " ind2=" "><subfield code="6">z01</subfield>
+<subfield code="c">txt</subfield>
+<subfield code="2">rdacontent</subfield></datafield>
+<datafield tag="181" ind1=" " ind2="1"><subfield code="6">z01</subfield>
+<subfield code="a">i#</subfield>
+<subfield code="b">xxxe##</subfield></datafield>
+<datafield tag="182" ind1=" " ind2=" "><subfield code="6">z01</subfield>
+<subfield code="c">n</subfield>
+<subfield code="2">rdamedia</subfield></datafield>
+<datafield tag="182" ind1=" " ind2="1"><subfield code="6">z01</subfield>
+<subfield code="a">n</subfield></datafield>
+<datafield tag="183" ind1=" " ind2="1"><subfield code="6">z01</subfield>
+<subfield code="a">nga</subfield>
+<subfield code="2">RDAfrCarrier</subfield></datafield>
+<datafield tag="102" ind1=" " ind2=" "><subfield code="a">DE</subfield></datafield>
+<datafield tag="200" ind1="1" ind2=" "><subfield code="a">Eaux minérales d&apos;Italie</subfield>
+<subfield code="f">Auguste Labat</subfield></datafield>
+<datafield tag="700" ind1=" " ind2="1"><subfield code="3">112865836</subfield>
+<subfield code="a">Labat</subfield>
+<subfield code="b">Auguste</subfield>
+<subfield code="f">1824-1912</subfield>
+<subfield code="4">070</subfield></datafield>
+<datafield tag="801" ind1=" " ind2="3"><subfield code="a">FR</subfield>
+<subfield code="b">Abes</subfield>
+<subfield code="c">20261121</subfield>
+<subfield code="g">AFNOR</subfield></datafield>
+<datafield tag="214" ind1=" " ind2="0"><subfield code="a">[Lieu de publication inconnu]</subfield>
+<subfield code="c">Culturea</subfield>
+<subfield code="d">2026</subfield></datafield>
+<datafield tag="214" ind1=" " ind2="3"><subfield code="a">Allemagne</subfield>
+<subfield code="c">Books on Demand Gmbh</subfield></datafield>
+<datafield tag="215" ind1=" " ind2=" "><subfield code="a">1 volume (non paginé, [58] pages)</subfield>
+<subfield code="d">21 cm</subfield></datafield>
+<datafield tag="300" ind1=" " ind2=" "><subfield code="a">La couverture porte en plus : &quot;Avec l&apos;histoire des thermes depuis les romains&quot;</subfield></datafield>
+<datafield tag="606" ind1="0" ind2=" "><subfield code="3">02785308X</subfield>
+<subfield code="a">Sources thermales</subfield>
+<subfield code="3">027235408</subfield>
+<subfield code="y">Italie</subfield>
+<subfield code="2">rameau</subfield></datafield>
+<datafield tag="305" ind1=" " ind2=" "><subfield code="a">Réimpression d&apos;un ouvrage publié pour la première fois en 1899, d&apos;un éditeur non précisé.</subfield></datafield>
+<datafield tag="306" ind1=" " ind2=" "><subfield code="a">Imprimé à la demande</subfield></datafield>
+<datafield tag="306" ind1=" " ind2=" "><subfield code="a">Culturea est une maison d&apos;édition spécialisée dans la réimpression de livres rares et oubliés tombés dans le domaine public</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">951272104:898337151</subfield>
+<subfield code="b">951272104</subfield>
+<subfield code="a">551.48 LAB</subfield>
+<subfield code="j">u</subfield></datafield></record></srw:recordData><srw:recordPosition>2</srw:recordPosition>
+</srw:record>
+
+<srw:record>
+<srw:recordSchema>unimarc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<record>
+<controlfield tag="005">20260918105741.000</controlfield>
+<leader>     nam0 22        450 </leader>
+<controlfield tag="001">298894130</controlfield>
+<controlfield tag="003">http://www.sudoc.fr/298894130</controlfield>
+<datafield tag="035" ind1=" " ind2=" "><subfield code="a">(OCoLC)1616493584</subfield></datafield>
+<datafield tag="010" ind1=" " ind2=" "><subfield code="a">979-1-04194-309-8</subfield>
+<subfield code="b">broché</subfield></datafield>
+<datafield tag="010" ind1=" " ind2=" "><subfield code="a">979-1-04314-015-0</subfield>
+<subfield code="b">broché</subfield></datafield>
+<datafield tag="073" ind1=" " ind2="1"><subfield code="a">9791041943098</subfield></datafield>
+<datafield tag="100" ind1=" " ind2=" "><subfield code="a">20260918h20262026m  y0frey50      ba</subfield></datafield>
+<datafield tag="101" ind1="0" ind2=" "><subfield code="a">fre</subfield>
+<subfield code="d">fre</subfield>
+<subfield code="2">639-2</subfield></datafield>
+<datafield tag="105" ind1=" " ind2=" "><subfield code="a">y   a   000yy</subfield></datafield>
+<datafield tag="106" ind1=" " ind2=" "><subfield code="a">r</subfield></datafield>
+<datafield tag="181" ind1=" " ind2=" "><subfield code="6">z01</subfield>
+<subfield code="c">txt</subfield>
+<subfield code="2">rdacontent</subfield></datafield>
+<datafield tag="181" ind1=" " ind2="1"><subfield code="6">z01</subfield>
+<subfield code="a">i#</subfield>
+<subfield code="b">xxxe##</subfield></datafield>
+<datafield tag="182" ind1=" " ind2=" "><subfield code="6">z01</subfield>
+<subfield code="c">n</subfield>
+<subfield code="2">rdamedia</subfield></datafield>
+<datafield tag="182" ind1=" " ind2="1"><subfield code="6">z01</subfield>
+<subfield code="a">n</subfield></datafield>
+<datafield tag="183" ind1=" " ind2="1"><subfield code="6">z01</subfield>
+<subfield code="a">nga</subfield>
+<subfield code="2">RDAfrCarrier</subfield></datafield>
+<datafield tag="102" ind1=" " ind2=" "><subfield code="a">FR</subfield></datafield>
+<datafield tag="320" ind1=" " ind2=" "><subfield code="a">Notes bibliographiques</subfield></datafield>
+<datafield tag="200" ind1="1" ind2=" "><subfield code="a">Le paupérisme en France</subfield>
+<subfield code="f">Eugène Guignot</subfield></datafield>
+<datafield tag="700" ind1=" " ind2="1"><subfield code="3">298894408</subfield>
+<subfield code="a">Guignot</subfield>
+<subfield code="b">Eugène</subfield>
+<subfield code="f">18..?-18..?</subfield>
+<subfield code="4">070</subfield></datafield>
+<datafield tag="801" ind1=" " ind2="3"><subfield code="a">FR</subfield>
+<subfield code="b">Abes</subfield>
+<subfield code="c">20260918</subfield>
+<subfield code="g">AFNOR</subfield></datafield>
+<datafield tag="214" ind1=" " ind2="0"><subfield code="a">Sophia</subfield>
+<subfield code="c">Culturea</subfield>
+<subfield code="d">2026</subfield></datafield>
+<datafield tag="215" ind1=" " ind2=" "><subfield code="a">1 volume ([66] pages)</subfield>
+<subfield code="d">21 cm</subfield></datafield>
+<datafield tag="606" ind1=" " ind2=" "><subfield code="3">027528855</subfield>
+<subfield code="a">Pauvreté</subfield>
+<subfield code="3">027226794</subfield>
+<subfield code="y">France</subfield>
+<subfield code="3">027794059</subfield>
+<subfield code="z">XIXe siècle 1801 1900</subfield>
+<subfield code="2">rameau</subfield></datafield>
+<datafield tag="606" ind1=" " ind2=" "><subfield code="3">027224902</subfield>
+<subfield code="a">Développement économique</subfield>
+<subfield code="3">027226794</subfield>
+<subfield code="y">France</subfield>
+<subfield code="3">027794059</subfield>
+<subfield code="z">XIXe siècle 1801 1900</subfield>
+<subfield code="2">rameau</subfield></datafield>
+<datafield tag="305" ind1=" " ind2=" "><subfield code="a">Réimpression d&apos;un ouvrage publié pour la première fois en 1859 (Strasbourg : Imprimerie G. Silbermann)</subfield></datafield>
+<datafield tag="306" ind1=" " ind2=" "><subfield code="a">Culturea est une maison d&apos;édition spécialisée dans la réimpression de livres rares et oubliés tombés dans le domaine public</subfield></datafield>
+<datafield tag="330" ind1=" " ind2=" "><subfield code="a">Eugène Guignot examine le paupérisme en France au XIXe siècle. Il explore les causes de son augmentation malgré la charité et le progrès économique, notamment la réduction des terres cultivables, la mécanisation et la croissance démographique. L&apos;auteur propose des solutions pour atténuer ce problème social.</subfield>
+<subfield code="2">4e de couverture</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">315552103:894468286</subfield>
+<subfield code="b">315552103</subfield>
+<subfield code="a">HC275/GUI/2026</subfield>
+<subfield code="j">u</subfield></datafield></record></srw:recordData><srw:recordPosition>3</srw:recordPosition>
+</srw:record>
+
+<srw:record>
+<srw:recordSchema>unimarc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<record>
+<controlfield tag="005">20261201095336.000</controlfield>
+<leader>     cam0 22        450 </leader>
+<controlfield tag="001">298886723</controlfield>
+<controlfield tag="003">http://www.sudoc.fr/298886723</controlfield>
+<datafield tag="035" ind1=" " ind2=" "><subfield code="a">(OCoLC)1616482045</subfield></datafield>
+<datafield tag="010" ind1=" " ind2=" "><subfield code="a">979-10-267-1448-4</subfield>
+<subfield code="b">broché</subfield>
+<subfield code="d">25 EUR</subfield></datafield>
+<datafield tag="010" ind1=" " ind2=" "><subfield code="a">979-10-267-1473-6</subfield>
+<subfield code="b">broché</subfield></datafield>
+<datafield tag="073" ind1=" " ind2="1"><subfield code="a">9791026714484</subfield></datafield>
+<datafield tag="073" ind1=" " ind2="1"><subfield code="a">9791026714736</subfield></datafield>
+<datafield tag="100" ind1=" " ind2=" "><subfield code="a">20260917h20262026k  y0frey50      ba</subfield></datafield>
+<datafield tag="101" ind1="0" ind2=" "><subfield code="a">fre</subfield>
+<subfield code="d">fre</subfield>
+<subfield code="2">639-2</subfield></datafield>
+<datafield tag="105" ind1=" " ind2=" "><subfield code="a">ab  va  001yy</subfield></datafield>
+<datafield tag="106" ind1=" " ind2=" "><subfield code="a">r</subfield></datafield>
+<datafield tag="181" ind1=" " ind2=" "><subfield code="6">z01</subfield>
+<subfield code="c">txt</subfield>
+<subfield code="2">rdacontent</subfield></datafield>
+<datafield tag="181" ind1=" " ind2="1"><subfield code="6">z01</subfield>
+<subfield code="a">i#</subfield>
+<subfield code="b">xxxe##</subfield></datafield>
+<datafield tag="182" ind1=" " ind2=" "><subfield code="6">z01</subfield>
+<subfield code="c">n</subfield>
+<subfield code="2">rdamedia</subfield></datafield>
+<datafield tag="182" ind1=" " ind2="1"><subfield code="6">z01</subfield>
+<subfield code="a">n</subfield></datafield>
+<datafield tag="183" ind1=" " ind2="1"><subfield code="6">z01</subfield>
+<subfield code="a">nga</subfield>
+<subfield code="2">RDAfrCarrier</subfield></datafield>
+<datafield tag="102" ind1=" " ind2=" "><subfield code="a">FR</subfield></datafield>
+<datafield tag="328" ind1=" " ind2="0"><subfield code="z">Texte remanié de</subfield>
+<subfield code="b">Thèse de doctorat</subfield>
+<subfield code="c">Histoire</subfield>
+<subfield code="e">Lyon</subfield>
+<subfield code="d">2019</subfield></datafield>
+<datafield tag="320" ind1=" " ind2=" "><subfield code="a">Bibliographie pages 297-[313]. Notes bibliographiques. Index</subfield></datafield>
+<datafield tag="200" ind1="1" ind2=" "><subfield code="a">Des murs d&apos;encre et de papier</subfield>
+<subfield code="e">information et pouvoir à Lyon au début des guerres de religion (vers 1552 - vers 1576)</subfield>
+<subfield code="f">Gautier Mingous</subfield>
+<subfield code="g">préface de Nicolas Le Roux</subfield></datafield>
+<datafield tag="700" ind1=" " ind2="1"><subfield code="3">242324975</subfield>
+<subfield code="a">Mingous</subfield>
+<subfield code="b">Gautier</subfield>
+<subfield code="f">1989-....</subfield>
+<subfield code="4">070</subfield></datafield>
+<datafield tag="702" ind1=" " ind2="1"><subfield code="3">055308945</subfield>
+<subfield code="a">Le Roux</subfield>
+<subfield code="b">Nicolas</subfield>
+<subfield code="f">1970-....</subfield>
+<subfield code="4">080</subfield></datafield>
+<datafield tag="801" ind1=" " ind2="3"><subfield code="a">FR</subfield>
+<subfield code="b">Abes</subfield>
+<subfield code="c">20261201</subfield>
+<subfield code="g">AFNOR</subfield></datafield>
+<datafield tag="214" ind1=" " ind2="0"><subfield code="a">Ceyzérieu</subfield>
+<subfield code="c">Champ Vallon</subfield>
+<subfield code="d">DL 2026</subfield></datafield>
+<datafield tag="215" ind1=" " ind2=" "><subfield code="a">1 volume (318 pages)</subfield>
+<subfield code="c">illustrations en noir, cartes, tableaux, couverture illustrée en couleurs</subfield>
+<subfield code="d">24 cm</subfield></datafield>
+<datafield tag="225" ind1="2" ind2=" "><subfield code="a">Époques</subfield>
+<subfield code="x">0298-4792</subfield></datafield>
+<datafield tag="410" ind1=" " ind2="|"><subfield code="0">001021990</subfield>
+<subfield code="t">Époques</subfield>
+<subfield code="x">0298-4792</subfield></datafield>
+<datafield tag="606" ind1=" " ind2=" "><subfield code="3">077318625</subfield>
+<subfield code="a">Gouvernance</subfield>
+<subfield code="3">027262782</subfield>
+<subfield code="y">Lyon (Rhône)</subfield>
+<subfield code="3">027794520</subfield>
+<subfield code="z">XVIe siècle</subfield>
+<subfield code="2">rameau</subfield></datafield>
+<datafield tag="607" ind1=" " ind2=" "><subfield code="3">027359336</subfield>
+<subfield code="a">France</subfield>
+<subfield code="z">1562-1598 (Guerres de religion)</subfield>
+<subfield code="2">rameau</subfield></datafield>
+<datafield tag="676" ind1=" " ind2=" "><subfield code="a">944.028</subfield></datafield>
+<datafield tag="330" ind1=" " ind2=" "><subfield code="a">La société politique du XVIe siècle accorde, comme de nos jours, une place centrale à l&apos;information. Mobilisée pour gouverner le royaume, sa maîtrise devient vitale lorsque la France bascule dans la période des guerres de Religion (1562-1598). Face à la crise profonde qui traverse la société, l&apos;information permet rmet de comprendre le présent angoissant qui s&apos;offre aux autorités, de répondre politiquement aux tensions et de peser sur le cours des conflits. Le lien entre pouvoir et information s&apos;observe particulièrement dans les villes. À Lyon l&apos;information est l&apos;outil de gouvernement d&apos;une cité plongée dans la guerre civile. Confrontées aux rumeurs, à la désinformation et aux fausses nouvelles, menacées par un ennemi intérieur comme extérieur, les autorités développent un véritable système d&apos;appropriation et de contrôle des nouvelles pour tenter de répondre à la crise. La circulation des lettres, messagers et autres espions nourrit une communication urbaine réfléchie pour construire et appuyer la décision politique. À travers des pratiques de plus en plus codifiées ou d&apos;autres moins avouables, la maîtrise des nouvelles s&apos;avère fondamentale pour imposer son autorité et défendre ses intérêts, voire provoquer la violence. Face aux dangers de la guerre, contrôler et protéger la communauté urbaine repose en partie sur un véritable état d&apos;urgence informationnel. Ce livre, nourri de sources inédites, replace Lyon, et plus généralement les villes, au cœur des réflexions politiques du temps des guerres de Religion. Par les relations solides bâties avec la cour, avec les cités environnantes mais aussi avec certaines régions étrangères, les pouvoirs urbains agissent au cœur d&apos;une société en plein bouleversement. Indispensable dans l&apos;art de bien gouverner, l&apos;information s&apos;impose comme un outil d&apos;affirmation politique dans une période de crise</subfield>
+<subfield code="2">4e de couverture</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">250562101:897647459</subfield>
+<subfield code="b">250562101</subfield>
+<subfield code="a">487746</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="915" ind1=" " ind2=" "><subfield code="5">250562232:901025925</subfield>
+<subfield code="b">01151003769895</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">250562232:901025925</subfield>
+<subfield code="b">250562232</subfield>
+<subfield code="a">944.029 MIN M</subfield>
+<subfield code="j">g</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">335222103:894449184</subfield>
+<subfield code="b">335222103</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="915" ind1=" " ind2=" "><subfield code="5">731372101:900899344</subfield>
+<subfield code="b">0324480143</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">731372101:900899344</subfield>
+<subfield code="b">731372101</subfield>
+<subfield code="a">944.02 MIN</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">631132101:895909693</subfield>
+<subfield code="b">631132101</subfield>
+<subfield code="a">B 437707</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">912282101:895685191</subfield>
+<subfield code="b">912282101</subfield>
+<subfield code="a">944.028 MIN mur</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">384212221:895112094</subfield>
+<subfield code="b">384212221</subfield>
+<subfield code="j">s</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">721812109:900700653</subfield>
+<subfield code="b">721812109</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">870852107:897866843</subfield>
+<subfield code="b">870852107</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">693872101:896282015</subfield>
+<subfield code="b">693872101</subfield>
+<subfield code="j">s</subfield></datafield>
+<datafield tag="991" ind1=" " ind2=" "><subfield code="5">693872101:896282015</subfield>
+<subfield code="a">IB</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">774682101:895468433</subfield>
+<subfield code="b">774682101</subfield>
+<subfield code="a">944.58 MIN</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">452342103:897869605</subfield>
+<subfield code="b">452342103</subfield>
+<subfield code="a">L 26-1133</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">644452203:89820142X</subfield>
+<subfield code="b">644452203</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">861942201:900112433</subfield>
+<subfield code="b">861942201</subfield>
+<subfield code="j">g</subfield></datafield>
+<datafield tag="915" ind1=" " ind2=" "><subfield code="5">514542102:897560183</subfield>
+<subfield code="a">DL26005311</subfield></datafield>
+<datafield tag="917" ind1=" " ind2=" "><subfield code="5">514542102:897560183</subfield>
+<subfield code="a">aaax</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">514542102:897560183</subfield>
+<subfield code="b">514542102</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="5">514542102:897560183</subfield>
+<subfield code="a">BUOUV</subfield>
+<subfield code="b">aROUGE</subfield></datafield>
+<datafield tag="915" ind1=" " ind2=" "><subfield code="5">352385136:898064457</subfield>
+<subfield code="b">0289534612</subfield></datafield>
+<datafield tag="917" ind1=" " ind2=" "><subfield code="5">352385136:898064457</subfield>
+<subfield code="a">aaaa</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">352385136:898064457</subfield>
+<subfield code="b">352385136</subfield>
+<subfield code="a">RR 996</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">764512227:898301084</subfield>
+<subfield code="b">764512227</subfield>
+<subfield code="a">944.45 MIN</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="915" ind1=" " ind2=" "><subfield code="5">674821001:897155955</subfield>
+<subfield code="b">36701025083415</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">674821001:897155955</subfield>
+<subfield code="b">674821001</subfield>
+<subfield code="l">LIVP</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="915" ind1=" " ind2=" "><subfield code="5">596062102:899160298</subfield>
+<subfield code="b">3002400673778</subfield></datafield>
+<datafield tag="917" ind1=" " ind2=" "><subfield code="5">596062102:899160298</subfield>
+<subfield code="a">aaac</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">596062102:899160298</subfield>
+<subfield code="b">596062102</subfield>
+<subfield code="d">BHARP</subfield>
+<subfield code="l">LECTT</subfield>
+<subfield code="a">DC 110 MIN</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="5">596062102:899160298</subfield>
+<subfield code="c">j</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">751052102:895004488</subfield>
+<subfield code="b">751052102</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">574632105:89638697X</subfield>
+<subfield code="b">574632105</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="992" ind1=" " ind2=" "><subfield code="5">574632105:89638697X</subfield>
+<subfield code="a">944.028</subfield>
+<subfield code="2">23</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">692662303:897196767</subfield>
+<subfield code="b">692662303</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="5">692662303:897196767</subfield>
+<subfield code="a">2</subfield></datafield>
+<datafield tag="915" ind1=" " ind2=" "><subfield code="5">751022302:894617362</subfield>
+<subfield code="b">0000006361372</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">751022302:894617362</subfield>
+<subfield code="b">751022302</subfield>
+<subfield code="a">8H4267</subfield>
+<subfield code="j">s</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">751052144:895356023</subfield>
+<subfield code="b">751052144</subfield>
+<subfield code="j">g</subfield></datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="5">751052144:895356023</subfield>
+<subfield code="b">HIS3B</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">751062306:898369940</subfield>
+<subfield code="b">751062306</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">930012301:898184134</subfield>
+<subfield code="b">930012301</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="990" ind1=" " ind2=" "><subfield code="5">930012301:898184134</subfield>
+<subfield code="a">SCC</subfield></datafield></record></srw:recordData><srw:recordPosition>4</srw:recordPosition>
+</srw:record>
+
+<srw:record>
+<srw:recordSchema>unimarc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<record>
+<controlfield tag="005">20261120081937.000</controlfield>
+<leader>     cam0 22        450 </leader>
+<controlfield tag="001">297664344</controlfield>
+<controlfield tag="003">http://www.sudoc.fr/297664344</controlfield>
+<datafield tag="035" ind1=" " ind2=" "><subfield code="a">(OCoLC)1597471649</subfield></datafield>
+<datafield tag="010" ind1=" " ind2=" "><subfield code="a">979-10-231-4035-4</subfield>
+<subfield code="b">broché</subfield>
+<subfield code="d">22 EUR</subfield></datafield>
+<datafield tag="010" ind1=" " ind2=" "><subfield code="a">979-10-231-0781-4</subfield>
+<subfield code="b">broché</subfield>
+<subfield code="d">22 EUR</subfield></datafield>
+<datafield tag="073" ind1=" " ind2="1"><subfield code="a">9791023140354</subfield></datafield>
+<datafield tag="100" ind1=" " ind2=" "><subfield code="a">20260622h20262026k  y0frey50      ba</subfield></datafield>
+<datafield tag="101" ind1="0" ind2=" "><subfield code="a">fre</subfield>
+<subfield code="2">639-2</subfield></datafield>
+<datafield tag="105" ind1=" " ind2=" "><subfield code="a">y   a   001yd</subfield></datafield>
+<datafield tag="106" ind1=" " ind2=" "><subfield code="a">r</subfield></datafield>
+<datafield tag="181" ind1=" " ind2=" "><subfield code="6">z01</subfield>
+<subfield code="c">txt</subfield>
+<subfield code="2">rdacontent</subfield></datafield>
+<datafield tag="181" ind1=" " ind2="1"><subfield code="6">z01</subfield>
+<subfield code="a">i#</subfield>
+<subfield code="b">xxxe##</subfield></datafield>
+<datafield tag="182" ind1=" " ind2=" "><subfield code="6">z01</subfield>
+<subfield code="c">n</subfield>
+<subfield code="2">rdamedia</subfield></datafield>
+<datafield tag="182" ind1=" " ind2="1"><subfield code="6">z01</subfield>
+<subfield code="a">n</subfield></datafield>
+<datafield tag="183" ind1=" " ind2="1"><subfield code="6">z01</subfield>
+<subfield code="a">nga</subfield>
+<subfield code="2">RDAfrCarrier</subfield></datafield>
+<datafield tag="102" ind1=" " ind2=" "><subfield code="a">FR</subfield></datafield>
+<datafield tag="320" ind1=" " ind2=" "><subfield code="a">Bibliographie pages 361-[374]. Notes bibliographiques. Index</subfield></datafield>
+<datafield tag="200" ind1="1" ind2=" "><subfield code="a">Thomas Pynchon</subfield>
+<subfield code="e">la faute et la fuite</subfield>
+<subfield code="f">Bastien Meresse</subfield></datafield>
+<datafield tag="700" ind1=" " ind2="1"><subfield code="3">223362425</subfield>
+<subfield code="a">Meresse</subfield>
+<subfield code="b">Bastien</subfield>
+<subfield code="f">1985-....</subfield>
+<subfield code="4">070</subfield></datafield>
+<datafield tag="712" ind1="0" ind2="2"><subfield code="3">261721380</subfield>
+<subfield code="a">Sorbonne Université Presses</subfield>
+<subfield code="c">Paris</subfield>
+<subfield code="c">1982-....</subfield>
+<subfield code="4">650</subfield></datafield>
+<datafield tag="801" ind1=" " ind2="3"><subfield code="a">FR</subfield>
+<subfield code="b">Abes</subfield>
+<subfield code="c">20261120</subfield>
+<subfield code="g">AFNOR</subfield></datafield>
+<datafield tag="214" ind1=" " ind2="0"><subfield code="a">Paris</subfield>
+<subfield code="c">Sorbonne Université Presses</subfield></datafield>
+<datafield tag="214" ind1=" " ind2="4"><subfield code="d">C 2026</subfield></datafield>
+<datafield tag="215" ind1=" " ind2=" "><subfield code="a">1 volume (384 pages)</subfield>
+<subfield code="c">couverture illustrée en couleurs</subfield>
+<subfield code="d">21 cm</subfield></datafield>
+<datafield tag="225" ind1="0" ind2=" "><subfield code="a">Mondes anglophones</subfield>
+<subfield code="i">Série &quot;Americana/AFEA&quot;</subfield></datafield>
+<datafield tag="410" ind1=" " ind2="|"><subfield code="0">128455772</subfield>
+<subfield code="t">Americana (Collection)</subfield>
+<subfield code="x">2102-572X</subfield></datafield>
+<datafield tag="600" ind1=" " ind2="1"><subfield code="3">027085236</subfield>
+<subfield code="a">Pynchon</subfield>
+<subfield code="b">Thomas</subfield>
+<subfield code="f">1937-....</subfield>
+<subfield code="3">028633067</subfield>
+<subfield code="x">Critique et interprétation</subfield>
+<subfield code="2">rameau</subfield></datafield>
+<datafield tag="676" ind1=" " ind2=" "><subfield code="a">813.5</subfield>
+<subfield code="v">23</subfield></datafield>
+<datafield tag="301" ind1=" " ind2=" "><subfield code="a">ISBN 0781 identique à &quot;Financer le culte ? : pétitions citoyennes et affirmation démocratique au Massachusetts, 1776-1833&quot; / Isabelle Sicard</subfield></datafield>
+<datafield tag="330" ind1=" " ind2=" "><subfield code="a">Arlésienne de la littérature postmoderniste, Thomas Pynchon signe une oeuvre foisonnante orientée vers l&apos;origine défectueuse du continent américain. Hanté par la honte de l&apos;esclavage et du génocide amérindien, ou par un techno-capitalisme tardif toujours vainqueur par défaut, le romancier s&apos;inscrit dans la tradition de la littérature de la faute, s&apos;enfonçant dans les profondeurs géologiques du continent pour circonscrire la faille enracinée dans l&apos;identité américaine. Comment agir contre ce rendez-vous raté avec une histoire plus belle ? Le roman pynchonien est saturé d&apos;un humour absurde qui déploie d&apos;extravagants chemins de traverse pour fuir la farce de l&apos;histoire, de l&apos;Amérique coloniale au virage du reaganisme. Se présentant comme une bruyante forme de reconnaissance envers les traditions romanesques qui l&apos;ont précédé, le roman pynchonien transforme ainsi la ligne destructrice de la faute en une utopie de la ligne de fuite qui renouvelle l&apos;écriture du monde au lieu de l&apos;épuiser.</subfield>
+<subfield code="2">4e de couverture</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">335222103:890840598</subfield>
+<subfield code="b">335222103</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">141182101:893916048</subfield>
+<subfield code="b">141182101</subfield>
+<subfield code="c">PS_LSH</subfield>
+<subfield code="a">813.54 PYN M</subfield>
+<subfield code="j">u</subfield>
+<subfield code="2">cdd</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">951272104:897433890</subfield>
+<subfield code="b">951272104</subfield>
+<subfield code="a">813 PYNC (T)</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="915" ind1=" " ind2=" "><subfield code="5">731372101:897382293</subfield>
+<subfield code="b">0324535324</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">731372101:897382293</subfield>
+<subfield code="b">731372101</subfield>
+<subfield code="a">810 PYN M</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="915" ind1=" " ind2=" "><subfield code="5">590092101:898335485</subfield>
+<subfield code="a">BUSHS-2026-2962</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">590092101:898335485</subfield>
+<subfield code="b">590092101</subfield>
+<subfield code="a">813.54 PYN M</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">693872103:900077816</subfield>
+<subfield code="b">693872103</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">644452101:901018376</subfield>
+<subfield code="b">644452101</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="915" ind1=" " ind2=" "><subfield code="5">514542102:898363225</subfield>
+<subfield code="a">DL26005460</subfield></datafield>
+<datafield tag="917" ind1=" " ind2=" "><subfield code="5">514542102:898363225</subfield>
+<subfield code="a">aaax</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">514542102:898363225</subfield>
+<subfield code="b">514542102</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="5">514542102:898363225</subfield>
+<subfield code="a">BUOUV</subfield>
+<subfield code="b">aROSE</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">352382101:89331921X</subfield>
+<subfield code="b">352382101</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="915" ind1=" " ind2=" "><subfield code="5">674821001:889430659</subfield>
+<subfield code="b">36701025133413</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">674821001:889430659</subfield>
+<subfield code="b">674821001</subfield>
+<subfield code="l">LIVP</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">372612102:896621324</subfield>
+<subfield code="b">372612102</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">920502102:89898971X</subfield>
+<subfield code="b">920502102</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="915" ind1=" " ind2=" "><subfield code="5">751052116:896149072</subfield>
+<subfield code="b">109015794772</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">751052116:896149072</subfield>
+<subfield code="b">751052116</subfield>
+<subfield code="a">8 U SUP 100099</subfield>
+<subfield code="j">s</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">751132105:898567866</subfield>
+<subfield code="b">751132105</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">574632105:895395428</subfield>
+<subfield code="b">574632105</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="992" ind1=" " ind2=" "><subfield code="5">574632105:895395428</subfield>
+<subfield code="a">810</subfield>
+<subfield code="2">23</subfield></datafield></record></srw:recordData><srw:recordPosition>5</srw:recordPosition>
+</srw:record>
+
+<srw:record>
+<srw:recordSchema>unimarc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<record>
+<controlfield tag="005">20260918135938.000</controlfield>
+<leader>     cam0 22        450 </leader>
+<controlfield tag="001">296834653</controlfield>
+<controlfield tag="003">http://www.sudoc.fr/296834653</controlfield>
+<datafield tag="035" ind1=" " ind2=" "><subfield code="a">(OCoLC)1591378263</subfield></datafield>
+<datafield tag="010" ind1=" " ind2=" "><subfield code="a">979-10-358-4486-8</subfield>
+<subfield code="b">manuel élève</subfield></datafield>
+<datafield tag="010" ind1=" " ind2=" "><subfield code="a">979-10-358-4682-4</subfield>
+<subfield code="b">spécimen enseignant</subfield></datafield>
+<datafield tag="073" ind1=" " ind2="1"><subfield code="a">9791035844868</subfield>
+<subfield code="b">manuel élève</subfield></datafield>
+<datafield tag="073" ind1=" " ind2="1"><subfield code="a">9791035846824</subfield>
+<subfield code="b">spécimen enseignant</subfield></datafield>
+<datafield tag="100" ind1=" " ind2=" "><subfield code="a">20260513h20262026e  y0frey50      ba</subfield></datafield>
+<datafield tag="101" ind1="0" ind2=" "><subfield code="a">fre</subfield>
+<subfield code="d">fre</subfield>
+<subfield code="2">639-2</subfield></datafield>
+<datafield tag="105" ind1=" " ind2=" "><subfield code="a">a   j   001yy</subfield></datafield>
+<datafield tag="106" ind1=" " ind2=" "><subfield code="a">r</subfield></datafield>
+<datafield tag="181" ind1=" " ind2=" "><subfield code="6">z01</subfield>
+<subfield code="c">txt</subfield>
+<subfield code="2">rdacontent</subfield></datafield>
+<datafield tag="181" ind1=" " ind2=" "><subfield code="6">z02</subfield>
+<subfield code="c">cri</subfield>
+<subfield code="2">rdacontent</subfield></datafield>
+<datafield tag="181" ind1=" " ind2=" "><subfield code="6">z03</subfield>
+<subfield code="c">sti</subfield>
+<subfield code="2">rdacontent</subfield></datafield>
+<datafield tag="181" ind1=" " ind2="1"><subfield code="6">z01</subfield>
+<subfield code="a">i#</subfield>
+<subfield code="b">xxxe##</subfield></datafield>
+<datafield tag="181" ind1=" " ind2="1"><subfield code="6">z02</subfield>
+<subfield code="a">b#</subfield>
+<subfield code="b">cb2e##</subfield></datafield>
+<datafield tag="181" ind1=" " ind2="1"><subfield code="6">z03</subfield>
+<subfield code="a">b#</subfield>
+<subfield code="b">xb2e##</subfield></datafield>
+<datafield tag="182" ind1=" " ind2=" "><subfield code="6">z01</subfield>
+<subfield code="c">n</subfield>
+<subfield code="2">rdamedia</subfield></datafield>
+<datafield tag="182" ind1=" " ind2="1"><subfield code="6">z01</subfield>
+<subfield code="6">z02</subfield>
+<subfield code="6">z03</subfield>
+<subfield code="a">n</subfield></datafield>
+<datafield tag="183" ind1=" " ind2="1"><subfield code="6">z01</subfield>
+<subfield code="a">nga</subfield>
+<subfield code="2">RDAfrCarrier</subfield></datafield>
+<datafield tag="102" ind1=" " ind2=" "><subfield code="a">FR</subfield></datafield>
+<datafield tag="320" ind1=" " ind2=" "><subfield code="a">Lexique</subfield></datafield>
+<datafield tag="200" ind1="1" ind2=" "><subfield code="a">Géographie Tle</subfield>
+<subfield code="f">sous la direction de Matthieu Charrier</subfield>
+<subfield code="g">coordination pédagogique Claire Duprey</subfield>
+<subfield code="g">Auteurs : Pascal Baud,... Serge Bourgeat,... Catherine Bras,... [et 10 autres]</subfield></datafield>
+<datafield tag="517" ind1="|" ind2=" "><subfield code="a">Géographie Terminale</subfield></datafield>
+<datafield tag="517" ind1="|" ind2=" "><subfield code="a">Géographie Term</subfield></datafield>
+<datafield tag="700" ind1=" " ind2="1"><subfield code="3">203045092</subfield>
+<subfield code="a">Charrier</subfield>
+<subfield code="b">Matthieu</subfield>
+<subfield code="f">19..-....</subfield>
+<subfield code="c">professeur</subfield>
+<subfield code="4">651</subfield>
+<subfield code="4">070</subfield></datafield>
+<datafield tag="701" ind1=" " ind2="1"><subfield code="3">284966649</subfield>
+<subfield code="a">Duprey</subfield>
+<subfield code="b">Claire</subfield>
+<subfield code="f">19..-....</subfield>
+<subfield code="c">professeure</subfield>
+<subfield code="4">651</subfield>
+<subfield code="4">070</subfield></datafield>
+<datafield tag="701" ind1=" " ind2="1"><subfield code="3">033923841</subfield>
+<subfield code="a">Baud</subfield>
+<subfield code="b">Pascal</subfield>
+<subfield code="f">19..-....</subfield>
+<subfield code="c">professeur de géographie</subfield>
+<subfield code="4">070</subfield></datafield>
+<datafield tag="701" ind1=" " ind2="1"><subfield code="3">034893431</subfield>
+<subfield code="a">Bourgeat</subfield>
+<subfield code="b">Serge</subfield>
+<subfield code="f">19..-....</subfield>
+<subfield code="c">auteur en géographie</subfield>
+<subfield code="4">070</subfield></datafield>
+<datafield tag="701" ind1=" " ind2="1"><subfield code="3">034893466</subfield>
+<subfield code="a">Bras</subfield>
+<subfield code="b">Catherine</subfield>
+<subfield code="f">19..-....</subfield>
+<subfield code="c">agrégée de géographie</subfield>
+<subfield code="4">070</subfield></datafield>
+<datafield tag="701" ind1=" " ind2="1"><subfield code="3">224007335</subfield>
+<subfield code="a">Girault</subfield>
+<subfield code="b">Camille</subfield>
+<subfield code="f">19..-....</subfield>
+<subfield code="c">géographe</subfield>
+<subfield code="4">070</subfield></datafield>
+<datafield tag="701" ind1=" " ind2="1"><subfield code="3">159177197</subfield>
+<subfield code="a">Iosti</subfield>
+<subfield code="b">Pauline</subfield>
+<subfield code="f">19..-....</subfield>
+<subfield code="c">professeure</subfield>
+<subfield code="4">070</subfield></datafield>
+<datafield tag="701" ind1=" " ind2="1"><subfield code="3">270346155</subfield>
+<subfield code="a">Lagaude</subfield>
+<subfield code="b">Pierre</subfield>
+<subfield code="f">19..-....</subfield>
+<subfield code="c">professeur d&apos;histoire-géographie</subfield>
+<subfield code="4">070</subfield></datafield>
+<datafield tag="701" ind1=" " ind2="1"><subfield code="3">284966541</subfield>
+<subfield code="a">Lanoix-Dukacz</subfield>
+<subfield code="b">Valentine</subfield>
+<subfield code="f">19..-....</subfield>
+<subfield code="c">professeure</subfield>
+<subfield code="4">070</subfield></datafield>
+<datafield tag="701" ind1=" " ind2="1"><subfield code="3">271128925</subfield>
+<subfield code="a">Méchin</subfield>
+<subfield code="b">David</subfield>
+<subfield code="4">070</subfield></datafield>
+<datafield tag="701" ind1=" " ind2="1"><subfield code="3">236476270</subfield>
+<subfield code="a">Nicolas</subfield>
+<subfield code="b">Florian</subfield>
+<subfield code="f">19..-....</subfield>
+<subfield code="c">professeur</subfield>
+<subfield code="4">070</subfield></datafield>
+<datafield tag="701" ind1=" " ind2="1"><subfield code="3">284966592</subfield>
+<subfield code="a">Parmentier</subfield>
+<subfield code="b">Laureen</subfield>
+<subfield code="f">19..-....</subfield>
+<subfield code="c">professeur</subfield>
+<subfield code="4">070</subfield></datafield>
+<datafield tag="701" ind1=" " ind2="1"><subfield code="3">149970242</subfield>
+<subfield code="a">Pleven</subfield>
+<subfield code="b">Bertrand</subfield>
+<subfield code="f">19..-....</subfield>
+<subfield code="c">maître-formateur</subfield>
+<subfield code="4">070</subfield></datafield>
+<datafield tag="801" ind1=" " ind2="3"><subfield code="a">FR</subfield>
+<subfield code="b">Abes</subfield>
+<subfield code="c">20260918</subfield>
+<subfield code="g">AFNOR</subfield></datafield>
+<datafield tag="316" ind1=" " ind2=" "><subfield code="5">870852302:891302298</subfield>
+<subfield code="a">Tirage originel 2026, sous couv. bristol pelliculé à rabats, TBE neuf</subfield></datafield>
+<datafield tag="317" ind1=" " ind2=" "><subfield code="5">870852302:891302298</subfield>
+<subfield code="a">«Specimen» (en 4e de couv. à droite de l&apos;EAN) excédentaire en BUINSPÉ</subfield></datafield>
+<datafield tag="318" ind1=" " ind2=" "><subfield code="5">870852302:891302298</subfield>
+<subfield code="a">2026 : RAS</subfield></datafield>
+<datafield tag="712" ind1="0" ind2="2"><subfield code="5">870852302:891302298</subfield>
+<subfield code="3">026403315</subfield>
+<subfield code="a">Université de Limoges</subfield>
+<subfield code="c">1968-....</subfield>
+<subfield code="4">920</subfield></datafield>
+<datafield tag="205" ind1=" " ind2=" "><subfield code="a">Nouvelle édition</subfield></datafield>
+<datafield tag="214" ind1=" " ind2="0"><subfield code="a">Paris</subfield>
+<subfield code="c">Belin Éducation</subfield>
+<subfield code="d">DL 2026</subfield></datafield>
+<datafield tag="215" ind1=" " ind2=" "><subfield code="a">1 volume (303 pages)</subfield>
+<subfield code="c">illustrations en couleurs, couverture illustrée en couleurs</subfield>
+<subfield code="d">29 cm</subfield>
+<subfield code="e">1 Cahier oral (8 pages)</subfield></datafield>
+<datafield tag="461" ind1=" " ind2="|"><subfield code="0">178281417</subfield>
+<subfield code="t">Collection S. Bourgeat - C. Bras</subfield>
+<subfield code="c">Paris</subfield>
+<subfield code="n">Belin</subfield>
+<subfield code="d">2014-</subfield>
+<subfield code="p">Vol.</subfield></datafield>
+<datafield tag="225" ind1="1" ind2=" "><subfield code="a">Collection S. Bourgeat, C. Bras et M. Charrier</subfield></datafield>
+<datafield tag="606" ind1=" " ind2=" "><subfield code="3">234853832</subfield>
+<subfield code="a">Géographie (discipline)</subfield>
+<subfield code="2">rameau</subfield></datafield>
+<datafield tag="606" ind1=" " ind2=" "><subfield code="3">234853859</subfield>
+<subfield code="a">Histoire (discipline)</subfield>
+<subfield code="2">rameau</subfield></datafield>
+<datafield tag="608" ind1=" " ind2=" "><subfield code="3">030209307</subfield>
+<subfield code="a">Manuels d&apos;enseignement secondaire (Deuxième cycle)</subfield>
+<subfield code="2">rameau</subfield></datafield>
+<datafield tag="312" ind1=" " ind2=" "><subfield code="a">La couverture porte en plus : &quot;Nouvelle édition&quot; ; &quot;Offert : manuel numérique enseignant (voir au dos)&quot; ; &quot;Un manuel entièrement actualisé et renouvelé : de nouvelles études de cas et de nouveaux dossiers ; des documents récents et des cartes et infographies remises à jour ; des activités orales pour réviser le programme et préparer le Grand Oral&quot;.</subfield></datafield>
+<datafield tag="314" ind1=" " ind2=" "><subfield code="a">Autres contributions : Camille Girault, Pauline Iosti, Pierre Lagaude, Valentine Lanoix-Dukacz, David Méchin, Florian Nicolas, Laureen Parmentier, Bertrand Pleven (auteurs)</subfield></datafield>
+<datafield tag="330" ind1=" " ind2=" "><subfield code="a">Un manuel de géographie Tle entièrement actualisé et renouvelé : - De nouvelles études de cas et de nouveaux dossiers. - De nouveaux documents récents, ainsi que des cartes et infographies mises à jour à partir des dernières données disponibles. - De nouvelles activités : &quot;Réactiver ses connaissances&quot; pour remobiliser les notions vues en Seconde et en Première ; &quot;La fabrique des cartes&quot; pour s&apos;interroger sur le travail cartographique&quot; ; &quot;Mobiliser le cours et la notion-clé&quot; pour mémoriser activement ; &quot;Travailler en autonomie&quot; pour vérifier que l&apos;essentiel du cours a été retenu ; &quot;Des cartes pour débattre&quot; en fin de thème, avec des cartes sources et l&apos;éclairage d&apos;une vidéaste géographe ; &quot;Le thème 4 autrement avec le &quot;Jeu des régions&quot; pour aborder toutes les problématiques de ce thème conclusif dans le cadre d&apos;un jeu sérieux. - Les notions-clés du programme définies et illustrées d&apos;un ou deux documents emblématiques. - Des méthodes progressives pour travailler les exercices d&apos;analyse de documents, de croquis et de question problématisée, en lien avec les capacités du programme. - Des schémas de synthèse à toutes les échelles. - 5 activités prêtes à l&apos;emploi pour réviser le programme tout en préparant le Grand oral. + De nombreuses vidéos : des vidéos de localisation avec la chaîne Mondegeographie ; des vidéos pour prendre de la hauteur sur les problématiques majeures avec la vidéaste géographe Marie Dougnac (chaîne Archipel).</subfield>
+<subfield code="2">éditeur</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">130012224:887341969</subfield>
+<subfield code="b">130012224</subfield>
+<subfield code="j">g</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">130552102:889528799</subfield>
+<subfield code="b">130552102</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">800212104:897662636</subfield>
+<subfield code="b">800212104</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">972092201:887697011</subfield>
+<subfield code="b">972092201</subfield>
+<subfield code="c">BUFM-MARTINIQUE</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">332812201:887182488</subfield>
+<subfield code="b">332812201</subfield>
+<subfield code="a">HG LGT BEL</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">290192308:887340652</subfield>
+<subfield code="b">290192308</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">352382311:894352377</subfield>
+<subfield code="b">352382311</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">562602301:894485962</subfield>
+<subfield code="b">562602301</subfield>
+<subfield code="j">g</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">212312246:887113737</subfield>
+<subfield code="b">212312246</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">912282101:887250408</subfield>
+<subfield code="b">912282101</subfield>
+<subfield code="a">HIGE TER BEL</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">974112103:889885605</subfield>
+<subfield code="b">974112103</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">870852302:887303765</subfield>
+<subfield code="b">870852302</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="915" ind1=" " ind2=" "><subfield code="5">870852302:891302298</subfield>
+<subfield code="a">2968346531</subfield>
+<subfield code="f">2026</subfield></datafield>
+<datafield tag="920" ind1=" " ind2=" "><subfield code="5">870852302:891302298</subfield>
+<subfield code="a">Etat</subfield>
+<subfield code="b">Université de Limoges</subfield>
+<subfield code="c">Document patrimonial</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">870852302:891302298</subfield>
+<subfield code="b">870852302</subfield>
+<subfield code="e">Fonds patrimonial d&apos;Histoire de l’Éducation de Limoges</subfield>
+<subfield code="j">b</subfield></datafield>
+<datafield tag="990" ind1=" " ind2=" "><subfield code="5">870852302:891302298</subfield>
+<subfield code="a">Ill. couv. = arche monumentale colorée au Havre &quot;Catene de containers&quot; oeuvre de Vincent Genivet, référencée en rabat de couv. (photo en coul.)</subfield></datafield>
+<datafield tag="991" ind1=" " ind2=" "><subfield code="5">870852302:891302298</subfield>
+<subfield code="a">Catalogage rétrospectif-2026-LOC-IUFM87FP</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">422182310:889148872</subfield>
+<subfield code="b">422182310</subfield>
+<subfield code="j">g</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">693842301:887766331</subfield>
+<subfield code="b">693842301</subfield>
+<subfield code="j">g</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">693872102:894912828</subfield>
+<subfield code="b">693872102</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">774682101:894994360</subfield>
+<subfield code="b">774682101</subfield>
+<subfield code="a">907.12 GEO</subfield>
+<subfield code="j">g</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">341722206:88744394X</subfield>
+<subfield code="b">341722206</subfield>
+<subfield code="a">9-</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">661362201:887152406</subfield>
+<subfield code="b">661362201</subfield>
+<subfield code="a">G T</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">441092309:887480837</subfield>
+<subfield code="b">441092309</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">490072305:887690580</subfield>
+<subfield code="b">490072305</subfield>
+<subfield code="j">s</subfield></datafield>
+<datafield tag="991" ind1=" " ind2=" "><subfield code="5">490072305:887690580</subfield>
+<subfield code="a">Exemplaire modifié automatiquement le 18-09-2026 16:27</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">721812301:887215815</subfield>
+<subfield code="b">721812301</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">060882106:895167042</subfield>
+<subfield code="b">060882106</subfield>
+<subfield code="c">GEORGEV</subfield>
+<subfield code="j">g</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">371392201:88756819X</subfield>
+<subfield code="b">371392201</subfield>
+<subfield code="a">IT 26-171</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">410182201:888583729</subfield>
+<subfield code="b">410182201</subfield>
+<subfield code="a">IL 26-127</subfield>
+<subfield code="j">g</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">791912101:892111232</subfield>
+<subfield code="b">791912101</subfield>
+<subfield code="j">g</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">861942108:887478964</subfield>
+<subfield code="b">861942108</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="915" ind1=" " ind2=" "><subfield code="5">514542217:887165192</subfield>
+<subfield code="a">FM4/260416</subfield></datafield>
+<datafield tag="917" ind1=" " ind2=" "><subfield code="5">514542217:887165192</subfield>
+<subfield code="a">aaax</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">514542217:887165192</subfield>
+<subfield code="b">514542217</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="5">514542217:887165192</subfield>
+<subfield code="a">BUOUV</subfield>
+<subfield code="b">FM4MAUV</subfield></datafield>
+<datafield tag="915" ind1=" " ind2=" "><subfield code="5">674822320:896406369</subfield>
+<subfield code="a">5094015</subfield>
+<subfield code="b">5094015</subfield></datafield>
+<datafield tag="917" ind1=" " ind2=" "><subfield code="5">674822320:896406369</subfield>
+<subfield code="a">xxax</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">674822320:896406369</subfield>
+<subfield code="b">674822320</subfield>
+<subfield code="c">MANUELS</subfield>
+<subfield code="a">HG T BEL</subfield>
+<subfield code="j">g</subfield></datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="5">674822320:896406369</subfield>
+<subfield code="c">j</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">315552358:887245269</subfield>
+<subfield code="b">315552358</subfield>
+<subfield code="a">910 BEL 26</subfield>
+<subfield code="j">g</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">751162313:894389254</subfield>
+<subfield code="b">751162313</subfield>
+<subfield code="a">HG T BEL</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">751172303:894467859</subfield>
+<subfield code="b">751172303</subfield>
+<subfield code="a">G T BEL</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">774682304:894542168</subfield>
+<subfield code="b">774682304</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">751052101:896758567</subfield>
+<subfield code="b">751052101</subfield>
+<subfield code="a">A 5.3 112</subfield>
+<subfield code="j">g</subfield></datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="5">751052101:896758567</subfield>
+<subfield code="a">fpo</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">751052101:896758575</subfield>
+<subfield code="b">751052101</subfield>
+<subfield code="a">GM 4= 665</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="5">751052101:896758575</subfield>
+<subfield code="a">fpo</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">543952103:889055165</subfield>
+<subfield code="b">543952103</subfield>
+<subfield code="a">910.076 MAN</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">751072303:890867178</subfield>
+<subfield code="b">751072303</subfield>
+<subfield code="j">s</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">751052144:887130747</subfield>
+<subfield code="b">751052144</subfield>
+<subfield code="j">g</subfield></datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="5">751052144:887130747</subfield>
+<subfield code="b">EDU3A</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">620412209:889218331</subfield>
+<subfield code="b">620412209</subfield>
+<subfield code="a">HIS-GEO Tle BOU</subfield>
+<subfield code="j">u</subfield></datafield>
+<datafield tag="930" ind1=" " ind2=" "><subfield code="5">765402303:900169370</subfield>
+<subfield code="b">765402303</subfield>
+<subfield code="a">910 CHA</subfield>
+<subfield code="j">g</subfield></datafield></record></srw:recordData><srw:recordPosition>6</srw:recordPosition>
+</srw:record>
+
+</srw:records>
+    <srw:echoedSearchRetrieveRequest>
+	<srw:version>1.1</srw:version>
+	<srw:query>apu%3D2026+and+tdo%3Db+and+lan%3Dfre+and+isb%3D97910*</srw:query>
+	<srw:xQuery><xcql:triple><xcql:boolean> <xcql:value>and</xcql:value></xcql:boolean><xcql:leftOperand><xcql:triple><xcql:boolean> <xcql:value>and</xcql:value></xcql:boolean><xcql:leftOperand><xcql:triple><xcql:boolean> <xcql:value>and</xcql:value></xcql:boolean><xcql:leftOperand><xcql:searchClause><xcql:index>apu</xcql:index><xcql:relation><xcql:value>=</xcql:value></xcql:relation><xcql:term>2026</xcql:term></xcql:searchClause></xcql:leftOperand><xcql:rightOperand><xcql:searchClause><xcql:index>tdo</xcql:index><xcql:relation><xcql:value>=</xcql:value></xcql:relation><xcql:term>b</xcql:term></xcql:searchClause></xcql:rightOperand></xcql:triple></xcql:leftOperand><xcql:rightOperand><xcql:searchClause><xcql:index>lan</xcql:index><xcql:relation><xcql:value>=</xcql:value></xcql:relation><xcql:term>fre</xcql:term></xcql:searchClause></xcql:rightOperand></xcql:triple></xcql:leftOperand><xcql:rightOperand><xcql:searchClause><xcql:index>isb</xcql:index><xcql:relation><xcql:value>=</xcql:value></xcql:relation><xcql:term>97910*</xcql:term></xcql:searchClause></xcql:rightOperand></xcql:triple></srw:xQuery>
+	<startRecord>1</startRecord>
+	<maximumRecords>100</maximumRecords>
+	<srw:recordPacking>xml</srw:recordPacking>
+	<srw:recordSchema>unimarc</srw:recordSchema>
+	
+	<srw:stylesheet>https://www.sudoc.abes.fr/cbs/sru/DB=2.1/?xsl=searchRetrieveResponse</srw:stylesheet>
+    </srw:echoedSearchRetrieveRequest>
+    <diag:diagnostics>
+        <diag:uri>info:srw/diagnostic/1/0</diag:uri>
+	
+	
+    </diag:diagnostics>
+    <srw:extraResponseData>
+	<rob:authenticationToken xmlns:rob="info:srw/extension/2/auth-1.0">U10178,Klecteurweb,D2.1,E746dd83f-3,I250,B341720009,SY,QDEF,A%5C9008+1,,J,H2-26,,29,,34,,39,,44,,49-50,,53-78,,80-87,NLECTEUR+PSI,R10.34.103.198,FN,MNNN</rob:authenticationToken>
+        <mg:resultGrouping xmlns:mg="info:srw/extension/5/metadata-grouping-v1.0">
+	    
+	    <mg:grouping key="9001" description="Type de document"></mg:grouping>
+	    
+	    <mg:grouping key="9000" description="Année de publication"></mg:grouping>
+	    
+	    <mg:grouping key="9005" description="Pays de publication"></mg:grouping>
+	    
+	    <mg:grouping key="9004" description="Langue du document"></mg:grouping>
+	    
+
+	
+	</mg:resultGrouping>
+	
+    </srw:extraResponseData>
+</srw:searchRetrieveResponse>

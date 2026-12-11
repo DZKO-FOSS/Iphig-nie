@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<record>
+  <leader>     cam0 22        450 </leader>
+  <controlfield tag="001">299640426</controlfield>
+  <controlfield tag="002">4,42,56,84</controlfield>
+  <controlfield tag="003">https://www.sudoc.fr/299640426</controlfield>
+  <controlfield tag="004">20261021</controlfield>
+  <controlfield tag="005">20261208133329.000</controlfield>
+  <controlfield tag="006">774682101</controlfield>
+  <controlfield tag="007">130012206</controlfield>
+  <controlfield tag="008">Aax3</controlfield>
+  <datafield tag="010" ind1="#" ind2="#">
+    <subfield code="a">979-10-285-3856-9</subfield>
+    <subfield code="b">broché</subfield>
+    <subfield code="d">21,50 EUR</subfield>
+  </datafield>
+  <datafield tag="034" ind1=" " ind2=" ">
+    <subfield code="a">OCoLC</subfield>
+    <subfield code="0">1621964417</subfield>
+  </datafield>
+  <datafield tag="073" ind1="#" ind2="1">
+    <subfield code="a">9791028538569</subfield>
+  </datafield>
+  <datafield tag="100" ind1="#" ind2="#">
+    <subfield code="a">20261021h20262026m  y0frey50      ba</subfield>
+  </datafield>
+  <datafield tag="101" ind1="0" ind2="#">
+    <subfield code="a">fre</subfield>
+    <subfield code="2">639-2</subfield>
+  </datafield>
+  <datafield tag="102" ind1="#" ind2="#">
+    <subfield code="a">FR</subfield>
+  </datafield>
+  <datafield tag="104" ind1="#" ind2="#">
+    <subfield code="a">m</subfield>
+    <subfield code="b">y</subfield>
+    <subfield code="c">y</subfield>
+    <subfield code="d">ba</subfield>
+    <subfield code="e">0</subfield>
+    <subfield code="f">fre</subfield>
+  </datafield>
+  <datafield tag="105" ind1="#" ind2="#">
+    <subfield code="a">a   ta  000ad</subfield>
+  </datafield>
+  <datafield tag="106" ind1="#" ind2="#">
+    <subfield code="a">r</subfield>
+  </datafield>
+  <datafield tag="181" ind1="#" ind2="#">
+    <subfield code="6">z01</subfield>
+    <subfield code="c">txt</subfield>
+    <subfield code="2">rdacontent</subfield>
+  </datafield>
+  <datafield tag="181" ind1="#" ind2="#">
+    <subfield code="6">z02</subfield>
+    <subfield code="c">sti</subfield>
+    <subfield code="2">rdacontent</subfield>
+  </datafield>
+  <datafield tag="181" ind1="#" ind2="1">
+    <subfield code="6">z01</subfield>
+    <subfield code="a">i#</subfield>
+    <subfield code="b">xxxe##</subfield>
+  </datafield>
+  <datafield tag="181" ind1="#" ind2="1">
+    <subfield code="6">z02</subfield>
+    <subfield code="a">b#</subfield>
+    <subfield code="b">xb2e##</subfield>
+  </datafield>
+  <datafield tag="182" ind1="#" ind2="#">
+    <subfield code="6">z01</subfield>
+    <subfield code="6">z02</subfield>
+    <subfield code="c">n</subfield>
+    <subfield code="2">rdamedia</subfield>
+  </datafield>
+  <datafield tag="182" ind1="#" ind2="1">
+    <subfield code="6">z01</subfield>
+    <subfield code="6">z02</subfield>
+    <subfield code="a">n</subfield>
+  </datafield>
+  <datafield tag="183" ind1="#" ind2="#">
+    <subfield code="6">z01</subfield>
+    <subfield code="6">z02</subfield>
+    <subfield code="a">nga</subfield>
+    <subfield code="2">RDAfrCarrier</subfield>
+  </datafield>
+  <datafield tag="200" ind1="1" ind2="#">
+    <subfield code="a">Femmes guerrières</subfield>
+    <subfield code="e">25 histoires de combattantes</subfield>
+    <subfield code="f">écrit par Justine Defrance</subfield>
+    <subfield code="g">illustré par Marie-Lou Lesage</subfield>
+  </datafield>
+  <datafield tag="214" ind1="#" ind2="0">
+    <subfield code="a">Paris</subfield>
+    <subfield code="c">Leduc Graphic</subfield>
+    <subfield code="d">DL 2026</subfield>
+  </datafield>
+  <datafield tag="215" ind1="#" ind2="#">
+    <subfield code="a">1 volume (126 pages)</subfield>
+    <subfield code="c">tout en illustrations en couleurs, couverture illustrée en couleurs</subfield>
+    <subfield code="d">24 cm</subfield>
+  </datafield>
+  <datafield tag="320" ind1="#" ind2="#">
+    <subfield code="a">Bibliographie pages 117-[123]</subfield>
+  </datafield>
+  <datafield tag="330" ind1="#" ind2="#">
+    <subfield code="a">La violence, le combat, la lutte, la révolte : autant d’attributs que l’Histoire, les arts et la littérature associent bien souvent aux hommes. Et pourtant… Cheffes de guerre, figures de la résistance ou combattantes de l’ombre : les femmes ont, elles aussi, pris les armes pour défendre leurs convictions. À travers 25 portraits de femmes guerrières, découvrez des destins incroyables et un courage hors du commun ! De Myorin à Lucie Aubrac, en passant par Nanny ou Marie Marvingt, les parcours de ces femmes de toutes les époques et du monde entier racontent une autre Histoire, volontairement invisibilisée.</subfield>
+    <subfield code="z">fre</subfield>
+    <subfield code="2">4e de couverture</subfield>
+  </datafield>
+  <datafield tag="606" ind1="#" ind2="#">
+    <subfield code="3">050552651</subfield>
+    <subfield code="a">Femmes</subfield>
+    <subfield code="x">Histoire</subfield>
+    <subfield code="2">rameau</subfield>
+  </datafield>
+  <datafield tag="608" ind1="#" ind2="#">
+    <subfield code="3">027220796</subfield>
+    <subfield code="a">Bandes dessinées</subfield>
+    <subfield code="2">rameau</subfield>
+  </datafield>
+  <datafield tag="608" ind1="#" ind2="#">
+    <subfield code="3">160643430</subfield>
+    <subfield code="a">Bandes dessinées historiques</subfield>
+    <subfield code="2">rameau</subfield>
+  </datafield>
+  <datafield tag="608" ind1="#" ind2="#">
+    <subfield code="3">176384766</subfield>
+    <subfield code="a">Bandes dessinées biographiques</subfield>
+    <subfield code="2">rameau</subfield>
+  </datafield>
+  <datafield tag="700" ind1="#" ind2="1">
+    <subfield code="3">249442671</subfield>
+    <subfield code="a">Defrance</subfield>
+    <subfield code="b">Justine</subfield>
+    <subfield code="4">070</subfield>
+  </datafield>
+  <datafield tag="701" ind1="#" ind2="1">
+    <subfield code="3">260648450</subfield>
+    <subfield code="a">Lesage</subfield>
+    <subfield code="b">Marie-Lou</subfield>
+    <subfield code="f">1995-....</subfield>
+    <subfield code="4">440</subfield>
+  </datafield>
+  <datafield tag="801" ind1="#" ind2="3">
+    <subfield code="a">FR</subfield>
+    <subfield code="b">Abes</subfield>
+    <subfield code="c">20261208</subfield>
+    <subfield code="g">AFNOR</subfield>
+  </datafield>
+  <datafield tag="930" ind1="#" ind2="#">
+    <subfield code="5">130012206:90088746X</subfield>
+    <subfield code="b">130012206</subfield>
+    <subfield code="a">BD DEF F</subfield>
+    <subfield code="j">g</subfield>
+  </datafield>
+  <datafield tag="940" ind1=" " ind2=" ">
+    <subfield code="5">130012206:90088746X</subfield>
+    <subfield code="a">20261208</subfield>
+    <subfield code="b">x</subfield>
+  </datafield>
+  <datafield tag="941" ind1=" " ind2=" ">
+    <subfield code="5">130012206:90088746X</subfield>
+    <subfield code="a">20261208</subfield>
+    <subfield code="b">13:33:43.000</subfield>
+  </datafield>
+  <datafield tag="930" ind1="#" ind2="#">
+    <subfield code="5">774682101:896605833</subfield>
+    <subfield code="b">774682101</subfield>
+    <subfield code="a">BD DEF</subfield>
+    <subfield code="j">g</subfield>
+  </datafield>
+  <datafield tag="940" ind1=" " ind2=" ">
+    <subfield code="5">774682101:896605833</subfield>
+    <subfield code="a">20261021</subfield>
+    <subfield code="b">x</subfield>
+  </datafield>
+  <datafield tag="941" ind1=" " ind2=" ">
+    <subfield code="5">774682101:896605833</subfield>
+    <subfield code="a">20261021</subfield>
+    <subfield code="b">18:06:00.000</subfield>
+  </datafield>
+  <datafield tag="930" ind1="#" ind2="#">
+    <subfield code="5">861942101:897573617</subfield>
+    <subfield code="b">861942101</subfield>
+    <subfield code="j">g</subfield>
+  </datafield>
+  <datafield tag="940" ind1=" " ind2=" ">
+    <subfield code="5">861942101:897573617</subfield>
+    <subfield code="a">20261109</subfield>
+    <subfield code="b">x</subfield>
+  </datafield>
+  <datafield tag="941" ind1=" " ind2=" ">
+    <subfield code="5">861942101:897573617</subfield>
+    <subfield code="a">20261109</subfield>
+    <subfield code="b">16:33:22.000</subfield>
+  </datafield>
+  <datafield tag="930" ind1="#" ind2="#">
+    <subfield code="5">940282103:896692825</subfield>
+    <subfield code="b">940282103</subfield>
+    <subfield code="j">u</subfield>
+  </datafield>
+  <datafield tag="940" ind1=" " ind2=" ">
+    <subfield code="5">940282103:896692825</subfield>
+    <subfield code="a">20261023</subfield>
+    <subfield code="b">x</subfield>
+  </datafield>
+  <datafield tag="941" ind1=" " ind2=" ">
+    <subfield code="5">940282103:896692825</subfield>
+    <subfield code="a">20261023</subfield>
+    <subfield code="b">12:00:16.000</subfield>
+  </datafield>
+</record>
